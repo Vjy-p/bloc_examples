@@ -1,4 +1,4 @@
-# bloc_examples
+# bloc_examples of E-commerce
 
 A scalable Flutter application demonstrating **real-world implementation of BLoC architecture** with multiple features like chat, product management, social feed, and pagination.
 
