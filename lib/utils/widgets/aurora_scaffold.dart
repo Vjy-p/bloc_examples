@@ -133,7 +133,6 @@ class _AuroraOrb extends StatelessWidget {
             BoxShadow(
               color: color.withValues(alpha: shadowOpacity),
               blurRadius: blurRadius,
-              spreadRadius: spreadRadius,
             ),
           ],
         ),

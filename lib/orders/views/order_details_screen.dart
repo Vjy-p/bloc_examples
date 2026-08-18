@@ -179,7 +179,7 @@ class OrderDetailsScreen extends StatelessWidget {
                           color: AppColors.text,
                         ),
                         customText(
-                          text: "${product.quantity ?? ""}",
+                          text: "${product.quantity}",
                           maxLines: 1,
                           fontSize: 12,
                           fontWeight: FontWeight.w900,

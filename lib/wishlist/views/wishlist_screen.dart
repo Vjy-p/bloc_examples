@@ -27,7 +27,6 @@ class _WishlistScreenState extends State<WishlistScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ids = context.watch<WishlistBloc>().state.savedIds;
     final saved = context.watch<WishlistBloc>().state.products;
 
     return AuroraScaffold(
