@@ -1,4 +1,5 @@
 import 'package:bloc_examples/orders/bloc/order_bloc.dart';
+import 'package:bloc_examples/orders/views/order_details_screen.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/utils/widgets/section_tile.dart';
@@ -29,6 +30,13 @@ class OrdersScreen extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: GlassCard(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => OrderDetailsScreen(order: o),
+                        ),
+                      );
+                    },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
