@@ -1,10 +1,14 @@
-import 'dart:async';
-import 'dart:developer';
-
+import 'package:bloc_examples/address/bloc/address_bloc.dart';
+import 'package:bloc_examples/address/bloc/address_event.dart';
+import 'package:bloc_examples/address/bloc/address_state.dart';
+import 'package:bloc_examples/address/views/add_address_screen.dart';
+import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
+import 'package:bloc_examples/utils/glass_card.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
+import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddressScreen extends StatefulWidget {
   const AddressScreen({super.key});
@@ -14,92 +18,103 @@ class AddressScreen extends StatefulWidget {
 }
 
 class _AddressScreenState extends State<AddressScreen> {
-  final Completer<GoogleMapController> _controller =
-      Completer<GoogleMapController>();
-
-  static const CameraPosition _kGooglePlex = CameraPosition(
-    target: LatLng(37.42796133580664, -122.085749655962),
-    zoom: 14.4746,
-  );
-
-  static const CameraPosition _kLake = CameraPosition(
-    bearing: 192.8334901395799,
-    target: LatLng(37.43296265331129, -122.08832357078792),
-    tilt: 59.440717697143555,
-    zoom: 19.151926040649414,
-  );
-
   @override
   void initState() {
-    checkLocationPermission();
     super.initState();
-  }
-
-  Future<void> checkLocationPermission() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      log("Error: Location services are disabled.");
-      return;
-    }
-
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        log("Error: Location permissions are denied");
-        return;
-      }
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      log(
-        "Error: Permissions are permanently denied. We cannot request permissions.",
-      );
-      return;
-    }
+    context.read<AddressBloc>().add(FetchAddress());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: customText(
-          text: "Address",
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      body: SafeArea(
-        child: GoogleMap(
-          mapType: MapType.normal,
-          initialCameraPosition: _kGooglePlex,
-          onMapCreated: (GoogleMapController controller) {
-            _controller.complete(controller);
-            log("map created");
+    return AuroraScaffold(
+      title: "Address",
+      bottomNavigationBar: BottomAppBar(
+        height: 50,
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: CustomButton(
+          onPressed: () {
+            Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => AddAddressScreen()));
           },
+          label: 'Add Address',
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _goToTheLake,
-        label: const Text('To the lake!'),
-        icon: const Icon(Icons.directions_boat),
+      child: BlocBuilder<AddressBloc, AddressState>(
+        builder: (context, state) {
+          return ListView.builder(
+            itemCount: state.address.length,
+            physics: BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            itemBuilder: (context, index) {
+              return GlassCard(
+                child: Container(
+                  // decoration: BoxDecoration(
+                  //   color: kCardColor,
+                  //   borderRadius: BorderRadius.circular(12),
+                  //   border: Border.all(color: kBgColor),
+                  // ),
+                  margin: EdgeInsets.zero,
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  child: Column(
+                    spacing: 2,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      customText(
+                        text: state.address[index],
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      Row(
+                        spacing: 12,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          MaterialButton(
+                            minWidth: 20,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            padding: EdgeInsets.zero,
+                            visualDensity: VisualDensity.comfortable,
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => AddAddressScreen(
+                                    index: index,
+                                    address: state.address[index],
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Icon(Icons.edit_location_alt, size: 20),
+                          ),
+                          MaterialButton(
+                            minWidth: 20,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            padding: EdgeInsets.only(right: 20),
+                            visualDensity: VisualDensity.comfortable,
+                            onPressed: () {
+                              context.read<AddressBloc>().add(
+                                DeleteAddress(state.address[index]),
+                              );
+                            },
+                            child: Icon(
+                              Icons.delete_outline,
+                              size: 20,
+                              color: AppColors.danger,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+        },
       ),
     );
-  }
-
-  Future<void> _goToTheLake() async {
-    try {
-      final GoogleMapController controller = await _controller.future;
-      await controller.animateCamera(CameraUpdate.newCameraPosition(_kLake));
-    } catch (e) {
-      log("Map Animation Error: $e");
-      // You can show a SnackBar here
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Could not move camera: $e")));
-    }
   }
 }

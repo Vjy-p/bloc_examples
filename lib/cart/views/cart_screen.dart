@@ -1,268 +1,254 @@
-import 'package:bloc_examples/address/views/address_screen.dart';
-import 'package:bloc_examples/cart/bloc/cart_bloc.dart';
 import 'package:bloc_examples/cart/bloc/cart_event.dart';
-import 'package:bloc_examples/cart/bloc/cart_state.dart';
-import 'package:bloc_examples/products/models/product_model.dart';
-import 'package:bloc_examples/products/views/product_details_screen.dart';
-import 'package:bloc_examples/utils/colors.dart';
+import 'package:bloc_examples/checkout/views/checkout_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
-import 'package:bloc_examples/utils/custom_text.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:bloc_examples/utils/glass_card.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
+import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CartScreen extends StatefulWidget {
+import '../../../cart/bloc/cart_bloc.dart';
+import '../../../cart/bloc/cart_state.dart';
+
+class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
-
-  @override
-  State<CartScreen> createState() => _CartScreenState();
-}
-
-class _CartScreenState extends State<CartScreen> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<CartBloc>().add(CreateCart());
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: kBgColor,
-      appBar: AppBar(
-        backgroundColor: kBgColor,
-        surfaceTintColor: kBgColor,
-        title: customText(
-          text: "Cart",
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: kTextSecondaryColor,
-        ),
-      ),
-      body: BlocBuilder<CartBloc, CartState>(
+    return AuroraScaffold(
+      isSecondary: true,
+      title: 'SHOPPING CART',
+      child: BlocBuilder<CartBloc, CartState>(
         builder: (context, state) {
-          if (state.status == CartStatus.failure) {
-            return Center(
-              child: customText(
-                text: 'Failed to fetch cart products',
-                color: kGreyColor,
-              ),
-            );
-          }
-
-          if (state.status == CartStatus.initial) {
-            return Center(child: CircularProgressIndicator());
-          }
-          return ListView.separated(
-            itemCount: state.cartProducts.length,
-            padding: EdgeInsets.all(16),
-            physics: BouncingScrollPhysics(),
-            itemBuilder: (context, index) {
-              return cartTile(product: state.cartProducts[index]);
-            },
-            separatorBuilder: (context, index) {
-              return SizedBox(height: 12);
-            },
-          );
-        },
-      ),
-      bottomSheet: BottomSheet(
-        onClosing: () {},
-        builder: (context) {
-          return Container(
-            height: 50,
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-            child: Row(
-              spacing: 10,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                customText(text: "Total", color: kTextSecondaryColor),
-                customText(
-                  text: context.read<CartBloc>().state.totalPrice.toString(),
-                  fontWeight: FontWeight.w600,
-                  color: kTextColor,
+          final items = state.cartProducts;
+          final total = state.totalPrice;
+          return CustomScrollView(
+            slivers: [
+              if (items.isEmpty)
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(child: Text('Your cart is empty')),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                  sliver: SliverList(
+                    delegate: SliverChildBuilderDelegate((_, i) {
+                      final p = items[i];
+                      final image =
+                          p.thumbnail ??
+                          (p.images.isNotEmpty ? p.images.first : '');
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: GlassCard(
+                          child: Row(
+                            children: [
+                              Expanded(
+                                flex: 2,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: SizedBox(
+                                    child: image.isEmpty
+                                        ? const ColoredBox(
+                                            color: AppColors.surface2,
+                                          )
+                                        : Image.network(
+                                            image,
+                                            fit: BoxFit.cover,
+                                          ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      p.title ?? '',
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodyMedium,
+                                    ),
+                                    const SizedBox(height: 7),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          '\$${(p.price ?? 0).toStringAsFixed(2)}',
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.bodySmall,
+                                        ),
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            color: AppColors.surface2
+                                                .withValues(alpha: 0.7),
+                                          ),
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 4,
+                                            vertical: 1,
+                                          ),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              IconButton(
+                                                style: ButtonStyle(
+                                                  tapTargetSize:
+                                                      MaterialTapTargetSize
+                                                          .shrinkWrap,
+                                                  visualDensity:
+                                                      VisualDensity.compact,
+                                                  fixedSize:
+                                                      WidgetStatePropertyAll(
+                                                        Size(20, 20),
+                                                      ),
+                                                ),
+                                                onPressed: () => context
+                                                    .read<CartBloc>()
+                                                    .add(
+                                                      UpdateProduct(
+                                                        p.id ?? 0,
+                                                        p,
+                                                        p.quantity - 1,
+                                                      ),
+                                                    ),
+                                                icon: const Icon(
+                                                  Icons.remove_circle_outline,
+                                                  size: 18,
+                                                  color: AppColors.muted,
+                                                ),
+                                              ),
+                                              Text(
+                                                '${p.quantity}',
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: AppColors.muted,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              IconButton(
+                                                style: ButtonStyle(
+                                                  tapTargetSize:
+                                                      MaterialTapTargetSize
+                                                          .shrinkWrap,
+                                                  visualDensity:
+                                                      VisualDensity.compact,
+                                                  fixedSize:
+                                                      WidgetStatePropertyAll(
+                                                        Size(20, 20),
+                                                      ),
+                                                ),
+                                                onPressed: () => context
+                                                    .read<CartBloc>()
+                                                    .add(
+                                                      UpdateProduct(
+                                                        p.id ?? 0,
+                                                        p,
+                                                        p.quantity + 1,
+                                                      ),
+                                                    ),
+                                                icon: const Icon(
+                                                  Icons.add_circle_outline,
+                                                  size: 18,
+                                                  color: AppColors.muted,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }, childCount: items.length),
+                  ),
                 ),
-              ],
-            ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
+                  child: GlassCard(
+                    child: Column(
+                      children: [
+                        const _Row(label: 'SUBTOTAL', valueLabel: null),
+                        _Row(
+                          label: 'ITEMS',
+                          valueLabel:
+                              '${items.fold<int>(0, (s, p) => s + p.quantity)}',
+                        ),
+                        _Row(
+                          label: 'TOTAL',
+                          valueLabel: '\$${total.toStringAsFixed(2)}',
+                          strong: true,
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          child: CustomButton(
+                            label: 'PROCEED TO CHECKOUT',
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const CheckoutScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           );
         },
-      ),
-      bottomNavigationBar: BottomAppBar(
-        height: 50,
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        child: customButton(
-          text: "Proceed",
-          onTap: () {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (context) => AddressScreen()));
-          },
-        ),
       ),
     );
   }
+}
 
-  Widget cartTile({required ProductModel product}) {
-    int quantity = product.quantity;
-    return MaterialButton(
-      onPressed: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => ProductDetailsScreen(product: product),
+class _Row extends StatelessWidget {
+  final String label;
+  final String? valueLabel;
+  final bool strong;
+  const _Row({
+    required this.label,
+    required this.valueLabel,
+    this.strong = false,
+  });
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Row(
+      children: [
+        Text(label, style: Theme.of(context).textTheme.labelLarge),
+        const Spacer(),
+        if (valueLabel != null)
+          Text(
+            valueLabel!,
+            style: strong
+                ? Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: AppColors.cyan)
+                : Theme.of(context).textTheme.bodyLarge,
           ),
-        );
-      },
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      padding: const EdgeInsets.fromLTRB(2.0, 12, 10, 8),
-      color: kCardColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(12),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          spacing: 10,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 3,
-              child: Container(
-                alignment: Alignment.center,
-                child: CachedNetworkImage(
-                  imageUrl: product.thumbnail ?? "",
-                  progressIndicatorBuilder: (context, url, progress) {
-                    // debugPrint("image url $url");
-                    return SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(),
-                    );
-                  },
-                  errorWidget: (context, url, error) {
-                    // debugPrint("image url error $url\n$error");
-                    return Icon(Icons.error);
-                  },
-                ),
-              ),
-            ),
-            Expanded(
-              flex: 8,
-              child: Column(
-                spacing: 4,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  customText(
-                    text: product.title ?? "",
-                    maxLines: 2,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: kTextColor,
-                  ),
-                  customText(
-                    text: product.brand ?? "",
-                    maxLines: 1,
-                    color: kTextColor.withValues(alpha: 0.9),
-                  ),
-                  Row(
-                    spacing: 8,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      customText(
-                        text: product.price?.toString() ?? "",
-                        maxLines: 1,
-                        fontWeight: FontWeight.w600,
-                        fontStyle: FontStyle.italic,
-                        color: kTextColor.withValues(alpha: 0.9),
-                      ),
-                      // Spacer(),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: kBlueAccentColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 2,
-                        ),
-                        child: Row(
-                          spacing: 12,
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            MaterialButton(
-                              height: 20,
-                              minWidth: 20,
-                              shape: CircleBorder(),
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              padding: EdgeInsets.zero,
-                              visualDensity: VisualDensity.compact,
-                              onPressed: () {
-                                if (product.id != null) {
-                                  quantity--;
-                                  context.read<CartBloc>().add(
-                                    UpdateProduct(
-                                      product.id!,
-                                      product,
-                                      quantity,
-                                    ),
-                                  );
-                                  setState(() {});
-                                }
-                              },
-                              child: Icon(
-                                Icons.remove_circle,
-                                size: 20,
-                                color: kRedAccentColor,
-                              ),
-                            ),
-                            customText(
-                              text: product.quantity.toString(),
-                              maxLines: 1,
-                              fontWeight: FontWeight.w600,
-                              color: kTextColor.withValues(alpha: 0.9),
-                            ),
-                            MaterialButton(
-                              height: 20,
-                              minWidth: 20,
-                              shape: CircleBorder(),
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              padding: EdgeInsets.zero,
-                              visualDensity: VisualDensity.compact,
-                              onPressed: () {
-                                if (product.id != null) {
-                                  quantity++;
-                                  context.read<CartBloc>().add(
-                                    UpdateProduct(
-                                      product.id!,
-                                      product,
-                                      quantity,
-                                    ),
-                                  );
-                                  setState(() {});
-                                }
-                              },
-                              child: Icon(
-                                Icons.add_circle,
-                                size: 20,
-                                color: kGreenAccentColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+      ],
+    ),
+  );
 }

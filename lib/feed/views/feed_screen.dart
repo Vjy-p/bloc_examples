@@ -2,9 +2,9 @@ import 'package:bloc_examples/feed/bloc/feed_bloc.dart';
 import 'package:bloc_examples/feed/bloc/feed_event.dart';
 import 'package:bloc_examples/feed/bloc/feed_state.dart';
 import 'package:bloc_examples/feed/views/feed_tile.dart';
-import 'package:bloc_examples/utils/colors.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,16 +45,16 @@ class _FeedScreenState extends State<FeedScreen> {
     return BlocBuilder<FeedBloc, FeedState>(
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: kBgColor,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
             title: customText(
               text: "Feed Screen",
               fontSize: 20,
-              color: kTextSecondaryColor,
+              color: AppColors.text,
               fontWeight: FontWeight.w700,
             ),
-            backgroundColor: kBgColor,
-            surfaceTintColor: kBgColor,
+            backgroundColor: AppColors.background,
+            surfaceTintColor: AppColors.background,
           ),
           body: SafeArea(
             child: state.status == FeedStatus.loading
@@ -70,11 +70,11 @@ class _FeedScreenState extends State<FeedScreen> {
                           text: "Something went wrong!",
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
-                          color: kGreyColor,
+                          color: AppColors.muted,
                         ),
-                        customButton(
-                          text: "Retry",
-                          onTap: () {
+                        CustomButton(
+                          label: "Retry",
+                          onPressed: () {
                             context.read<FeedBloc>().add(FetchPosts());
                           },
                         ),
@@ -106,7 +106,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                   icon: Icon(
                                     Icons.refresh,
                                     size: 30,
-                                    color: kWhiteColor,
+                                    color: AppColors.text,
                                   ),
                                 ),
                               )

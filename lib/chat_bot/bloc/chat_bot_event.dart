@@ -9,3 +9,5 @@ class SendMessageEvent extends ChatBotEvent {
 }
 
 class PickImageEvent extends ChatBotEvent {}
+
+class RemoveImageEvent extends ChatBotEvent {}

@@ -1,76 +1,117 @@
+import 'package:bloc_examples/address/bloc/address_bloc.dart';
+import 'package:bloc_examples/address/bloc/address_event.dart';
+import 'package:bloc_examples/address/views/address_screen.dart';
 import 'package:bloc_examples/chat_bot/views/chat_bot_screen.dart';
-import 'package:bloc_examples/feed/views/feed_screen.dart';
-import 'package:bloc_examples/products/views/products_screen.dart';
-import 'package:bloc_examples/utils/colors.dart';
-import 'package:bloc_examples/utils/custom_text.dart';
+import 'package:bloc_examples/discovery/views/discovery_screen.dart';
+import 'package:bloc_examples/orders/bloc/order_bloc.dart';
+import 'package:bloc_examples/orders/bloc/order_event.dart';
+import 'package:bloc_examples/orders/views/orders_screen.dart';
+import 'package:bloc_examples/products/bloc/products_bloc.dart';
+import 'package:bloc_examples/products/models/product_model.dart';
+import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
+import 'package:bloc_examples/profile/bloc/profile_event.dart';
+import 'package:bloc_examples/profile/views/profile_screen.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
+import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
+import 'package:bloc_examples/wishlist/bloc/wishlist_bloc.dart';
+import 'package:bloc_examples/wishlist/bloc/wishlist_event.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'categories/views/categories_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.index = 0});
+  final int index;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int currentIndex = 0;
-  List<Widget> screens = [FeedScreen(), ProductsScreen()];
+  int index = 0;
 
-  List<BottomNavigationBarItem> items = [
-    BottomNavigationBarItem(
-      icon: Icon(Icons.text_snippet_outlined),
-      tooltip: "Posts",
-      label: "Posts",
-    ),
-    BottomNavigationBarItem(
-      icon: Icon(Icons.image_outlined),
-      tooltip: "Products",
-      label: "Products",
-    ),
-  ];
+  List<ProductModel> get products {
+    final remote = context.watch<ProductsBloc>().state.products;
+    return remote.isNotEmpty ? remote : [];
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: kBgColor,
-      body: screens[currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: kBgColor,
-        elevation: 10,
-        type: BottomNavigationBarType.fixed,
-        items: items,
-        currentIndex: currentIndex,
-        onTap: (value) {
-          currentIndex = value;
-          setState(() {});
-        },
-        selectedIconTheme: IconThemeData(color: kGreyColor),
-        selectedLabelStyle: customTextStyle(
-          color: kGreyColor,
-          fontWeight: FontWeight.w900,
-        ),
-        selectedItemColor: kGreyColor,
-        unselectedIconTheme: IconThemeData(
-          color: kGreyColor.withValues(alpha: 0.5),
-        ),
-        unselectedItemColor: kGreyColor.withValues(alpha: 0.5),
-        unselectedLabelStyle: customTextStyle(
-          color: kGreyColor.withValues(alpha: 0.5),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton.small(
-        backgroundColor: kButtonColor,
-        onPressed: () {
-          // Navigator.of(
-          //   context,
-          // ).push(MaterialPageRoute(builder: (_) => ChatScreen()));
-
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => ChatBotScreen()));
-        },
-        child: Icon(Icons.sms, color: kTextSecondaryColor),
-      ),
-    );
+  void initState() {
+    index = widget.index;
+    super.initState();
+    context.read<AddressBloc>().add(FetchAddress());
+    context.read<OrderBloc>().add(LoadOrders());
+    context.read<ProfileBloc>().add(FetchProfile());
+    context.read<WishlistBloc>().add(LoadWhishlistIds());
   }
+
+  @override
+  Widget build(BuildContext context) => AuroraScaffold(
+    showAppBar: false,
+    bottomNavigationBar: bottomBar,
+    floatingActionButton: index == 3
+        ? null
+        : FloatingActionButton(
+            onPressed: _openChat,
+            backgroundColor: AppColors.cyan.withValues(alpha: 0.5),
+            foregroundColor: AppColors.background,
+            child: const Icon(Icons.support_agent, color: AppColors.muted),
+          ),
+
+    child: IndexedStack(
+      index: index,
+      children: [
+        DiscoveryScreen(onViewAllCategories: () => setState(() => index = 1)),
+        CategoriesScreen(),
+        const OrdersScreen(),
+        ProfileScreen(
+          onAddresses: _addresses,
+          onSupport: _openChat,
+          onOrders: () {
+            index = 2;
+            setState(() {});
+          },
+        ),
+      ],
+    ),
+  );
+  Widget get bottomBar => NavigationBar(
+    selectedIndex: index,
+    onDestinationSelected: (i) => setState(() => index = i),
+    backgroundColor: AppColors.surface.withValues(alpha: .96),
+    indicatorColor: AppColors.cyan.withValues(alpha: .12),
+    destinations: const [
+      NavigationDestination(
+        icon: Icon(Icons.explore_outlined),
+        selectedIcon: Icon(Icons.explore),
+        label: 'Explore',
+      ),
+      NavigationDestination(
+        icon: Icon(Icons.grid_view_outlined),
+        selectedIcon: Icon(Icons.grid_view),
+        label: 'Categories',
+      ),
+
+      NavigationDestination(
+        icon: Icon(Icons.receipt_long_outlined),
+        selectedIcon: Icon(Icons.receipt_long),
+        label: 'Orders',
+      ),
+      NavigationDestination(
+        icon: Icon(Icons.person_outline),
+        selectedIcon: Icon(Icons.person),
+        label: 'Profile',
+      ),
+    ],
+  );
+
+  void _openChat() => Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const ChatBotScreen()),
+  );
+  void _addresses() => Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const AddressScreen()),
+  );
 }

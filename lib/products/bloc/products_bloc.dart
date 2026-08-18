@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:bloc_examples/products/bloc/product_event.dart';
 import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/data/product_services.dart';
+import 'package:bloc_examples/utils/debounce.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductsBloc extends Bloc<ProductEvent, ProductState> {
@@ -11,6 +12,12 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
 
   ProductsBloc() : super(ProductState()) {
     on<FetchProduct>(_onFetchProduct);
+    on<FetchCategories>(_onFetchCategories);
+    on<FetchProductsByCategory>(_onFetchProductsByCategory);
+    on<SearchProducts>(
+      _onSearchProducts,
+      transformer: debounce(const Duration(milliseconds: 400)),
+    );
   }
 
   Future<void> _onFetchProduct(
@@ -31,7 +38,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
           ),
         );
       } else {
-        final start = (state.products.length / _limit).ceil();
+        final start = state.products.length;
 
         final products = await api.fetchProducts(start, _limit);
         emit(
@@ -46,6 +53,143 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
       }
     } catch (e) {
       log("product error $e");
+      emit(state.copyWith(status: ProductStatus.failure));
+    }
+  }
+
+  Future<void> _onFetchCategories(
+    FetchCategories event,
+    Emitter<ProductState> emit,
+  ) async {
+    try {
+      emit(state.copyWith(status: ProductStatus.categoryLoading));
+      final categories = await api.fetchCategories();
+      emit(state.copyWith(status: ProductStatus.categoryLoaded));
+      return emit(state.copyWith(categories: categories));
+    } catch (e) {
+      log("getting categories error $e");
+      emit(state.copyWith(status: ProductStatus.failure));
+    }
+  }
+
+  Future<void> _onFetchProductsByCategory(
+    FetchProductsByCategory event,
+    Emitter<ProductState> emit,
+  ) async {
+    if (state.selectedCategory?.name != event.category.name) {
+      emit(
+        state.copyWith(
+          status: ProductStatus.categoryLoading,
+          selectedCategory: event.category,
+          isLastCategoryProduct: false,
+          categoryProducts: [],
+        ),
+      );
+    }
+    if (state.isLastCategoryProduct) {
+      emit(state.copyWith(status: ProductStatus.categoryLoaded));
+      return;
+    }
+
+    try {
+      if (state.categoryProducts.isEmpty) {
+        final products = await api.fetchProductsbyCategory(
+          category: event.category.name ?? "",
+          start: 0,
+          limit: _limit,
+        );
+
+        return emit(
+          state.copyWith(
+            status: ProductStatus.categoryLoaded,
+            categoryProducts: products,
+            isLastCategoryProduct: products.length < _limit,
+          ),
+        );
+      } else {
+        final start = state.categoryProducts.length;
+
+        final products = await api.fetchProductsbyCategory(
+          category: event.category.name ?? "",
+          start: start,
+          limit: _limit,
+        );
+
+        return emit(
+          products.isEmpty
+              ? state.copyWith(
+                  isLastCategoryProduct: true,
+                  status: ProductStatus.categoryLoaded,
+                )
+              : state.copyWith(
+                  status: ProductStatus.categoryLoaded,
+                  categoryProducts: List.of(state.categoryProducts)
+                    ..addAll(products),
+                  isLastCategoryProduct: products.length < _limit,
+                ),
+        );
+      }
+    } catch (e) {
+      log("getting products by category error $e");
+      emit(state.copyWith(status: ProductStatus.failure));
+    }
+  }
+
+  Future<void> _onSearchProducts(
+    SearchProducts event,
+    Emitter<ProductState> emit,
+  ) async {
+    final query = event.query.trim();
+    if (query.isEmpty) {
+      emit(
+        state.copyWith(
+          searchQuery: '',
+          searchResults: const [],
+          status: ProductStatus.searchLoaded,
+          isLastSearchProduct: true,
+        ),
+      );
+      return;
+    }
+
+    try {
+      emit(
+        state.copyWith(
+          status: ProductStatus.searchLoading,
+          searchQuery: query,
+          isLastSearchProduct: false,
+        ),
+      );
+
+      final index = state.searchResults.length;
+
+      final products = await api.searchProducts(
+        search: query,
+        index: index,
+        limit: _limit,
+      );
+
+      // log("get resp $products");
+
+      return emit(
+        products.isEmpty
+            ? state.copyWith(
+                searchQuery: query,
+                isLastSearchProduct: true,
+                status: ProductStatus.searchLoaded,
+                searchResults: [],
+              )
+            : state.copyWith(
+                searchQuery: query,
+                status: ProductStatus.searchLoaded,
+                searchResults: state.searchQuery == query
+                    ? [...state.searchResults, ...products]
+                    : products,
+                isLastSearchProduct: products.length < _limit,
+              ),
+      );
+    } catch (e) {
+      log("search products error $e");
       emit(state.copyWith(status: ProductStatus.failure));
     }
   }

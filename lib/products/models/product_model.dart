@@ -61,9 +61,11 @@ class ProductModel {
     title: json["title"],
     description: json["description"],
     category: json["category"],
-    price: json["price"]?.toDouble(),
-    discountPercentage: json["discountPercentage"]?.toDouble(),
-    rating: json["rating"]?.toDouble(),
+    price: json["price"] != null ? (json["price"] as num).toDouble() : null,
+    discountPercentage: json["discountPercentage"] != null
+        ? (json["discountPercentage"] as num).toDouble()
+        : null,
+    rating: json["rating"] != null ? (json["rating"] as num).toDouble() : null,
     stock: json["stock"],
     tags: json["tags"] == null
         ? []

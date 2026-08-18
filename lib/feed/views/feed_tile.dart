@@ -1,6 +1,6 @@
 import 'package:bloc_examples/feed/models/feed_model.dart';
-import 'package:bloc_examples/utils/colors.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:readmore/readmore.dart';
@@ -46,7 +46,7 @@ class _FeedTileState extends State<FeedTile> {
                   child: customText(
                     text: widget.post.id,
                     maxLines: 1,
-                    color: kWhiteColor,
+                    color: AppColors.text,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -89,18 +89,18 @@ class _FeedTileState extends State<FeedTile> {
                         },
                   child: Icon(
                     isLiked ? Icons.favorite : Icons.favorite_outline,
-                    color: kWhiteColor,
+                    color: AppColors.text,
                   ),
                 ),
                 ReadMoreText(
                   "${widget.post.id}  ${widget.post.caption}",
                   trimMode: TrimMode.Line,
-                  style: customTextStyle(fontSize: 14, color: kWhiteColor),
+                  style: customTextStyle(fontSize: 14, color: AppColors.text),
                   trimCollapsedText: " ",
                   trimExpandedText: "  show less",
-                  moreStyle: customTextStyle(color: kTextSecondaryColor),
-                  lessStyle: customTextStyle(color: kTextSecondaryColor),
-                  delimiterStyle: customTextStyle(color: kTextSecondaryColor),
+                  moreStyle: customTextStyle(color: AppColors.muted),
+                  lessStyle: customTextStyle(color: AppColors.muted),
+                  delimiterStyle: customTextStyle(color: AppColors.muted),
                 ),
               ],
             ),

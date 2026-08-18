@@ -1,0 +1,103 @@
+import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
+import 'package:bloc_examples/profile/bloc/profile_event.dart';
+import 'package:bloc_examples/profile/bloc/profile_state.dart';
+import 'package:bloc_examples/profile/models/profile_model.dart';
+import 'package:bloc_examples/utils/cuatom_button.dart';
+import 'package:bloc_examples/utils/custom_text_field.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
+import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({super.key});
+
+  @override
+  State<EditProfileScreen> createState() => _EditProfileScreenState();
+}
+
+class _EditProfileScreenState extends State<EditProfileScreen> {
+  final _profileKey = GlobalKey<FormState>();
+  TextEditingController nameController = TextEditingController();
+  FocusNode nameFocus = FocusNode();
+
+  TextEditingController mobileNumberController = TextEditingController();
+  FocusNode mobileNumberFocus = FocusNode();
+
+  TextEditingController emailController = TextEditingController();
+  FocusNode emailFocus = FocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _profileKey,
+      child: AuroraScaffold(
+        title: "Profile",
+        bottomNavigationBar: BottomAppBar(
+          color: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          child: BlocBuilder<ProfileBloc, ProfileState>(
+            builder: (context, state) {
+              return state.status == ProfileStatus.loading
+                  ? Center(child: CircularProgressIndicator.adaptive())
+                  : CustomButton(
+                      label: "Save",
+                      onPressed: () {
+                        if (_profileKey.currentState?.validate() == true) {
+                          context.read<ProfileBloc>().add(
+                            UpdateProfile(
+                              ProfileModel(
+                                name: nameController.text.trim(),
+                                mobileNumber: mobileNumberController.text
+                                    .trim(),
+                                email: emailController.text.trim(),
+                              ),
+                            ),
+                          );
+                          if (state.status == ProfileStatus.profileAddSuccess) {
+                            Navigator.pop(context);
+                          }
+                        }
+                      },
+                    );
+            },
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          physics: BouncingScrollPhysics(),
+          child: Column(
+            spacing: 18,
+            children: [
+              customTextField(
+                context: context,
+                label: "Full Name",
+                icon: Icon(Icons.person_2, color: AppColors.muted),
+                controller: nameController,
+                currentFocus: nameFocus,
+                nextFocus: mobileNumberFocus,
+              ),
+              customTextField(
+                context: context,
+                label: "Mobile Number",
+                icon: Icon(Icons.phone_android, color: AppColors.muted),
+                controller: mobileNumberController,
+                currentFocus: mobileNumberFocus,
+                nextFocus: emailFocus,
+                isMobileNumber: true,
+              ),
+              customTextField(
+                context: context,
+                label: "Email",
+                icon: Icon(Icons.email, color: AppColors.muted),
+                controller: emailController,
+                currentFocus: emailFocus,
+                isEmail: true,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

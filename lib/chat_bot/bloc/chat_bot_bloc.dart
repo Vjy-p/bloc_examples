@@ -20,6 +20,7 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
     _chatSession = _model.startChat();
 
     on<PickImageEvent>(_onPickImage);
+    on<RemoveImageEvent>(_onRemoveImage);
     on<SendMessageEvent>(_onSendMessage);
   }
 
@@ -30,8 +31,17 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
     final picker = ImagePicker();
     final image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
+      log("picked image ${image.name}");
       emit(state.copyWith(selectedImage: File(image.path)));
     }
+  }
+
+  Future<void> _onRemoveImage(
+    RemoveImageEvent event,
+    Emitter<ChatBotState> emit,
+  ) async {
+    emit(state.copyWith(selectedImage: null, clearImage: true));
+    log("removed image ${state.selectedImage?.path}");
   }
 
   Future<void> _onSendMessage(

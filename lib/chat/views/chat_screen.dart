@@ -1,9 +1,9 @@
 import 'package:bloc_examples/chat/bloc/chat_bloc.dart';
 import 'package:bloc_examples/chat/bloc/chat_event.dart';
 import 'package:bloc_examples/chat/bloc/chat_state.dart';
-import 'package:bloc_examples/utils/colors.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -49,16 +49,16 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kTextSecondaryColor,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: customText(
           text: "Chat",
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: kBlackColor,
+          color: AppColors.text,
         ),
-        backgroundColor: kTextSecondaryColor,
-        surfaceTintColor: kTextSecondaryColor,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: AppColors.background,
       ),
       body: BlocListener<ChatBloc, ChatState>(
         listenWhen: (previous, current) =>
@@ -84,14 +84,14 @@ class _ChatScreenState extends State<ChatScreen> {
                     customText(
                       text: "Something went wrong!",
                       fontSize: 18,
-                      color: kTextColor,
+                      color: AppColors.text,
                     ),
-                    customButton(
-                      onTap: () {
+                    CustomButton(
+                      onPressed: () {
                         context.read<ChatBloc>().add(ChatInitialized());
                         context.read<ChatBloc>().add(ChatHistoryRequested());
                       },
-                      text: "Retry",
+                      label: "Retry",
                     ),
                   ],
                 ),
@@ -132,8 +132,8 @@ class _ChatScreenState extends State<ChatScreen> {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: kWhiteColor),
-          color: kWhiteColor,
+          border: Border.all(color: AppColors.muted),
+          color: AppColors.muted,
         ),
         clipBehavior: Clip.antiAliasWithSaveLayer,
         child: Row(
@@ -145,7 +145,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 style: GoogleFonts.ubuntu(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: kBlackColor,
+                  color: AppColors.text,
                 ),
                 controller: messageController,
                 decoration: InputDecoration(
@@ -154,11 +154,11 @@ class _ChatScreenState extends State<ChatScreen> {
                     style: GoogleFonts.ubuntu(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
-                      color: kTextSecondaryColor,
+                      color: AppColors.background,
                     ),
                   ),
                   filled: true,
-                  fillColor: kWhiteColor,
+                  fillColor: AppColors.muted,
                   enabled: true,
                   isDense: true,
                   border: OutlineInputBorder(
@@ -200,7 +200,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     messageController.clear();
                   }
                 },
-                icon: Icon(Icons.send, color: kButtonColor),
+                icon: Icon(Icons.send, color: AppColors.cyanSoft),
               ),
             ),
           ],
@@ -226,12 +226,12 @@ class _ChatScreenState extends State<ChatScreen> {
                   bottomRight: const Radius.circular(0),
                   bottomLeft: Radius.circular(12),
                 ),
-                color: kWhiteColor,
+                color: AppColors.muted,
               ),
               child: customText(
                 text: message,
                 textAlign: TextAlign.left,
-                color: kBlackColor.withValues(alpha: 0.9),
+                color: AppColors.text.withValues(alpha: 0.9),
               ),
             ),
           ),
@@ -240,7 +240,7 @@ class _ChatScreenState extends State<ChatScreen> {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: kGreenAccentColor,
+                color: AppColors.success,
               ),
               padding: EdgeInsets.all(14),
               child: customText(text: "U", fontWeight: FontWeight.w900),
@@ -263,7 +263,7 @@ class _ChatScreenState extends State<ChatScreen> {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: kGreenAccentColor,
+                color: AppColors.success,
               ),
               padding: EdgeInsets.all(14),
               child: customText(text: "O", fontWeight: FontWeight.w900),
@@ -279,12 +279,12 @@ class _ChatScreenState extends State<ChatScreen> {
                   bottomRight: Radius.circular(12),
                   bottomLeft: Radius.circular(12),
                 ),
-                color: kWhiteColor,
+                color: AppColors.muted,
               ),
               child: customText(
                 text: message,
                 textAlign: TextAlign.right,
-                color: kBlackColor.withValues(alpha: 0.9),
+                color: AppColors.text.withValues(alpha: 0.9),
               ),
             ),
           ),

@@ -1,0 +1,19 @@
+class ProfileModel {
+  String? name;
+  String? mobileNumber;
+  String? email;
+
+  ProfileModel({this.name, this.mobileNumber, this.email});
+
+  factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
+    name: json['name'],
+    mobileNumber: json['mobile_number'],
+    email: json['email'],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "name": name,
+    "mobile_number": mobileNumber,
+    "email": email,
+  };
+}
