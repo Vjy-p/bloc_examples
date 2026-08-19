@@ -1,6 +1,7 @@
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/bloc/profile_event.dart';
 import 'package:bloc_examples/profile/bloc/profile_state.dart';
+import 'package:bloc_examples/profile/data/profile_services.dart';
 import 'package:bloc_examples/profile/models/profile_model.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
@@ -26,6 +27,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   TextEditingController emailController = TextEditingController();
   FocusNode emailFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    if (mounted) initialise();
+  }
+
+  Future<void> initialise() async {
+    final userDetails = await ProfileServices().getProfile();
+    nameController.text = userDetails?.name ?? "";
+    mobileNumberController.text = userDetails?.mobileNumber ?? "";
+    emailController.text = userDetails?.email ?? "";
+  }
 
   @override
   Widget build(BuildContext context) {

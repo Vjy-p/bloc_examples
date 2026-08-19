@@ -89,7 +89,7 @@ Widget customTextField({
         borderRadius: BorderRadius.circular(borderRadius ?? 10),
       ),
       filled: true,
-      fillColor: AppColors.background,
+      fillColor: AppColors.surface.withValues(alpha: 0.5),
     ),
     onChanged: onChanged,
     onFieldSubmitted:

@@ -10,11 +10,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final ProfileServices services = ProfileServices();
 
   ProfileBloc() : super(ProfileState()) {
-    on<FetchProfile>(_fetchAddress);
+    on<FetchProfile>(_fetchProfile);
     on<UpdateProfile>(_updateProfile);
   }
 
-  Future<void> _fetchAddress(
+  Future<void> _fetchProfile(
     FetchProfile event,
     Emitter<ProfileState> emit,
   ) async {

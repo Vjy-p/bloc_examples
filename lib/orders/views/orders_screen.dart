@@ -1,4 +1,5 @@
 import 'package:bloc_examples/orders/bloc/order_bloc.dart';
+import 'package:bloc_examples/orders/models/order_status.dart';
 import 'package:bloc_examples/orders/views/order_details_screen.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
@@ -72,7 +73,7 @@ class OrdersScreen extends StatelessWidget {
                             ),
                             const Spacer(),
                             TextButton(
-                              onPressed: () {},
+                              onPressed: null,
                               child: const Text('TRACK'),
                             ),
                           ],
@@ -90,7 +91,7 @@ class OrdersScreen extends StatelessWidget {
 }
 
 class _Status extends StatelessWidget {
-  final String status;
+  final OrderStatus status;
   const _Status({required this.status});
   @override
   Widget build(BuildContext context) => Container(
@@ -101,7 +102,7 @@ class _Status extends StatelessWidget {
       border: Border.all(color: AppColors.cyan.withValues(alpha: .35)),
     ),
     child: Text(
-      status,
+      status.name,
       style: Theme.of(
         context,
       ).textTheme.labelLarge?.copyWith(color: AppColors.cyan),

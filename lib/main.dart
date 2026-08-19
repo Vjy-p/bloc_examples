@@ -1,5 +1,6 @@
 import 'package:bloc_examples/chat_bot/bloc/chat_bot_bloc.dart';
 import 'package:bloc_examples/home_screen.dart';
+import 'package:bloc_examples/notifications/bloc/notifications_bloc.dart';
 import 'package:bloc_examples/orders/bloc/order_bloc.dart';
 import 'package:bloc_examples/orders/bloc/order_event.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
@@ -29,6 +30,7 @@ class MyApp extends StatelessWidget {
       BlocProvider(create: (_) => ChatBotBloc()),
       BlocProvider(create: (_) => ProfileBloc()),
       BlocProvider(create: (_) => WishlistBloc()),
+      BlocProvider(create: (_) => NotificationsBloc()),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,

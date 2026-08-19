@@ -1,5 +1,6 @@
 import 'package:bloc_examples/address/bloc/address_bloc.dart';
 import 'package:bloc_examples/home_screen.dart';
+import 'package:bloc_examples/notifications/views/notifications_screen.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/views/edit_profile_screen.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
@@ -139,9 +140,16 @@ class ProfileScreen extends StatelessWidget {
                     icon: Icons.credit_card_outlined,
                     title: 'Payment methods',
                   ),
-                  const _Setting(
+                  _Setting(
                     icon: Icons.notifications_none,
                     title: 'Notifications',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        (MaterialPageRoute(
+                          builder: (_) => NotificationsScreen(),
+                        )),
+                      );
+                    },
                   ),
                   const _Setting(
                     icon: Icons.shield_outlined,
@@ -192,13 +200,16 @@ class _Setting extends StatelessWidget {
   final IconData icon;
   final String title;
   final bool danger;
+  final Function()? onTap;
   const _Setting({
     required this.icon,
     required this.title,
     this.danger = false,
+    this.onTap,
   });
   @override
   Widget build(BuildContext context) => ListTile(
+    onTap: onTap,
     contentPadding: EdgeInsets.zero,
     leading: Icon(icon, color: danger ? AppColors.danger : AppColors.muted),
     title: Text(

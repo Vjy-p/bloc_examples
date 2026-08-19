@@ -1,3 +1,4 @@
+import 'package:bloc_examples/orders/models/order_status.dart';
 import 'package:bloc_examples/products/models/product_model.dart';
 import 'package:equatable/equatable.dart';
 
@@ -13,8 +14,12 @@ class OrderState extends Equatable {
 class OrderSummary extends Equatable {
   final String id;
   final List<ProductModel> products;
-  final String status;
+  final OrderStatus status;
   final DateTime createdAt;
+  final DateTime? confirmedAt;
+  final DateTime? dispatchedAt;
+  final DateTime? outForDeliveredAt;
+  final DateTime? deliveredAt;
   final double total;
   const OrderSummary({
     required this.id,
@@ -22,6 +27,10 @@ class OrderSummary extends Equatable {
     required this.status,
     required this.createdAt,
     required this.total,
+    this.confirmedAt,
+    this.dispatchedAt,
+    this.outForDeliveredAt,
+    this.deliveredAt,
   });
   @override
   List<Object?> get props => [id, status, total, createdAt];

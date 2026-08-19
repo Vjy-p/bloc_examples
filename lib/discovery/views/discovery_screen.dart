@@ -1,6 +1,7 @@
 import 'package:bloc_examples/cart/views/cart_screen.dart';
 import 'package:bloc_examples/categories/views/category_screen.dart';
 import 'package:bloc_examples/discovery/views/search_screen.dart';
+import 'package:bloc_examples/notifications/views/notifications_screen.dart';
 import 'package:bloc_examples/products/bloc/product_event.dart';
 import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/bloc/products_bloc.dart';
@@ -63,12 +64,33 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 ),
                 const Spacer(),
                 IconButton(
+                  style: ButtonStyle(
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity.compact,
+                    padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                  ),
                   onPressed: () {
                     Navigator.of(
                       context,
                     ).push(MaterialPageRoute(builder: (_) => CartScreen()));
                   },
-                  icon: const Icon(Icons.shopping_bag_outlined),
+                  icon: const Icon(
+                    Icons.shopping_basket_rounded,
+                    color: AppColors.muted,
+                  ),
+                ),
+                IconButton(
+                  style: ButtonStyle(
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity.compact,
+                    padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => NotificationsScreen()),
+                    );
+                  },
+                  icon: Icon(Icons.notifications, color: AppColors.muted),
                 ),
               ],
             ),

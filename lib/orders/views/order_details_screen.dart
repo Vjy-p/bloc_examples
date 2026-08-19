@@ -1,4 +1,5 @@
 import 'package:bloc_examples/orders/bloc/order_state.dart';
+import 'package:bloc_examples/orders/views/order_track.dart';
 import 'package:bloc_examples/products/models/product_model.dart';
 import 'package:bloc_examples/products/views/product_details_screen.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
@@ -30,7 +31,8 @@ class OrderDetailsScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                _Status(status: order.status),
+
+                // _Status(status: order.status),
               ],
             ),
             const SizedBox(height: 16),
@@ -53,12 +55,20 @@ class OrderDetailsScreen extends StatelessWidget {
               '${order.products.length} products · \$${order.total.toStringAsFixed(2)}',
               style: Theme.of(context).textTheme.bodyLarge,
             ),
-            const SizedBox(height: 14),
-            const LinearProgressIndicator(
-              value: .58,
-              minHeight: 3,
-              color: AppColors.cyan,
-              backgroundColor: Colors.white12,
+            const SizedBox(height: 26),
+            GlassCard(
+              padding: EdgeInsetsGeometry.zero,
+              child: ExpansionTile(
+                title: Text("Track"),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                collapsedShape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(16),
+                ),
+                childrenPadding: EdgeInsets.symmetric(horizontal: 10),
+                children: [AnimatedOrderTracker(order: order)],
+              ),
             ),
             const SizedBox(height: 10),
             Row(

@@ -60,6 +60,8 @@ class AuroraScaffold extends StatelessWidget {
               color: AuroraColors.cyan,
               opacity: 0.10,
               shadowOpacity: 0.05,
+              blurRadius: 120,
+              spreadRadius: 60,
             ),
             const _AuroraOrb(
               alignment: Alignment(8, -0.5),
@@ -133,6 +135,7 @@ class _AuroraOrb extends StatelessWidget {
             BoxShadow(
               color: color.withValues(alpha: shadowOpacity),
               blurRadius: blurRadius,
+              spreadRadius: spreadRadius,
             ),
           ],
         ),
