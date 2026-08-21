@@ -24,13 +24,18 @@ class ProfileServices {
     }
   }
 
-  Future<void> setProfile({required ProfileModel profile}) async {
+  Future<bool> setProfile({required ProfileModel profile}) async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      await prefs.setString("profile", (jsonEncode(profile)).toString());
+      final resp = await prefs.setString(
+        "profile",
+        (jsonEncode(profile)).toString(),
+      );
       log("save profile ${profile.toString()}");
+      return resp;
     } catch (e, stackTree) {
       log("error save profile $e $stackTree");
+      return false;
     }
   }
 }

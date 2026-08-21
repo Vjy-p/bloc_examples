@@ -207,23 +207,3 @@ class OrderDetailsScreen extends StatelessWidget {
     );
   }
 }
-
-class _Status extends StatelessWidget {
-  final String status;
-  const _Status({required this.status});
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-    decoration: BoxDecoration(
-      color: AppColors.cyan.withValues(alpha: .08),
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: AppColors.cyan.withValues(alpha: .35)),
-    ),
-    child: Text(
-      status,
-      style: Theme.of(
-        context,
-      ).textTheme.labelLarge?.copyWith(color: AppColors.cyan),
-    ),
-  );
-}

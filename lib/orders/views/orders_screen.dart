@@ -58,26 +58,24 @@ class OrdersScreen extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         const SizedBox(height: 14),
-                        const LinearProgressIndicator(
-                          value: .58,
+                        LinearProgressIndicator(
+                          value: o.status == OrderStatus.delivered
+                              ? 1
+                              : o.status == OrderStatus.outForDelivery
+                              ? .8
+                              : o.status == OrderStatus.dispatched
+                              ? .5
+                              : 0.1,
                           minHeight: 3,
                           color: AppColors.cyan,
                           backgroundColor: Colors.white12,
                         ),
                         const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Text(
-                              'Estimated delivery · Tomorrow',
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                            const Spacer(),
-                            TextButton(
-                              onPressed: null,
-                              child: const Text('TRACK'),
-                            ),
-                          ],
-                        ),
+                        if (o.status != OrderStatus.delivered)
+                          Text(
+                            'Estimated delivery · Tomorrow',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
                       ],
                     ),
                   ),

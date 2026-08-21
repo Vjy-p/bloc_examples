@@ -1,90 +1,189 @@
-import '../../core/network/api_client.dart';
-import '../../core/storage/auth_token_store.dart';
+import 'dart:developer';
+
+import 'package:bloc_examples/profile/data/profile_services.dart';
+import 'package:bloc_examples/profile/models/profile_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthSession {
   final String accessToken;
   final String? refreshToken;
-  final Map<String, dynamic>? user;
+  final ProfileModel? user;
 
   const AuthSession({required this.accessToken, this.refreshToken, this.user});
 }
 
-abstract class AuthRepository {
-  Future<AuthSession> signIn({required String email, required String password});
-  Future<AuthSession> signUp({
-    required String name,
-    required String email,
-    required String password,
-  });
-  Future<void> logout();
-  Future<String?> currentToken();
-}
+class AuthRepository {
+  ProfileServices profileServices = ProfileServices();
 
-class RemoteAuthRepository implements AuthRepository {
-  final ApiClient api;
-  final AuthTokenStore tokens;
+  Future<bool> loginCheck() async {
+    final bool resp = await isLoggedIn();
+    return resp;
+  }
 
-  RemoteAuthRepository({required this.api, AuthTokenStore? tokens})
-    : tokens = tokens ?? AuthTokenStore();
+  Future<ProfileModel?> checkUser() async {
+    final ProfileModel? respProfile = await profileServices.getProfile();
 
-  @override
+    if (respProfile != null) {
+      return respProfile;
+    } else {
+      return null;
+    }
+  }
+
   Future<AuthSession> signIn({
     required String email,
     required String password,
   }) async {
-    final data = await api.post(
-      '/auth/login',
-      body: {'email': email, 'password': password},
-    );
-    final map = Map<String, dynamic>.from(data as Map);
-    final token = (map['accessToken'] ?? map['token'] ?? '').toString();
-    if (token.isEmpty) {
-      throw StateError(
-        'Authentication response did not contain an access token.',
-      );
+    final ProfileModel? resp = await profileServices.getProfile();
+    final bool respAuth = await setLoggedIn(value: true);
+
+    if (resp != null && respAuth) {
+      if (resp.password == password && email == resp.email) {
+        return AuthSession(accessToken: "", user: resp);
+      } else {
+        throw Exception("Credentials miss-match");
+      }
+    } else {
+      throw Exception("Something went wrong!");
     }
-    await tokens.save(
-      accessToken: token,
-      refreshToken: map['refreshToken']?.toString(),
-    );
-    return AuthSession(
-      accessToken: token,
-      refreshToken: map['refreshToken']?.toString(),
-      user: map['user'] as Map<String, dynamic>?,
-    );
   }
 
-  @override
   Future<AuthSession> signUp({
     required String name,
+    required String number,
     required String email,
     required String password,
   }) async {
-    final data = await api.post(
-      '/auth/register',
-      body: {'name': name, 'email': email, 'password': password},
+    final resp = await profileServices.setProfile(
+      profile: ProfileModel(
+        name: name,
+        mobileNumber: number,
+        email: email,
+        password: password,
+      ),
     );
-    final map = Map<String, dynamic>.from(data as Map);
-    final token = (map['accessToken'] ?? map['token'] ?? '').toString();
-    if (token.isEmpty) {
-      throw StateError(
-        'Registration response did not contain an access token.',
+
+    final bool respAuth = await setLoggedIn(value: true);
+
+    if (resp && respAuth) {
+      return AuthSession(
+        accessToken: "",
+        user: ProfileModel(
+          name: name,
+          mobileNumber: number,
+          email: email,
+          password: password,
+        ),
       );
+    } else {
+      throw Exception("Something went wrong!");
     }
-    await tokens.save(
-      accessToken: token,
-      refreshToken: map['refreshToken']?.toString(),
-    );
-    return AuthSession(
-      accessToken: token,
-      refreshToken: map['refreshToken']?.toString(),
-      user: map['user'] as Map<String, dynamic>?,
-    );
   }
 
-  @override
-  Future<void> logout() => tokens.clear();
+  Future<bool> logout() async {
+    try {
+      final bool resp = await setLoggedIn(value: false);
+      return resp;
+    } catch (e, stackTree) {
+      log("Error Log out $e $stackTree");
+      return false;
+    }
+  }
 
-  @override
-  Future<String?> currentToken() => tokens.accessToken;
+  Future<String?> currentToken() async {
+    return null;
+  }
+
+  Future<bool> isLoggedIn() async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final resp = prefs.getBool("isLogged") ?? false;
+      log("get is logged $resp");
+      return resp;
+    } catch (e, stackTree) {
+      log("error get isLogged $e $stackTree");
+      return false;
+    }
+  }
+
+  Future<bool> setLoggedIn({required bool value}) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final resp = prefs.setBool("isLogged", value);
+      log("set is logged $resp");
+      return resp;
+    } catch (e, stackTree) {
+      log("error set isLogged $e $stackTree");
+      return false;
+    }
+  }
 }
+
+// class RemoteAuthRepository implements AuthRepository {
+//   final ApiClient api;
+//   final AuthTokenStore tokens;
+
+//   RemoteAuthRepository({required this.api, AuthTokenStore? tokens})
+//     : tokens = tokens ?? AuthTokenStore();
+
+//   @override
+//   Future<AuthSession> signIn({
+//     required String email,
+//     required String password,
+//   }) async {
+//     final data = await api.post(
+//       '/auth/login',
+//       body: {'email': email, 'password': password},
+//     );
+//     final map = Map<String, dynamic>.from(data as Map);
+//     final token = (map['accessToken'] ?? map['token'] ?? '').toString();
+//     if (token.isEmpty) {
+//       throw StateError(
+//         'Authentication response did not contain an access token.',
+//       );
+//     }
+//     await tokens.save(
+//       accessToken: token,
+//       refreshToken: map['refreshToken']?.toString(),
+//     );
+//     return AuthSession(
+//       accessToken: token,
+//       refreshToken: map['refreshToken']?.toString(),
+//       user: ProfileModel.fromJson(map['user']),
+//     );
+//   }
+
+//   @override
+//   Future<AuthSession> signUp({
+//     required String name,
+//     required String email,
+//     required String password,
+//   }) async {
+//     final data = await api.post(
+//       '/auth/register',
+//       body: {'name': name, 'email': email, 'password': password},
+//     );
+//     final map = Map<String, dynamic>.from(data as Map);
+//     final token = (map['accessToken'] ?? map['token'] ?? '').toString();
+//     if (token.isEmpty) {
+//       throw StateError(
+//         'Registration response did not contain an access token.',
+//       );
+//     }
+//     await tokens.save(
+//       accessToken: token,
+//       refreshToken: map['refreshToken']?.toString(),
+//     );
+//     return AuthSession(
+//       accessToken: token,
+//       refreshToken: map['refreshToken']?.toString(),
+//       user: ProfileModel.fromJson(map['user']),
+//     );
+//   }
+
+//   @override
+//   Future<void> logout() => tokens.clear();
+
+//   @override
+//   Future<String?> currentToken() => tokens.accessToken;
+// }

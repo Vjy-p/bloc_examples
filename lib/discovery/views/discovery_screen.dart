@@ -36,6 +36,16 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return remote.isNotEmpty ? remote : [];
   }
 
+  bool get error {
+    final remote = context.watch<ProductsBloc>().state.status;
+    return remote == ProductStatus.failure;
+  }
+
+  bool get isLoading {
+    final remote = context.watch<ProductsBloc>().state.status;
+    return remote == ProductStatus.categoryLoading;
+  }
+
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
@@ -152,114 +162,154 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             ),
           ),
         ),
-        SliverToBoxAdapter(
-          child: SectionTitle(
-            eyebrow: 'EXPLORE',
-            title: 'Neural categories',
-            onSeeAll: () => widget.onViewAllCategories,
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SizedBox(
-            height: 52,
-            child: BlocBuilder<ProductsBloc, ProductState>(
-              builder: (context, state) {
-                if (state.status == ProductStatus.failure) {
-                  return Center(
-                    child: Column(
-                      spacing: 20,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: "Something went wrong!",
-                          fontSize: 18,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.text,
-                        ),
-                        CustomButton(
-                          label: "Retry",
-                          onPressed: () {
-                            context.read<ProductsBloc>().add(FetchCategories());
-                          },
-                        ),
-                      ],
+        if (isLoading)
+          SliverToBoxAdapter(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 100),
+                child: CircularProgressIndicator(),
+              ),
+            ),
+          )
+        else if (error)
+          SliverToBoxAdapter(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(60),
+                child: Column(
+                  spacing: 20,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomText(
+                      text: "Something went wrong!",
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.text,
                     ),
-                  );
-                }
-
-                if (state.status == ProductStatus.categoryLoading) {
-                  return Center(child: CircularProgressIndicator());
-                }
-
-                return ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: state.categories.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 10),
-                  itemBuilder: (_, i) {
-                    return InkWell(
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                CategoryScreen(category: state.categories[i]),
-                          ),
-                        );
+                    CustomButton(
+                      label: "Retry",
+                      onPressed: () {
+                        context.read<ProductsBloc>().add(FetchCategories());
                       },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .045),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.white12),
-                        ),
-                        child: Text(state.categories[i].name ?? ""),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SectionTitle(eyebrow: 'CURATED', title: 'Featured products'),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
-          sliver: SliverGrid(
-            delegate: SliverChildBuilderDelegate((_, i) {
-              final p = products[i % products.length];
-              return BlocBuilder<WishlistBloc, WishlistState>(
-                builder: (_, state) => ProductCard(
-                  product: p,
-                  saved: state.savedIds.contains(p.id),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ProductDetailsScreen(product: p),
-                      ),
-                    );
-                  },
-                  onSave: () =>
-                      context.read<WishlistBloc>().add(ToggleSaved(p)),
-                  onAdd: () => context.read<CartBloc>().add(
-                    UpdateProduct(p.id ?? 0, p, 1),
-                  ),
+                    ),
+                  ],
                 ),
-              );
-            }, childCount: products.isEmpty ? 0 : 8),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: .64,
+              ),
+            ),
+          )
+        else ...[
+          SliverToBoxAdapter(
+            child: SectionTitle(
+              eyebrow: 'EXPLORE',
+              title: 'Neural categories',
+              onSeeAll: () => widget.onViewAllCategories,
             ),
           ),
-        ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 52,
+              child: BlocBuilder<ProductsBloc, ProductState>(
+                builder: (context, state) {
+                  if (state.status == ProductStatus.failure) {
+                    return Center(
+                      child: Column(
+                        spacing: 20,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: "Something went wrong!",
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.text,
+                          ),
+                          CustomButton(
+                            label: "Retry",
+                            onPressed: () {
+                              context.read<ProductsBloc>().add(
+                                FetchCategories(),
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
+                  if (state.status == ProductStatus.categoryLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+
+                  return ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: state.categories.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (_, i) {
+                      return InkWell(
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  CategoryScreen(category: state.categories[i]),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: .045),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Text(state.categories[i].name ?? ""),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SectionTitle(eyebrow: 'CURATED', title: 'Featured products'),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
+            sliver: SliverGrid(
+              delegate: SliverChildBuilderDelegate((_, i) {
+                final p = products[i % products.length];
+                return BlocBuilder<WishlistBloc, WishlistState>(
+                  builder: (_, state) => ProductCard(
+                    product: p,
+                    saved: state.savedIds.contains(p.id),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ProductDetailsScreen(product: p),
+                        ),
+                      );
+                    },
+                    onSave: () =>
+                        context.read<WishlistBloc>().add(ToggleSaved(p)),
+                    onAdd: () => context.read<CartBloc>().add(
+                      UpdateProduct(p.id ?? 0, p, 1),
+                    ),
+                  ),
+                );
+              }, childCount: products.isEmpty ? 0 : 8),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: .64,
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
