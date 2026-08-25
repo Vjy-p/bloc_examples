@@ -10,6 +10,7 @@ class ProfileModel {
     name: json['name'],
     mobileNumber: json['mobile_number'],
     email: json['email'],
+    password: json['password'],
   );
 
   Map<String, dynamic> toJson() => {

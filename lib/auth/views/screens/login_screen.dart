@@ -1,9 +1,10 @@
-import 'package:bloc_examples/auth/bloc/auth_bloc.dart';
-import 'package:bloc_examples/auth/bloc/auth_event.dart';
+import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/auth/bloc/auth_state.dart';
+import 'package:bloc_examples/auth/views/screens/forgot_password.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
+import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,7 +29,7 @@ class _AuthScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return AuroraScaffold(
       bottomNavigationBar: BottomAppBar(
-        child: BlocConsumer<AuthBloc, AuthState>(
+        child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.authenticated) {
               Navigator.of(context).pushReplacement(
@@ -44,8 +45,9 @@ class _AuthScreenState extends State<LoginScreen> {
             return CustomButton(
               label: "Submit",
               onPressed: () {
-                context.read<AuthBloc>().add(
-                  AuthLoginRequested(email.text, password.text),
+                context.read<AuthCubit>().login(
+                  email: email.text,
+                  password: password.text,
                 );
               },
             );
@@ -58,7 +60,6 @@ class _AuthScreenState extends State<LoginScreen> {
         child: Form(
           key: _loginKey,
           child: Column(
-            spacing: 20,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               customTextField(
@@ -69,12 +70,35 @@ class _AuthScreenState extends State<LoginScreen> {
                 currentFocus: emailFocus,
                 nextFocus: passwordFocus,
               ),
-              customTextField(
-                context: context,
-                label: "Password",
-                icon: Icon(Icons.password),
-                controller: password,
-                currentFocus: passwordFocus,
+              Padding(
+                padding: const EdgeInsets.only(top: 20, bottom: 0),
+                child: customTextField(
+                  context: context,
+                  label: "Password",
+                  icon: Icon(Icons.password),
+                  controller: password,
+                  currentFocus: passwordFocus,
+                ),
+              ),
+              Align(
+                alignment: AlignmentGeometry.centerEnd,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => ForgotPasswordScreen(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    "Forgot password",
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppColors.muted,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

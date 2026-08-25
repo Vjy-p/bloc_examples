@@ -1,8 +1,11 @@
 import 'package:bloc_examples/address/bloc/address_bloc.dart';
+import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/home_screen.dart';
+import 'package:bloc_examples/main.dart';
 import 'package:bloc_examples/notifications/views/notifications_screen.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/views/edit_profile_screen.dart';
+import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/wishlist/bloc/wishlist_bloc.dart';
@@ -155,7 +158,10 @@ class ProfileScreen extends StatelessWidget {
                     icon: Icons.shield_outlined,
                     title: 'Privacy & security',
                   ),
-                  const _Setting(
+                  _Setting(
+                    onTap: () async {
+                      await logoutAlertBox(context: context);
+                    },
                     icon: Icons.logout,
                     title: 'Logout',
                     danger: true,
@@ -166,6 +172,61 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Future logoutAlertBox({required BuildContext context}) async {
+    return showAdaptiveDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: EdgeInsets.fromLTRB(16, 30, 16, 20),
+            child: Column(
+              spacing: 40,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text("Are you sure to Logout!", style: TextStyle(fontSize: 20)),
+                Row(
+                  spacing: 20,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomButton(
+                      label: "No",
+                      outlined: true,
+                      buttonColor: AppColors.muted,
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    CustomButton(
+                      label: "Yes",
+                      onPressed: () async {
+                        bool resp = await context.read<AuthCubit>().logout();
+                        if (resp) {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (context) => SplashScreen(),
+                            ),
+                          );
+                          // Navigator.of(context).pop();
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

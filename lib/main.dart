@@ -1,5 +1,4 @@
-import 'package:bloc_examples/auth/bloc/auth_bloc.dart';
-import 'package:bloc_examples/auth/bloc/auth_event.dart';
+import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import 'package:bloc_examples/auth/views/screens/login_screen.dart';
 import 'package:bloc_examples/auth/views/screens/sign_up_screen.dart';
@@ -37,13 +36,12 @@ class MyApp extends StatelessWidget {
       BlocProvider(create: (_) => ProfileBloc()),
       BlocProvider(create: (_) => WishlistBloc()),
       BlocProvider(create: (_) => NotificationsBloc()),
-      BlocProvider(create: (_) => AuthBloc()),
+      BlocProvider(create: (_) => AuthCubit()),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'NEON_CORE',
       theme: AppTheme.dark,
-
       home: SplashScreen(),
     ),
   );
@@ -54,23 +52,23 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.read<AuthBloc>().add(AuthCheckRequested());
+    context.read<AuthCubit>().authCheckRequested();
     return AuroraScaffold(
       showAppBar: false,
-      child: BlocConsumer<AuthBloc, AuthState>(
+      child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.authenticated && state.user != null) {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (context) => HomeScreen()));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => HomeScreen()),
+            );
           } else if (state.user != null) {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (context) => LoginScreen()));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => LoginScreen()),
+            );
           } else if (!state.authenticated && state.user == null) {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (context) => SignUpScreen()));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => SignUpScreen()),
+            );
           }
         },
         builder: (context, state) {

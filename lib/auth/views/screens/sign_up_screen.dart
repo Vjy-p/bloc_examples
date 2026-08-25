@@ -1,5 +1,4 @@
-import 'package:bloc_examples/auth/bloc/auth_bloc.dart';
-import 'package:bloc_examples/auth/bloc/auth_event.dart';
+import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
@@ -36,7 +35,7 @@ class _AuthScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     return AuroraScaffold(
       bottomNavigationBar: BottomAppBar(
-        child: BlocConsumer<AuthBloc, AuthState>(
+        child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.authenticated) {
               Navigator.of(context).pushReplacement(
@@ -52,14 +51,20 @@ class _AuthScreenState extends State<SignUpScreen> {
             return CustomButton(
               label: "Submit",
               onPressed: () {
-                context.read<AuthBloc>().add(
-                  AuthSignUpRequested(
-                    name.text,
-                    number.text,
-                    email.text,
-                    password.text,
-                  ),
-                );
+                if (_signUpKey.currentState?.validate() == true) {
+                  if (password.text.trim() == confirmPassword.text.trim()) {
+                    context.read<AuthCubit>().signUp(
+                      name: name.text,
+                      number: number.text,
+                      email: email.text,
+                      password: password.text,
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Password miss-match")),
+                    );
+                  }
+                }
               },
             );
           },

@@ -43,23 +43,26 @@ class CustomButton extends StatelessWidget {
       ],
     );
     return SizedBox(
-      height: 48,
+      // height: 22,
       child: outlined
           ? OutlinedButton(
               onPressed: onPressed,
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.cyan,
-                side: const BorderSide(color: AppColors.cyan),
+                foregroundColor: buttonColor ?? AppColors.cyan,
+                side: BorderSide(color: buttonColor ?? AppColors.cyan),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(16),
                 ),
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
               ),
               child: child,
             )
           : DecoratedBox(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.cyan, AppColors.violet],
+                gradient: LinearGradient(
+                  colors: [buttonColor ?? AppColors.cyan, AppColors.violet],
                 ),
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: [
@@ -76,8 +79,11 @@ class CustomButton extends StatelessWidget {
                   shadowColor: Colors.transparent,
                   foregroundColor: AppColors.background,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(16),
                   ),
+                  visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 ),
                 child: child,
               ),

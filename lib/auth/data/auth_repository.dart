@@ -30,17 +30,21 @@ class AuthRepository {
     }
   }
 
-  Future<AuthSession> signIn({
+  Future<AuthSession?> signIn({
     required String email,
     required String password,
   }) async {
     final ProfileModel? resp = await profileServices.getProfile();
-    final bool respAuth = await setLoggedIn(value: true);
 
-    if (resp != null && respAuth) {
+    if (resp != null) {
+      log(
+        "${resp.password == password} ${email == resp.email} // ${resp.password} $password $email ${resp.email}",
+      );
       if (resp.password == password && email == resp.email) {
+        await setLoggedIn(value: true);
         return AuthSession(accessToken: "", user: resp);
       } else {
+        // return Exception("Credentials miss-match");
         throw Exception("Credentials miss-match");
       }
     } else {
@@ -80,6 +84,16 @@ class AuthRepository {
     }
   }
 
+  Future<bool> resetPassword({required ProfileModel profile}) async {
+    try {
+      final resp = await profileServices.setProfile(profile: profile);
+      return resp;
+    } catch (e, stackTree) {
+      log("Error reset password $e $stackTree");
+      return false;
+    }
+  }
+
   Future<bool> logout() async {
     try {
       final bool resp = await setLoggedIn(value: false);
@@ -109,8 +123,9 @@ class AuthRepository {
   Future<bool> setLoggedIn({required bool value}) async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final resp = prefs.setBool("isLogged", value);
-      log("set is logged $resp");
+      final resp = await prefs.setBool("isLogged", value);
+      log("set Logged in $value");
+      isLoggedIn();
       return resp;
     } catch (e, stackTree) {
       log("error set isLogged $e $stackTree");
