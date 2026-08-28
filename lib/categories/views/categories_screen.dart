@@ -3,6 +3,7 @@ import 'package:bloc_examples/products/bloc/product_event.dart';
 import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/bloc/products_bloc.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
+import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
@@ -32,7 +33,14 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           child: SectionTitle(eyebrow: 'CATALOG', title: 'Neural categories'),
         ),
         SliverToBoxAdapter(
-          child: BlocBuilder<ProductsBloc, ProductState>(
+          child: BlocConsumer<ProductsBloc, ProductState>(
+            listener: (context, state) {
+              if (state.status == ProductStatus.categoryLoading) {
+                customLoading();
+              } else {
+                stopLoading();
+              }
+            },
             builder: (context, state) {
               if (state.status == ProductStatus.failure) {
                 return Center(
@@ -56,10 +64,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     ],
                   ),
                 );
-              }
-
-              if (state.status == ProductStatus.categoryLoading) {
-                return Center(child: CircularProgressIndicator());
               }
 
               return GridView.builder(

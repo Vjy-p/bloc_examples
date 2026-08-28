@@ -7,6 +7,7 @@ import 'package:bloc_examples/address/bloc/address_state.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
+import 'package:bloc_examples/utils/custom_toast.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -166,14 +167,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
       log("address ${addressController.text}");
     } catch (e) {
       log("Error Live Location: $e");
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: AppColors.muted,
-            content: customText(text: "Could not get live location: $e"),
-          ),
-        );
-      }
+      customToast(text: "Could not get live location: $e");
     }
   }
 
@@ -283,12 +277,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
                 if (state.status == AddressStatus.addressAddSuccess) {
                   Navigator.pop(context);
                 } else if (state.status == AddressStatus.failure) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      backgroundColor: AppColors.muted,
-                      content: customText(text: "Something went wrong!"),
-                    ),
-                  );
+                  customToast(text: "Something went wrong!");
                 }
               },
               child: CustomButton(

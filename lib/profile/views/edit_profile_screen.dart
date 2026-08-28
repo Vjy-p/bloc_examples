@@ -4,6 +4,7 @@ import 'package:bloc_examples/profile/bloc/profile_state.dart';
 import 'package:bloc_examples/profile/data/profile_services.dart';
 import 'package:bloc_examples/profile/models/profile_model.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
+import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
@@ -50,13 +51,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         bottomNavigationBar: BottomAppBar(
           color: Colors.transparent,
           surfaceTintColor: Colors.transparent,
-          child: BlocBuilder<ProfileBloc, ProfileState>(
+          child: BlocConsumer<ProfileBloc, ProfileState>(
+            listener: (context, state) {
+              if (state.status == ProfileStatus.loading) {
+                customLoading();
+              } else {
+                stopLoading();
+              }
+            },
             builder: (context, state) {
-              return state.status == ProfileStatus.loading
-                  ? Center(child: CircularProgressIndicator.adaptive())
-                  : CustomButton(
-                      label: "Save",
-                      onPressed: () {
+              return CustomButton(
+                label: "Save",
+                onPressed: state.status == ProfileStatus.loading
+                    ? null
+                    : () {
                         if (_profileKey.currentState?.validate() == true) {
                           context.read<ProfileBloc>().add(
                             UpdateProfile(
@@ -73,7 +81,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           }
                         }
                       },
-                    );
+              );
             },
           ),
         ),

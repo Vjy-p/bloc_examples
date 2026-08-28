@@ -4,6 +4,7 @@ import 'package:bloc_examples/auth/views/screens/forgot_password.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
+import 'package:bloc_examples/utils/custom_toast.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:flutter/material.dart';
@@ -36,9 +37,7 @@ class _AuthScreenState extends State<LoginScreen> {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             } else if (state.error != null) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(state.error ?? "")));
+              customToast(text: state.error ?? "");
             }
           },
           builder: (context, state) {

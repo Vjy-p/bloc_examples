@@ -8,10 +8,12 @@ import 'package:bloc_examples/notifications/bloc/notifications_bloc.dart';
 import 'package:bloc_examples/orders/bloc/order_bloc.dart';
 import 'package:bloc_examples/orders/bloc/order_event.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
+import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:bloc_examples/wishlist/bloc/wishlist_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'address/bloc/address_bloc.dart';
 import 'cart/bloc/cart_bloc.dart';
@@ -20,7 +22,23 @@ import 'products/bloc/product_event.dart';
 import 'products/bloc/products_bloc.dart';
 import 'utils/theme/app_theme.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  runApp(const MyApp());
+  configLoading();
+}
+
+void configLoading() {
+  EasyLoading.instance
+    ..displayDuration = const Duration(milliseconds: 2000)
+    ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+    ..loadingStyle = EasyLoadingStyle.dark
+    ..indicatorSize = 45.0
+    ..radius = 10.0
+    ..maskType = EasyLoadingMaskType
+        .black // Dim the background
+    ..userInteractions = false
+    ..dismissOnTap = false;
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -43,6 +61,7 @@ class MyApp extends StatelessWidget {
       title: 'NEON_CORE',
       theme: AppTheme.dark,
       home: SplashScreen(),
+      builder: EasyLoading.init(),
     ),
   );
 }
@@ -57,7 +76,9 @@ class SplashScreen extends StatelessWidget {
       showAppBar: false,
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state.authenticated && state.user != null) {
+          if (state.loading) {
+            customLoading();
+          } else if (state.authenticated && state.user != null) {
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(builder: (context) => HomeScreen()),
             );
@@ -72,7 +93,7 @@ class SplashScreen extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          return Center(child: CircularProgressIndicator.adaptive());
+          return SizedBox();
         },
       ),
     );

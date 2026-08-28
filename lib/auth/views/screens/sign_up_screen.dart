@@ -3,6 +3,7 @@ import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
+import 'package:bloc_examples/utils/custom_toast.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,9 +43,7 @@ class _AuthScreenState extends State<SignUpScreen> {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             } else if (state.error != null) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(state.error ?? "")));
+              customToast(text: state.error ?? "");
             }
           },
           builder: (context, state) {
@@ -60,9 +59,7 @@ class _AuthScreenState extends State<SignUpScreen> {
                       password: password.text,
                     );
                   } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Password miss-match")),
-                    );
+                    customToast(text: "Password miss-match");
                   }
                 }
               },

@@ -5,6 +5,7 @@ import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/bloc/products_bloc.dart';
 import 'package:bloc_examples/products/models/category_model.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
+import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/custom_text.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:bloc_examples/utils/widgets/aurora_scaffold.dart';
@@ -42,7 +43,14 @@ class _CategoryScreenState extends State<CategoryScreen> {
           icon: Icon(Icons.shopping_basket_outlined, color: AppColors.muted),
         ),
       ],
-      child: BlocBuilder<ProductsBloc, ProductState>(
+      child: BlocConsumer<ProductsBloc, ProductState>(
+        listener: (context, state) {
+          if (state.status == ProductStatus.categoryLoading) {
+            customLoading();
+          } else {
+            stopLoading();
+          }
+        },
         builder: (context, state) {
           if (state.status == ProductStatus.failure) {
             return Center(
@@ -68,10 +76,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ],
               ),
             );
-          }
-
-          if (state.status == ProductStatus.categoryLoading) {
-            return Center(child: CircularProgressIndicator.adaptive());
           }
 
           if (state.categoryProducts.isEmpty) {

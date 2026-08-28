@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:bloc_examples/products/bloc/product_event.dart';
 import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/data/product_services.dart';
+import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/debounce.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -54,6 +55,8 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
     } catch (e) {
       log("product error $e");
       emit(state.copyWith(status: ProductStatus.failure));
+    } finally {
+      stopLoading();
     }
   }
 
@@ -132,6 +135,8 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
     } catch (e) {
       log("getting products by category error $e");
       emit(state.copyWith(status: ProductStatus.failure));
+    } finally {
+      stopLoading();
     }
   }
 
@@ -191,6 +196,8 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
     } catch (e) {
       log("search products error $e");
       emit(state.copyWith(status: ProductStatus.failure));
+    } finally {
+      stopLoading();
     }
   }
 }

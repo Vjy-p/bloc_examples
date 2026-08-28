@@ -8,6 +8,7 @@ import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/models/profile_model.dart';
 import 'package:bloc_examples/profile/views/edit_profile_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
+import 'package:bloc_examples/utils/custom_toast.dart';
 import 'package:bloc_examples/utils/glass_card.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:flutter/material.dart';
@@ -75,16 +76,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         step++;
                         setState(() {});
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadiusGeometry.circular(12),
-                            ),
-                            // margin: EdgeInsets.all(16),
-                            padding: EdgeInsets.all(16),
-                            content: Text("Add Address"),
-                          ),
-                        );
+                        customToast(text: "Add Address");
                       }
                       break;
                     case 1:
@@ -95,16 +87,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         step++;
                         setState(() {});
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadiusGeometry.circular(12),
-                            ),
-                            // margin: EdgeInsets.all(16),
-                            padding: EdgeInsets.all(16),
-                            content: Text("Update Profile"),
-                          ),
-                        );
+                        customToast(text: "Update Profile");
                       }
                       break;
                     case 2:
