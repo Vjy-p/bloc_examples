@@ -58,7 +58,7 @@ class NotificationsServices {
   }
 
   Future<bool> deleteAllNotifications() async {
-    final url = 'https://dummyjson.com/notifications';
+    const url = 'https://dummyjson.com/notifications';
     final response = await http.get(
       Uri.parse(url),
       headers: {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'},

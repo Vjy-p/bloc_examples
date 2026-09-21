@@ -27,6 +27,16 @@ class _AuthScreenState extends State<LoginScreen> {
   FocusNode passwordFocus = FocusNode();
 
   @override
+  void dispose() {
+    email.dispose();
+    password.dispose();
+
+    emailFocus.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AuroraScaffold(
       bottomNavigationBar: BottomAppBar(
@@ -34,7 +44,7 @@ class _AuthScreenState extends State<LoginScreen> {
           listener: (context, state) {
             if (state.authenticated) {
               Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (context) => HomeScreen()),
+                MaterialPageRoute(builder: (context) => const HomeScreen()),
               );
             } else if (state.error != null) {
               customToast(text: state.error ?? "");
@@ -54,8 +64,8 @@ class _AuthScreenState extends State<LoginScreen> {
         ),
       ),
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        physics: BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        physics: const BouncingScrollPhysics(),
         child: Form(
           key: _loginKey,
           child: Column(
@@ -64,7 +74,7 @@ class _AuthScreenState extends State<LoginScreen> {
               customTextField(
                 context: context,
                 label: "Email",
-                icon: Icon(Icons.email),
+                icon: const Icon(Icons.email),
                 controller: email,
                 currentFocus: emailFocus,
                 nextFocus: passwordFocus,
@@ -74,7 +84,7 @@ class _AuthScreenState extends State<LoginScreen> {
                 child: customTextField(
                   context: context,
                   label: "Password",
-                  icon: Icon(Icons.password),
+                  icon: const Icon(Icons.password),
                   controller: password,
                   currentFocus: passwordFocus,
                 ),
@@ -85,11 +95,11 @@ class _AuthScreenState extends State<LoginScreen> {
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => ForgotPasswordScreen(),
+                        builder: (context) => const ForgotPasswordScreen(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Forgot password",
                     style: TextStyle(
                       fontSize: 10,

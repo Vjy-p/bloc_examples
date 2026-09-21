@@ -94,6 +94,22 @@ class _AddressScreenState extends State<AddAddressScreen> {
   }
 
   @override
+  void dispose() {
+    flatNoController.dispose();
+    areaController.dispose();
+    cityController.dispose();
+    pinCodeController.dispose();
+    addressController.dispose();
+
+    flatNoFocusNode.dispose();
+    areaFocusNode.dispose();
+    cityFocusNode.dispose();
+    pinCodeFocusNode.dispose();
+    addressFocusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -135,10 +151,10 @@ class _AddressScreenState extends State<AddAddressScreen> {
                   right: 10,
                   bottom: 10,
                   child: FloatingActionButton.small(
-                    shape: CircleBorder(),
+                    shape: const CircleBorder(),
                     backgroundColor: AppColors.muted,
                     onPressed: _getLiveLocation,
-                    child: Icon(
+                    child: const Icon(
                       Icons.my_location,
                       size: 20,
                       color: AppColors.surface2,
@@ -222,7 +238,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
     return Form(
       key: formKey,
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
           spacing: 16,
           mainAxisSize: MainAxisSize.min,
@@ -231,7 +247,10 @@ class _AddressScreenState extends State<AddAddressScreen> {
             customTextField(
               context: context,
               label: 'Address',
-              icon: Icon(Icons.location_on_outlined, color: AppColors.muted),
+              icon: const Icon(
+                Icons.location_on_outlined,
+                color: AppColors.muted,
+              ),
               controller: addressController,
               enable: false,
               currentFocus: addressFocusNode,
@@ -240,7 +259,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
             customTextField(
               context: context,
               label: 'Flat No',
-              icon: Icon(Icons.bungalow_outlined, color: AppColors.muted),
+              icon: const Icon(Icons.bungalow_outlined, color: AppColors.muted),
               controller: flatNoController,
               currentFocus: flatNoFocusNode,
               nextFocus: areaFocusNode,
@@ -248,7 +267,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
             customTextField(
               context: context,
               label: 'Area',
-              icon: Icon(Icons.location_on, color: AppColors.muted),
+              icon: const Icon(Icons.location_on, color: AppColors.muted),
               controller: areaController,
               currentFocus: areaFocusNode,
               nextFocus: cityFocusNode,
@@ -256,7 +275,10 @@ class _AddressScreenState extends State<AddAddressScreen> {
             customTextField(
               context: context,
               label: 'City',
-              icon: Icon(Icons.location_city_outlined, color: AppColors.muted),
+              icon: const Icon(
+                Icons.location_city_outlined,
+                color: AppColors.muted,
+              ),
               controller: cityController,
               currentFocus: cityFocusNode,
               nextFocus: pinCodeFocusNode,
@@ -264,14 +286,14 @@ class _AddressScreenState extends State<AddAddressScreen> {
             customTextField(
               context: context,
               label: 'Pin Code',
-              icon: Icon(Icons.pin_drop, color: AppColors.muted),
+              icon: const Icon(Icons.pin_drop, color: AppColors.muted),
               controller: pinCodeController,
               keyboardType: TextInputType.number,
               currentFocus: pinCodeFocusNode,
               maxCount: 6,
               isPinCode: true,
             ),
-            SizedBox(),
+            const SizedBox(),
             BlocListener<AddressBloc, AddressState>(
               listener: (context, state) {
                 if (state.status == AddressStatus.addressAddSuccess) {

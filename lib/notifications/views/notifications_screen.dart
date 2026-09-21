@@ -20,7 +20,7 @@ class NotificationsScreen extends StatelessWidget {
           title: "Notifications",
           isSecondary: true,
           child: state.isLoading
-              ? Center(child: CircularProgressIndicator.adaptive())
+              ? const Center(child: CircularProgressIndicator.adaptive())
               : state.error
               ? Center(
                   child: Column(
@@ -28,7 +28,7 @@ class NotificationsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
+                      const Text(
                         "Something went wrong!",
                         style: TextStyle(
                           fontSize: 16,
@@ -49,13 +49,13 @@ class NotificationsScreen extends StatelessWidget {
                 )
               : PaginatedList(
                   items: state.notifications,
-                  physics: AlwaysScrollableScrollPhysics(
+                  physics: const AlwaysScrollableScrollPhysics(
                     parent: BouncingScrollPhysics(),
                   ),
-                  padding: EdgeInsets.fromLTRB(16, 10, 16, 100),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 100),
                   isLastPage: state.isLastNotification,
                   isRecentSearch: false,
-                  loadingIndicator: Padding(
+                  loadingIndicator: const Padding(
                     padding: EdgeInsetsGeometry.all(20),
                     child: Center(
                       child: SizedBox(

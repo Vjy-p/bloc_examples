@@ -93,7 +93,7 @@ class CartScreen extends StatelessWidget {
                                             color: AppColors.surface2
                                                 .withValues(alpha: 0.7),
                                           ),
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                             horizontal: 4,
                                             vertical: 1,
                                           ),
@@ -102,7 +102,7 @@ class CartScreen extends StatelessWidget {
                                                 CrossAxisAlignment.center,
                                             children: [
                                               IconButton(
-                                                style: ButtonStyle(
+                                                style: const ButtonStyle(
                                                   tapTargetSize:
                                                       MaterialTapTargetSize
                                                           .shrinkWrap,
@@ -130,14 +130,14 @@ class CartScreen extends StatelessWidget {
                                               ),
                                               Text(
                                                 '${p.quantity}',
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 14,
                                                   color: AppColors.muted,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                               IconButton(
-                                                style: ButtonStyle(
+                                                style: const ButtonStyle(
                                                   tapTargetSize:
                                                       MaterialTapTargetSize
                                                           .shrinkWrap,

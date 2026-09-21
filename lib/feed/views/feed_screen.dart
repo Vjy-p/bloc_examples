@@ -84,8 +84,8 @@ class _FeedScreenState extends State<FeedScreen> {
                 : ListView.builder(
                     controller: scrollController,
                     itemCount: state.posts.length + 1,
-                    padding: EdgeInsets.only(bottom: 30),
-                    physics: BouncingScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 30),
+                    physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       if (state.posts.length == index) {
                         return state.status == FeedStatus.paginationLoading
@@ -103,7 +103,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                   onPressed: () {
                                     context.read<FeedBloc>().add(FetchPosts());
                                   },
-                                  icon: Icon(
+                                  icon: const Icon(
                                     Icons.refresh,
                                     size: 30,
                                     color: AppColors.text,

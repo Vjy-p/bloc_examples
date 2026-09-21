@@ -72,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.of(context).push(
                         (MaterialPageRoute(
-                          builder: (_) => EditProfileScreen(),
+                          builder: (_) => const EditProfileScreen(),
                         )),
                       );
                     },
@@ -93,7 +93,9 @@ class ProfileScreen extends StatelessWidget {
                 value: '${state.savedIds.length}',
                 onTap: () {
                   Navigator.of(context).pushReplacement(
-                    (MaterialPageRoute(builder: (_) => HomeScreen(index: 2))),
+                    (MaterialPageRoute(
+                      builder: (_) => const HomeScreen(index: 2),
+                    )),
                   );
                 },
               ),
@@ -104,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => WishlistScreen()),
+                    MaterialPageRoute(builder: (_) => const WishlistScreen()),
                   );
                 },
               ),
@@ -149,7 +151,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).push(
                         (MaterialPageRoute(
-                          builder: (_) => NotificationsScreen(),
+                          builder: (_) => const NotificationsScreen(),
                         )),
                       );
                     },
@@ -185,14 +187,17 @@ class ProfileScreen extends StatelessWidget {
               color: AppColors.background,
               borderRadius: BorderRadius.circular(12),
             ),
-            padding: EdgeInsets.fromLTRB(16, 30, 16, 20),
+            padding: const EdgeInsets.fromLTRB(16, 30, 16, 20),
             child: Column(
               spacing: 40,
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text("Are you sure to Logout!", style: TextStyle(fontSize: 20)),
+                const Text(
+                  "Are you sure to Logout!",
+                  style: TextStyle(fontSize: 20),
+                ),
                 Row(
                   spacing: 20,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -213,7 +218,7 @@ class ProfileScreen extends StatelessWidget {
                         if (resp) {
                           Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
-                              builder: (context) => SplashScreen(),
+                              builder: (context) => const SplashScreen(),
                             ),
                           );
                           // Navigator.of(context).pop();

@@ -36,7 +36,7 @@ Widget customTextField({
 }) {
   return TextFormField(
     keyboardType: isPinCode || isMobileNumber
-        ? TextInputType.numberWithOptions()
+        ? const TextInputType.numberWithOptions()
         : keyboardType ?? TextInputType.text,
     style: customTextStyle(color: textColor ?? AppColors.muted),
     controller: controller,
@@ -85,7 +85,7 @@ Widget customTextField({
         borderRadius: BorderRadius.circular(borderRadius ?? 10),
       ),
       errorBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: AppColors.danger),
+        borderSide: const BorderSide(color: AppColors.danger),
         borderRadius: BorderRadius.circular(borderRadius ?? 10),
       ),
       filled: true,

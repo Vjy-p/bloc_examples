@@ -35,19 +35,19 @@ class AuroraScaffold extends StatelessWidget {
           ? AppBar(
               backgroundColor: Colors.transparent,
               automaticallyImplyLeading: false,
-              leading: showLeading ? BackButton() : null,
+              leading: showLeading ? const BackButton() : null,
               titleSpacing: titleSpacing,
               title:
                   titleWidget ??
                   Text(
                     title ?? "",
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: AppColors.text,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-              actionsPadding: EdgeInsets.only(right: 10),
+              actionsPadding: const EdgeInsets.only(right: 10),
               actions: actions,
             )
           : null,

@@ -152,7 +152,7 @@ class _OrderStepState extends State<_OrderStep>
                                       DateFormat(
                                         "dd MMM yyyy  hh:mm:ss a",
                                       ).format(widget.date!),
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         color: AppColors.muted,
                                         fontSize: 12,
                                         height: 1.2,
@@ -177,8 +177,8 @@ class _OrderStepState extends State<_OrderStep>
                       ),
                     )
                     .animate(delay: Duration(milliseconds: widget.index * 100))
-                    .fade(duration: Duration(milliseconds: 500))
-                    .slideY(duration: Duration(milliseconds: 500)),
+                    .fade(duration: const Duration(milliseconds: 500))
+                    .slideY(duration: const Duration(milliseconds: 500)),
           ),
         ),
       ],
@@ -243,7 +243,7 @@ class _OrderStepState extends State<_OrderStep>
         .slideY(
           begin: -0.5 * widget.index,
           end: 0,
-          duration: Duration(milliseconds: 500),
+          duration: const Duration(milliseconds: 500),
         );
   }
 
@@ -273,7 +273,7 @@ class _OrderStepState extends State<_OrderStep>
         .slideY(
           begin: -0.5 * widget.index,
           end: 0,
-          duration: Duration(milliseconds: 500),
+          duration: const Duration(milliseconds: 500),
         );
   }
 }

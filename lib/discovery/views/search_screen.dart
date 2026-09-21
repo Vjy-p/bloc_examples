@@ -21,6 +21,13 @@ class _SearchScreenState extends State<SearchScreen> {
   FocusNode searchFocus = FocusNode();
 
   @override
+  void dispose() {
+    searchController.dispose();
+    searchFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProductsBloc, ProductState>(
       builder: (context, state) {
@@ -29,7 +36,7 @@ class _SearchScreenState extends State<SearchScreen> {
           titleWidget: customTextField(
             context: context,
             label: "Search products, brands and categories",
-            icon: Icon(Icons.search),
+            icon: const Icon(Icons.search),
             controller: searchController,
             currentFocus: searchFocus,
             validate: false,
@@ -48,11 +55,11 @@ class _SearchScreenState extends State<SearchScreen> {
           child:
               state.status == ProductStatus.searchLoading &&
                   state.searchResults.isEmpty
-              ? Center(child: CircularProgressIndicator.adaptive())
+              ? const Center(child: CircularProgressIndicator.adaptive())
               : state.status == ProductStatus.searchLoaded &&
                     searchController.text.isNotEmpty &&
                     state.searchResults.isEmpty
-              ? Center(
+              ? const Center(
                   child: Text(
                     "Not Found!",
                     style: TextStyle(
@@ -65,13 +72,13 @@ class _SearchScreenState extends State<SearchScreen> {
               : state.searchResults.isNotEmpty
               ? PaginatedList(
                   items: state.searchResults,
-                  physics: AlwaysScrollableScrollPhysics(
+                  physics: const AlwaysScrollableScrollPhysics(
                     parent: BouncingScrollPhysics(),
                   ),
-                  padding: EdgeInsets.fromLTRB(16, 10, 16, 100),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 100),
                   isLastPage: state.isLastSearchProduct,
                   isRecentSearch: false,
-                  loadingIndicator: Padding(
+                  loadingIndicator: const Padding(
                     padding: EdgeInsetsGeometry.all(20),
                     child: Center(
                       child: SizedBox(
@@ -88,14 +95,14 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   builder: (conxt, index) {
                     if (index >= state.searchResults.length) {
-                      return Center(child: CircularProgressIndicator());
+                      return const Center(child: CircularProgressIndicator());
                     }
                     final product = state.searchResults[index];
 
                     return HorizontalProductTile(product: product);
                   },
                 )
-              : SizedBox(),
+              : const SizedBox(),
         );
       },
     );

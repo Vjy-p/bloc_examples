@@ -38,9 +38,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
           onPressed: () {
             Navigator.of(
               context,
-            ).push(MaterialPageRoute(builder: (_) => CartScreen()));
+            ).push(MaterialPageRoute(builder: (_) => const CartScreen()));
           },
-          icon: Icon(Icons.shopping_basket_outlined, color: AppColors.muted),
+          icon: const Icon(Icons.shopping_basket_outlined, color: AppColors.muted),
         ),
       ],
       child: BlocConsumer<ProductsBloc, ProductState>(
@@ -104,13 +104,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
           return PaginatedList(
             items: state.categoryProducts,
-            physics: AlwaysScrollableScrollPhysics(
+            physics: const AlwaysScrollableScrollPhysics(
               parent: BouncingScrollPhysics(),
             ),
-            padding: EdgeInsets.fromLTRB(16, 10, 16, 100),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 100),
             isLastPage: state.isLastCategoryProduct,
             isRecentSearch: false,
-            loadingIndicator: Padding(
+            loadingIndicator: const Padding(
               padding: EdgeInsetsGeometry.all(20),
               child: Center(
                 child: SizedBox(
@@ -127,7 +127,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             },
             builder: (conxt, index) {
               if (index >= state.categoryProducts.length) {
-                return Center(child: CircularProgressIndicator());
+                return const Center(child: CircularProgressIndicator());
               }
               final product = state.categoryProducts[index];
 

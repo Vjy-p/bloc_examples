@@ -74,13 +74,16 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
       if (event.image != null) {
         // Multi-modal request (Image + Text)
         final bytes = await event.image!.readAsBytes();
-        final content = [
-          Content.multi([TextPart(event.text), DataPart('image/jpeg', bytes)]),
-        ];
-        // final response = await _model.generateContent(content);
-        // responseText = response.text;
+        // final content = [
+        //   Content.multi([TextPart(event.text), DataPart('image/jpeg', bytes)]),
+        // ];
+        // // final response = await _model.generateContent(content);
+        // // responseText = response.text;
+        // responseStream = _model.generateContentStream(content);
 
-        responseStream = _model.generateContentStream(content);
+        responseStream = _chatSession.sendMessageStream(
+          Content.multi([TextPart(event.text), DataPart('image/jpeg', bytes)]),
+        );
       } else {
         // Text-only request (uses session history)
         // final response = await _chatSession.sendMessage(

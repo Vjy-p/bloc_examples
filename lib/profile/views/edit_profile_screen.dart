@@ -43,6 +43,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   @override
+  void dispose() {
+    nameController.dispose();
+    mobileNumberController.dispose();
+    emailController.dispose();
+
+    nameFocus.dispose();
+    mobileNumberFocus.dispose();
+    emailFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Form(
       key: _profileKey,
@@ -86,15 +98,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           ),
         ),
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          physics: BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          physics: const BouncingScrollPhysics(),
           child: Column(
             spacing: 18,
             children: [
               customTextField(
                 context: context,
                 label: "Full Name",
-                icon: Icon(Icons.person_2, color: AppColors.muted),
+                icon: const Icon(Icons.person_2, color: AppColors.muted),
                 controller: nameController,
                 currentFocus: nameFocus,
                 nextFocus: mobileNumberFocus,
@@ -102,7 +114,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               customTextField(
                 context: context,
                 label: "Mobile Number",
-                icon: Icon(Icons.phone_android, color: AppColors.muted),
+                icon: const Icon(Icons.phone_android, color: AppColors.muted),
                 controller: mobileNumberController,
                 currentFocus: mobileNumberFocus,
                 nextFocus: emailFocus,
@@ -111,7 +123,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               customTextField(
                 context: context,
                 label: "Email",
-                icon: Icon(Icons.email, color: AppColors.muted),
+                icon: const Icon(Icons.email, color: AppColors.muted),
                 controller: emailController,
                 currentFocus: emailFocus,
                 isEmail: true,

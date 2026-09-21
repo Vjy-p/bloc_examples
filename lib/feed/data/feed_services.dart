@@ -5,7 +5,7 @@ class FeedServices {
     required int page,
     required int limit,
   }) async {
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
 
     return List.generate(limit, (index) {
       return FeedModel(

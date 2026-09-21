@@ -41,9 +41,9 @@ class _HomeScreenState extends State<HomeScreen> {
     index = widget.index;
     super.initState();
     context.read<AddressBloc>().add(FetchAddress());
-    context.read<OrderBloc>().add(LoadOrders());
+    context.read<OrderBloc>().add(const LoadOrders());
     context.read<ProfileBloc>().add(FetchProfile());
-    context.read<WishlistBloc>().add(LoadWhishlistIds());
+    context.read<WishlistBloc>().add(const LoadWhishlistIds());
   }
 
   @override
@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
       index: index,
       children: [
         DiscoveryScreen(onViewAllCategories: () => setState(() => index = 1)),
-        CategoriesScreen(),
+        const CategoriesScreen(),
         const OrdersScreen(),
         ProfileScreen(
           onAddresses: _addresses,

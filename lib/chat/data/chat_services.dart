@@ -7,7 +7,7 @@ class ChatServices {
   final int userId = 123456;
 
   Future<Map<String, dynamic>?> getChatHistory() async {
-    final url = "https://";
+    const url = "https://";
 
     final response = await http.get(
       Uri.parse(url),

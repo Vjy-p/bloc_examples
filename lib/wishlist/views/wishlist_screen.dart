@@ -21,7 +21,7 @@ class WishlistScreen extends StatefulWidget {
 class _WishlistScreenState extends State<WishlistScreen> {
   @override
   void initState() {
-    context.read<WishlistBloc>().add(LoadWhishlist());
+    context.read<WishlistBloc>().add(const LoadWhishlist());
     super.initState();
   }
 
@@ -32,7 +32,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
     return AuroraScaffold(
       isSecondary: true,
       titleSpacing: 0,
-      titleWidget: SectionTitle(
+      titleWidget: const SectionTitle(
         padding: EdgeInsets.zero,
         eyebrow: 'ACCOUNT',
         title: 'Saved products',

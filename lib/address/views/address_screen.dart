@@ -30,12 +30,12 @@ class _AddressScreenState extends State<AddressScreen> {
       title: "Address",
       bottomNavigationBar: BottomAppBar(
         height: 50,
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: CustomButton(
           onPressed: () {
             Navigator.of(
               context,
-            ).push(MaterialPageRoute(builder: (_) => AddAddressScreen()));
+            ).push(MaterialPageRoute(builder: (_) => const AddAddressScreen()));
           },
           label: 'Add Address',
         ),
@@ -44,8 +44,8 @@ class _AddressScreenState extends State<AddressScreen> {
         builder: (context, state) {
           return ListView.builder(
             itemCount: state.address.length,
-            physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             itemBuilder: (context, index) {
               return GlassCard(
                 child: Container(
@@ -55,7 +55,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   //   border: Border.all(color: kBgColor),
                   // ),
                   margin: EdgeInsets.zero,
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                   child: Column(
                     spacing: 2,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,20 +86,20 @@ class _AddressScreenState extends State<AddressScreen> {
                                 ),
                               );
                             },
-                            child: Icon(Icons.edit_location_alt, size: 20),
+                            child: const Icon(Icons.edit_location_alt, size: 20),
                           ),
                           MaterialButton(
                             minWidth: 20,
                             materialTapTargetSize:
                                 MaterialTapTargetSize.shrinkWrap,
-                            padding: EdgeInsets.only(right: 20),
+                            padding: const EdgeInsets.only(right: 20),
                             visualDensity: VisualDensity.comfortable,
                             onPressed: () {
                               context.read<AddressBloc>().add(
                                 DeleteAddress(state.address[index]),
                               );
                             },
-                            child: Icon(
+                            child: const Icon(
                               Icons.delete_outline,
                               size: 20,
                               color: AppColors.danger,

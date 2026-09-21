@@ -23,7 +23,7 @@ class ChatBotScreen extends StatelessWidget {
             child: BlocBuilder<ChatBotBloc, ChatBotState>(
               builder: (context, state) {
                 return ListView.builder(
-                  physics: BouncingScrollPhysics(),
+                  physics: const BouncingScrollPhysics(),
                   itemCount: state.messages.length,
                   itemBuilder: (context, index) {
                     final msg = state.messages[index];
@@ -55,7 +55,7 @@ class ChatBotScreen extends StatelessWidget {
                                     color: AppColors.text.withValues(
                                       alpha: 0.01,
                                     ),
-                                    offset: Offset(1, 2),
+                                    offset: const Offset(1, 2),
                                     blurRadius: 1,
                                     spreadRadius: 0,
                                   ),
@@ -90,7 +90,7 @@ class ChatBotScreen extends StatelessWidget {
                             fit: BoxFit.contain,
                           ),
                           IconButton(
-                            style: ButtonStyle(
+                            style: const ButtonStyle(
                               shape: WidgetStatePropertyAll(CircleBorder()),
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               visualDensity: VisualDensity.compact,
@@ -100,7 +100,7 @@ class ChatBotScreen extends StatelessWidget {
                                 RemoveImageEvent(),
                               );
                             },
-                            icon: Icon(
+                            icon: const Icon(
                               Icons.remove_circle,
                               color: AppColors.danger,
                               size: 18,
@@ -123,8 +123,8 @@ class ChatBotScreen extends StatelessWidget {
                 border: Border.all(color: AppColors.muted),
                 color: AppColors.muted,
               ),
-              margin: EdgeInsets.symmetric(horizontal: 12),
-              padding: EdgeInsets.symmetric(vertical: 2),
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 2),
               child: Row(
                 children: [
                   IconButton(

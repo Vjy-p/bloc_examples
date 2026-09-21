@@ -28,6 +28,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   FocusNode otpFocus = FocusNode();
 
   @override
+  void dispose() {
+    password.dispose();
+    confirmPassword.dispose();
+    otp.dispose();
+
+    passwordFocus.dispose();
+    confirmPasswordFocus.dispose();
+    otpFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final authBloc = context.watch<AuthCubit>().state;
 
@@ -50,7 +62,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     );
                     if (resp && mounted) {
                       Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(builder: (context) => SplashScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => const SplashScreen(),
+                        ),
                       );
                     }
                   } else {
@@ -63,8 +77,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
       ),
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        physics: BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        physics: const BouncingScrollPhysics(),
         child: Form(
           key: _forgotPasswordKey,
           child: Column(
@@ -75,7 +89,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               customTextField(
                 context: context,
                 label: "Password",
-                icon: Icon(Icons.password),
+                icon: const Icon(Icons.password),
                 controller: password,
                 currentFocus: passwordFocus,
                 nextFocus: confirmPasswordFocus,
@@ -83,7 +97,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               customTextField(
                 context: context,
                 label: "Conform Password",
-                icon: Icon(Icons.password_sharp),
+                icon: const Icon(Icons.password_sharp),
                 controller: confirmPassword,
                 currentFocus: confirmPasswordFocus,
               ),
@@ -91,7 +105,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 Align(
                   alignment: AlignmentGeometry.centerEnd,
                   child: MaterialButton(
-                    child: Text("Send OTP"),
+                    child: const Text("Send OTP"),
                     onPressed: () async {
                       await context.read<AuthCubit>().resetPassword(
                         password: password.text,
@@ -99,13 +113,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     },
                   ),
                 ),
-              SizedBox(height: 1),
+              const SizedBox(height: 1),
               customTextField(
                 context: context,
                 label: "OTP",
                 enable:
                     password.text.isNotEmpty && confirmPassword.text.isNotEmpty,
-                icon: Icon(Icons.phone_android),
+                icon: const Icon(Icons.phone_android),
                 controller: otp,
                 currentFocus: otpFocus,
                 isPinCode: true,

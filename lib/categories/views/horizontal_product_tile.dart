@@ -62,7 +62,7 @@ class HorizontalProductTile extends StatelessWidget {
                         imageUrl: product.thumbnail ?? "",
                         progressIndicatorBuilder: (context, url, progress) {
                           // debugPrint("image url $url");
-                          return SizedBox(
+                          return const SizedBox(
                             width: 24,
                             height: 24,
                             child: CircularProgressIndicator(),
@@ -70,7 +70,7 @@ class HorizontalProductTile extends StatelessWidget {
                         },
                         errorWidget: (context, url, error) {
                           // debugPrint("image url error $url\n$error");
-                          return Icon(Icons.error);
+                          return const Icon(Icons.error);
                         },
                       ),
                     ),
@@ -161,7 +161,7 @@ class HorizontalProductTile extends StatelessWidget {
                             color: AppColors.warning.withValues(alpha: 0.7),
                           ),
                         ),
-                        Spacer(),
+                        const Spacer(),
                         BlocBuilder<CartBloc, CartState>(
                           builder: (_, state) {
                             ProductModel? cartItem;
@@ -174,7 +174,7 @@ class HorizontalProductTile extends StatelessWidget {
                             }
 
                             return state.status == CartStatus.loading
-                                ? Center(
+                                ? const Center(
                                     child: CircularProgressIndicator.adaptive(),
                                   )
                                 : cartItem != null
@@ -191,7 +191,7 @@ class HorizontalProductTile extends StatelessWidget {
                                       ),
                                     ),
                                     alignment: Alignment.centerRight,
-                                    padding: EdgeInsets.symmetric(
+                                    padding: const EdgeInsets.symmetric(
                                       horizontal: 10,
                                       vertical: 4,
                                     ),
@@ -206,7 +206,7 @@ class HorizontalProductTile extends StatelessWidget {
                                           visualDensity: VisualDensity.compact,
                                           padding: EdgeInsets.zero,
                                           iconSize: 18,
-                                          style: ButtonStyle(
+                                          style: const ButtonStyle(
                                             tapTargetSize: MaterialTapTargetSize
                                                 .shrinkWrap,
                                             minimumSize: WidgetStatePropertyAll(
@@ -240,7 +240,7 @@ class HorizontalProductTile extends StatelessWidget {
                                           visualDensity: VisualDensity.compact,
                                           padding: EdgeInsets.zero,
                                           iconSize: 18,
-                                          style: ButtonStyle(
+                                          style: const ButtonStyle(
                                             tapTargetSize: MaterialTapTargetSize
                                                 .shrinkWrap,
                                             minimumSize: WidgetStatePropertyAll(

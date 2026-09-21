@@ -29,7 +29,7 @@ class CartServices {
   }
 
   Future<bool?> createCart() async {
-    final url = "https://fakestoreapi.com/carts";
+    const url = "https://fakestoreapi.com/carts";
 
     final response = await http.post(
       Uri.parse(url),

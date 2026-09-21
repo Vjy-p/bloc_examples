@@ -60,7 +60,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'NEON_CORE',
       theme: AppTheme.dark,
-      home: SplashScreen(),
+      home: const SplashScreen(),
       builder: EasyLoading.init(),
     ),
   );
@@ -80,20 +80,20 @@ class SplashScreen extends StatelessWidget {
             customLoading();
           } else if (state.authenticated && state.user != null) {
             Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => HomeScreen()),
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
             );
           } else if (state.user != null) {
             Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => LoginScreen()),
+              MaterialPageRoute(builder: (context) => const LoginScreen()),
             );
           } else if (!state.authenticated && state.user == null) {
             Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => SignUpScreen()),
+              MaterialPageRoute(builder: (context) => const SignUpScreen()),
             );
           }
         },
         builder: (context, state) {
-          return SizedBox();
+          return const SizedBox();
         },
       ),
     );

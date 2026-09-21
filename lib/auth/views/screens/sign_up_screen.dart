@@ -33,6 +33,22 @@ class _AuthScreenState extends State<SignUpScreen> {
   FocusNode confirmPasswordFocus = FocusNode();
 
   @override
+  void dispose() {
+    name.dispose();
+    number.dispose();
+    email.dispose();
+    password.dispose();
+    confirmPassword.dispose();
+
+    nameFocus.dispose();
+    numberFocus.dispose();
+    emailFocus.dispose();
+    passwordFocus.dispose();
+    confirmPasswordFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AuroraScaffold(
       bottomNavigationBar: BottomAppBar(
@@ -40,7 +56,7 @@ class _AuthScreenState extends State<SignUpScreen> {
           listener: (context, state) {
             if (state.authenticated) {
               Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (context) => HomeScreen()),
+                MaterialPageRoute(builder: (context) => const HomeScreen()),
               );
             } else if (state.error != null) {
               customToast(text: state.error ?? "");
@@ -68,8 +84,8 @@ class _AuthScreenState extends State<SignUpScreen> {
         ),
       ),
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        physics: BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        physics: const BouncingScrollPhysics(),
         child: Form(
           key: _signUpKey,
           child: Column(
@@ -79,7 +95,7 @@ class _AuthScreenState extends State<SignUpScreen> {
               customTextField(
                 context: context,
                 label: "Name",
-                icon: Icon(Icons.person_4),
+                icon: const Icon(Icons.person_4),
                 controller: name,
                 currentFocus: nameFocus,
                 nextFocus: numberFocus,
@@ -87,7 +103,7 @@ class _AuthScreenState extends State<SignUpScreen> {
               customTextField(
                 context: context,
                 label: "Mobile Number",
-                icon: Icon(Icons.phone_android),
+                icon: const Icon(Icons.phone_android),
                 controller: number,
                 currentFocus: numberFocus,
                 nextFocus: emailFocus,
@@ -96,7 +112,7 @@ class _AuthScreenState extends State<SignUpScreen> {
               customTextField(
                 context: context,
                 label: "Email",
-                icon: Icon(Icons.email),
+                icon: const Icon(Icons.email),
                 controller: email,
                 currentFocus: emailFocus,
                 nextFocus: passwordFocus,
@@ -105,7 +121,7 @@ class _AuthScreenState extends State<SignUpScreen> {
               customTextField(
                 context: context,
                 label: "Password",
-                icon: Icon(Icons.password),
+                icon: const Icon(Icons.password),
                 controller: password,
                 currentFocus: passwordFocus,
                 nextFocus: confirmPasswordFocus,
@@ -113,7 +129,7 @@ class _AuthScreenState extends State<SignUpScreen> {
               customTextField(
                 context: context,
                 label: "Conform Password",
-                icon: Icon(Icons.password_sharp),
+                icon: const Icon(Icons.password_sharp),
                 controller: confirmPassword,
                 currentFocus: confirmPasswordFocus,
               ),

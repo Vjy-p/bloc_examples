@@ -115,9 +115,9 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
 
   DateTime _adjustDeliveryHours(DateTime? time, DateTime createdAt) {
     if (time != null) {
-      return time.add(Duration(hours: 1, minutes: 6));
+      return time.add(const Duration(hours: 1, minutes: 6));
     } else {
-      final date = createdAt.add(Duration(hours: 24, minutes: 46));
+      final date = createdAt.add(const Duration(hours: 24, minutes: 46));
       return date;
     }
   }

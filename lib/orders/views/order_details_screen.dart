@@ -19,8 +19,8 @@ class OrderDetailsScreen extends StatelessWidget {
     return AuroraScaffold(
       title: "Details",
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        physics: BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
             Row(
@@ -59,14 +59,14 @@ class OrderDetailsScreen extends StatelessWidget {
             GlassCard(
               padding: EdgeInsetsGeometry.zero,
               child: ExpansionTile(
-                title: Text("Track"),
+                title: const Text("Track"),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
                 collapsedShape: RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(16),
                 ),
-                childrenPadding: EdgeInsets.symmetric(horizontal: 10),
+                childrenPadding: const EdgeInsets.symmetric(horizontal: 10),
                 children: [AnimatedOrderTracker(order: order)],
               ),
             ),
@@ -95,7 +95,7 @@ class OrderDetailsScreen extends StatelessWidget {
       child: ListView.builder(
         shrinkWrap: true,
         itemCount: order.products.length,
-        physics: NeverScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const NeverScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return productTile(context: context, product: order.products[index]);
@@ -147,7 +147,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     imageUrl: product.thumbnail ?? "",
                     progressIndicatorBuilder: (context, url, progress) {
                       // debugPrint("image url $url");
-                      return SizedBox(
+                      return const SizedBox(
                         width: 24,
                         height: 24,
                         child: CircularProgressIndicator(),
@@ -155,7 +155,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     },
                     errorWidget: (context, url, error) {
                       // debugPrint("image url error $url\n$error");
-                      return Icon(Icons.error);
+                      return const Icon(Icons.error);
                     },
                   ),
                 ),

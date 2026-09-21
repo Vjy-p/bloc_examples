@@ -59,7 +59,7 @@ class DiscoveryScreen extends StatelessWidget {
                     ),
                     const Spacer(),
                     IconButton(
-                      style: ButtonStyle(
+                      style: const ButtonStyle(
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         visualDensity: VisualDensity.compact,
                         padding: WidgetStatePropertyAll(EdgeInsets.zero),
@@ -67,7 +67,7 @@ class DiscoveryScreen extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).push(MaterialPageRoute(builder: (_) => CartScreen()));
+                        ).push(MaterialPageRoute(builder: (_) => const CartScreen()));
                       },
                       icon: const Icon(
                         Icons.shopping_basket_rounded,
@@ -75,7 +75,7 @@ class DiscoveryScreen extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      style: ButtonStyle(
+                      style: const ButtonStyle(
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         visualDensity: VisualDensity.compact,
                         padding: WidgetStatePropertyAll(EdgeInsets.zero),
@@ -83,11 +83,11 @@ class DiscoveryScreen extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => NotificationsScreen(),
+                            builder: (_) => const NotificationsScreen(),
                           ),
                         );
                       },
-                      icon: Icon(Icons.notifications, color: AppColors.muted),
+                      icon: const Icon(Icons.notifications, color: AppColors.muted),
                     ),
                   ],
                 ),
@@ -108,7 +108,7 @@ class DiscoveryScreen extends StatelessWidget {
                   ),
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => SearchScreen()),
+                      MaterialPageRoute(builder: (context) => const SearchScreen()),
                     );
                   },
                 ),
@@ -153,7 +153,7 @@ class DiscoveryScreen extends StatelessWidget {
               ),
             ),
             if (state.status == ProductStatus.categoryLoading)
-              SliverToBoxAdapter(child: SizedBox(height: 52))
+              const SliverToBoxAdapter(child: SizedBox(height: 52))
             else if (state.status == ProductStatus.failure)
               SliverToBoxAdapter(
                 child: Center(
@@ -164,7 +164,7 @@ class DiscoveryScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CustomText(
+                        const CustomText(
                           text: "Something went wrong!",
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
@@ -229,7 +229,7 @@ class DiscoveryScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
+              const SliverToBoxAdapter(
                 child: SectionTitle(
                   eyebrow: 'CURATED',
                   title: 'Featured products',

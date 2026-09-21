@@ -41,7 +41,7 @@ class _FeedTileState extends State<FeedTile> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(radius: 12),
+                const CircleAvatar(radius: 12),
                 Expanded(
                   child: customText(
                     text: widget.post.id,
@@ -57,13 +57,13 @@ class _FeedTileState extends State<FeedTile> {
             imageUrl: widget.post.imageUrl,
             width: MediaQuery.of(context).size.width,
             height: 500,
-            placeholder: (context, url) => Row(
+            placeholder: (context, url) => const Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [const CircularProgressIndicator()],
+              children: [CircularProgressIndicator()],
             ),
             errorWidget: (context, url, error) {
-              return Icon(Icons.error, size: 30);
+              return const Icon(Icons.error, size: 30);
             },
             fit: BoxFit.fitWidth,
           ),

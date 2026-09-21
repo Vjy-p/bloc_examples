@@ -35,7 +35,7 @@ class ProductDetailsScreen extends StatelessWidget {
               child: Container(
                 width: 28,
                 height: 28,
-                margin: EdgeInsets.only(right: 10),
+                margin: const EdgeInsets.only(right: 10),
                 decoration: BoxDecoration(
                   color: AppColors.background.withValues(alpha: .72),
                   shape: BoxShape.circle,
@@ -51,6 +51,96 @@ class ProductDetailsScreen extends StatelessWidget {
           },
         ),
       ],
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.symmetric(horizontal: 16),
+        child: BlocBuilder<CartBloc, CartState>(
+          builder: (_, state) {
+            ProductModel? cartItem;
+            try {
+              cartItem = state.cartProducts.firstWhere(
+                (e) => e.id == product.id,
+              );
+            } catch (_) {
+              cartItem = null;
+            }
+
+            return state.status == CartStatus.loading
+                ? const Center(child: CircularProgressIndicator.adaptive())
+                : cartItem != null
+                ? GlassCard(
+                    padding: EdgeInsetsGeometry.zero,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          onPressed: () => context.read<CartBloc>().add(
+                            UpdateProduct(
+                              product.id ?? 0,
+                              product,
+                              cartItem!.quantity - 1,
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.remove_circle_outline,
+                            size: 20,
+                          ),
+                        ),
+                        Text(
+                          cartItem.quantity <= 0 ? '1' : '${cartItem.quantity}',
+                        ),
+                        IconButton(
+                          onPressed: () => context.read<CartBloc>().add(
+                            UpdateProduct(
+                              product.id ?? 0,
+                              product,
+                              cartItem!.quantity + 1,
+                            ),
+                          ),
+                          icon: const Icon(Icons.add_circle_outline, size: 20),
+                        ),
+                      ],
+                    ),
+                  )
+                : Row(
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          label: 'ADD TO CART',
+                          icon: Icons.shopping_bag_outlined,
+                          onPressed: () {
+                            context.read<CartBloc>().add(
+                              UpdateProduct(product.id ?? 0, product, 1),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: GlassCard(
+                          padding: EdgeInsetsGeometry.zero,
+                          child: CustomButton(
+                            label: 'BUY NOW',
+                            outlined: true,
+                            onPressed: () {
+                              context.read<CartBloc>().add(
+                                UpdateProduct(product.id ?? 0, product, 1),
+                              );
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const CartScreen(),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+          },
+        ),
+      ),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
         child: Column(
@@ -155,95 +245,6 @@ class ProductDetailsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-            BlocBuilder<CartBloc, CartState>(
-              builder: (_, state) {
-                ProductModel? cartItem;
-                try {
-                  cartItem = state.cartProducts.firstWhere(
-                    (e) => e.id == product.id,
-                  );
-                } catch (_) {
-                  cartItem = null;
-                }
-
-                return state.status == CartStatus.loading
-                    ? Center(child: CircularProgressIndicator.adaptive())
-                    : cartItem != null
-                    ? GlassCard(
-                        padding: EdgeInsetsGeometry.zero,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconButton(
-                              onPressed: () => context.read<CartBloc>().add(
-                                UpdateProduct(
-                                  product.id ?? 0,
-                                  product,
-                                  cartItem!.quantity - 1,
-                                ),
-                              ),
-                              icon: const Icon(
-                                Icons.remove_circle_outline,
-                                size: 20,
-                              ),
-                            ),
-                            Text(
-                              cartItem.quantity <= 0
-                                  ? '1'
-                                  : '${cartItem.quantity}',
-                            ),
-                            IconButton(
-                              onPressed: () => context.read<CartBloc>().add(
-                                UpdateProduct(
-                                  product.id ?? 0,
-                                  product,
-                                  cartItem!.quantity + 1,
-                                ),
-                              ),
-                              icon: const Icon(
-                                Icons.add_circle_outline,
-                                size: 20,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : Row(
-                        children: [
-                          Expanded(
-                            child: CustomButton(
-                              label: 'ADD TO CART',
-                              icon: Icons.shopping_bag_outlined,
-                              onPressed: () {
-                                context.read<CartBloc>().add(
-                                  UpdateProduct(product.id ?? 0, product, 1),
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: CustomButton(
-                              label: 'BUY NOW',
-                              outlined: true,
-                              onPressed: () {
-                                context.read<CartBloc>().add(
-                                  UpdateProduct(product.id ?? 0, product, 1),
-                                );
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const CartScreen(),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
-                      );
-              },
-            ),
           ],
         ),
       ),

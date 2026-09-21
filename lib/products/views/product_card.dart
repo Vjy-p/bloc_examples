@@ -119,7 +119,7 @@ class ProductCard extends StatelessWidget {
                         }
 
                         return state.status == CartStatus.loading
-                            ? Center(
+                            ? const Center(
                                 child: CircularProgressIndicator.adaptive(),
                               )
                             : cartItem != null
@@ -140,7 +140,7 @@ class ProductCard extends StatelessWidget {
                                     IconButton(
                                       visualDensity: VisualDensity.compact,
                                       padding: EdgeInsets.zero,
-                                      style: ButtonStyle(
+                                      style: const ButtonStyle(
                                         tapTargetSize:
                                             MaterialTapTargetSize.shrinkWrap,
                                       ),
@@ -167,7 +167,7 @@ class ProductCard extends StatelessWidget {
                                     IconButton(
                                       visualDensity: VisualDensity.compact,
                                       padding: EdgeInsets.zero,
-                                      style: ButtonStyle(
+                                      style: const ButtonStyle(
                                         tapTargetSize:
                                             MaterialTapTargetSize.shrinkWrap,
                                       ),

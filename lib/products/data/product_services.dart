@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 
 class ProductServices {
   Future<List<CategoryModel>?> fetchCategories() async {
-    final url = 'https://dummyjson.com/products/categories';
+    const url = 'https://dummyjson.com/products/categories';
 
     final response = await http.get(
       Uri.parse(url),

@@ -101,7 +101,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       context.read<CartBloc>().add(ClearCart());
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
-                          builder: (context) => HomeScreen(index: 2),
+                          builder: (context) => const HomeScreen(index: 2),
                         ),
                       );
                       break;
@@ -123,7 +123,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 onPressed: () {
                   Navigator.of(
                     context,
-                  ).push((MaterialPageRoute(builder: (_) => AddressScreen())));
+                  ).push((MaterialPageRoute(builder: (_) => const AddressScreen())));
                 },
                 label: "Add Address",
               )
@@ -140,7 +140,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             ? CustomButton(
                 onPressed: () {
                   Navigator.of(context).push(
-                    (MaterialPageRoute(builder: (_) => EditProfileScreen())),
+                    (MaterialPageRoute(builder: (_) => const EditProfileScreen())),
                   );
                 },
                 label: "Add Profile",

@@ -6,7 +6,7 @@ import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import '../data/auth_repository.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthState());
+  AuthCubit() : super(const AuthState());
 
   final AuthRepository repository = AuthRepository();
 
@@ -51,7 +51,7 @@ class AuthCubit extends Cubit<AuthState> {
         );
       } else {
         log("Something went wrong!");
-        emit(AuthState(loading: false, authenticated: false));
+        emit(const AuthState(loading: false, authenticated: false));
       }
     } catch (e, stackTree) {
       log("log in error $e, $stackTree");
@@ -83,7 +83,7 @@ class AuthCubit extends Cubit<AuthState> {
         return returnValue;
       } else {
         log("Something went wrong!");
-        emit(AuthState(loading: false, authenticated: false));
+        emit(const AuthState(loading: false, authenticated: false));
       }
       return returnValue;
     } catch (e, stackTree) {
@@ -112,7 +112,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       bool resp = await repository.logout();
       if (resp) {
-        emit(AuthState().copyWith(authenticated: false));
+        emit(const AuthState().copyWith(authenticated: false));
       }
       return resp;
     } catch (e, stackTree) {

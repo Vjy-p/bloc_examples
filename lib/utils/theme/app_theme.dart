@@ -69,7 +69,7 @@ class AppTheme {
         ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
       ),
-      bottomAppBarTheme: BottomAppBarThemeData(
+      bottomAppBarTheme: const BottomAppBarThemeData(
         height: 62,
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       ),

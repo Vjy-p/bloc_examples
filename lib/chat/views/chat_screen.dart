@@ -128,7 +128,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget textField() {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6),
@@ -163,33 +163,33 @@ class _ChatScreenState extends State<ChatScreen> {
                   isDense: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                   disabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                   focusedErrorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.transparent),
+                    borderSide: const BorderSide(color: Colors.transparent),
                   ),
                 ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(left: 4),
+              padding: const EdgeInsets.only(left: 4),
               child: IconButton(
                 onPressed: () async {
                   FocusScope.of(context).unfocus();
@@ -200,7 +200,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     messageController.clear();
                   }
                 },
-                icon: Icon(Icons.send, color: AppColors.cyanSoft),
+                icon: const Icon(Icons.send, color: AppColors.cyanSoft),
               ),
             ),
           ],
@@ -211,19 +211,19 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget ownMessage({required String message}) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              decoration: const BoxDecoration(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(12),
                   topRight: Radius.circular(12),
-                  bottomRight: const Radius.circular(0),
+                  bottomRight: Radius.circular(0),
                   bottomLeft: Radius.circular(12),
                 ),
                 color: AppColors.muted,
@@ -236,13 +236,13 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(left: 6),
+            padding: const EdgeInsets.only(left: 6),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.success,
               ),
-              padding: EdgeInsets.all(14),
+              padding: const EdgeInsets.all(14),
               child: customText(text: "U", fontWeight: FontWeight.w900),
             ),
           ),
@@ -253,28 +253,28 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget receivedMessage({required String message}) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Padding(
-            padding: EdgeInsets.only(right: 6),
+            padding: const EdgeInsets.only(right: 6),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.success,
               ),
-              padding: EdgeInsets.all(14),
+              padding: const EdgeInsets.all(14),
               child: customText(text: "O", fontWeight: FontWeight.w900),
             ),
           ),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              decoration: const BoxDecoration(
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(0),
+                  topLeft: Radius.circular(0),
                   topRight: Radius.circular(12),
                   bottomRight: Radius.circular(12),
                   bottomLeft: Radius.circular(12),

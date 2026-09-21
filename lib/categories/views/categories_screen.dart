@@ -49,7 +49,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      CustomText(
+                      const CustomText(
                         text: "Something went wrong!",
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
@@ -69,15 +69,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               return GridView.builder(
                 itemCount: state.categories.length,
                 shrinkWrap: true,
-                physics: BouncingScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                physics: const BouncingScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
                   // mainAxisExtent: 50,
                   childAspectRatio: 1.6,
                 ),
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 50),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 50),
                 itemBuilder: (context, index) {
                   return GlassCard(
                     child: MaterialButton(
