@@ -3,12 +3,13 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_examples/orders/bloc/order_event.dart';
 import 'package:bloc_examples/orders/bloc/order_state.dart';
+import 'package:bloc_examples/orders/models/order_model.dart';
 import 'package:bloc_examples/orders/models/order_status.dart';
 
 import '../../../orders/data/order_repository.dart';
 
 class OrderBloc extends Bloc<OrderEvent, OrderState> {
-  final OrderRepository orderRepository = OrderRepository();
+  final OrderRepository orderRepository = OrderRepository.instance;
 
   OrderBloc() : super(const OrderState()) {
     on<LoadOrders>((event, emit) async {
@@ -32,7 +33,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
             o.deliveredAt ?? _adjustDeliveryHours(outForDelivery, o.createdAt);
 
         if (hours > 25) {
-          orders[index] = OrderSummary(
+          orders[index] = OrderModel(
             id: o.id,
             products: o.products,
             status: OrderStatus.delivered,
@@ -43,8 +44,9 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
             deliveredAt: delivered,
             total: o.total,
           );
+          await orderRepository.updateOrder(orders[index]);
         } else if (hours >= 24) {
-          orders[index] = OrderSummary(
+          orders[index] = OrderModel(
             id: o.id,
             products: o.products,
             status: OrderStatus.outForDelivery,
@@ -54,8 +56,9 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
             outForDeliveredAt: outForDelivery,
             total: o.total,
           );
+          await orderRepository.updateOrder(orders[index]);
         } else if (hours >= 12) {
-          orders[index] = OrderSummary(
+          orders[index] = OrderModel(
             id: o.id,
             products: o.products,
             status: OrderStatus.dispatched,
@@ -64,8 +67,9 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
             dispatchedAt: dispatched,
             total: o.total,
           );
+          await orderRepository.updateOrder(orders[index]);
         } else if (hours <= 1) {
-          orders[index] = OrderSummary(
+          orders[index] = OrderModel(
             id: o.id,
             products: o.products,
             status: OrderStatus.confirmed,
@@ -73,31 +77,35 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
             confirmedAt: confirmed,
             total: o.total,
           );
+          await orderRepository.updateOrder(orders[index]);
         }
       }
+
       emit(state.copyWith(orders: orders));
       log("load orders $orders");
     });
-    on<PlaceOrder>((event, emit) async {
-      final total = event.products.fold<double>(
-        0,
-        (sum, p) => sum + ((p.price ?? 0) * p.quantity),
-      );
-      final order = OrderSummary(
-        id: 'NC-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
-        products: List.unmodifiable(event.products),
-        status: OrderStatus.ordered,
-        createdAt: DateTime.now(),
-        total: total,
-      );
-      final orders = [order, ...state.orders];
-      await orderRepository.saveOrders(orders);
-      emit(state.copyWith(orders: orders));
-      log("placed order $orders");
-    });
+    // on<PlaceOrder>((event, emit) async {
+    //   final total = event.products.fold<double>(
+    //     0,
+    //     (sum, p) => sum + ((p.price ?? 0) * p.quantity),
+    //   );
+    //   final order = OrderModel(
+    //     id: 'NC-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
+    //     products: List.unmodifiable(event.products),
+    //     status: OrderStatus.ordered,
+    //     createdAt: DateTime.now(),
+    //     total: total,
+    //   );
+    //   final orders = [order, ...state.orders];
+    //   await orderRepository.insertOrder(order);
+    //   // await orderRepository.saveOrders(orders);
+    //   emit(state.copyWith(orders: orders));
+    //   log("placed order $orders");
+    // });
     on<CancelOrder>((event, emit) async {
       final orders = state.orders.where((o) => o.id != event.id).toList();
-      await orderRepository.saveOrders(orders);
+      await orderRepository.deleteOrderById(event.id);
+      // await orderRepository.saveOrders(orders);
       emit(state.copyWith(orders: orders));
     });
   }

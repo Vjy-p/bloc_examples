@@ -8,9 +8,6 @@ import 'package:bloc_examples/wishlist/bloc/wishlist_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../cart/bloc/cart_bloc.dart';
-import '../../cart/bloc/cart_event.dart';
-
 class WishlistScreen extends StatefulWidget {
   const WishlistScreen({super.key});
 
@@ -72,9 +69,6 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     },
                     onSave: () =>
                         context.read<WishlistBloc>().add(ToggleSaved(p)),
-                    onAdd: () => context.read<CartBloc>().add(
-                      UpdateProduct(p.id ?? 0, p, 1),
-                    ),
                   );
                 }, childCount: saved.length),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

@@ -14,14 +14,12 @@ class ProductCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onSave;
   final bool saved;
-  final VoidCallback onAdd;
   const ProductCard({
     super.key,
     required this.product,
     required this.onTap,
     required this.onSave,
     required this.saved,
-    required this.onAdd,
   });
   @override
   Widget build(BuildContext context) {
@@ -88,6 +86,8 @@ class ProductCard extends StatelessWidget {
               children: [
                 Text(
                   product.brand ?? 'NEON LABS',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(
                     context,
                   ).textTheme.labelLarge?.copyWith(color: AppColors.cyan),
@@ -100,104 +100,31 @@ class ProductCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      '\$${(product.price ?? 0).toStringAsFixed(0)}',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const Spacer(),
-                    BlocBuilder<CartBloc, CartState>(
-                      builder: (_, state) {
-                        ProductModel? cartItem;
-                        try {
-                          cartItem = state.cartProducts.firstWhere(
-                            (e) => e.id == product.id,
-                          );
-                        } catch (_) {
-                          cartItem = null;
-                        }
-
-                        return state.status == CartStatus.loading
-                            ? const Center(
-                                child: CircularProgressIndicator.adaptive(),
-                              )
-                            : cartItem != null
-                            ? Container(
-                                decoration: BoxDecoration(
-                                  color: AppColors.cyan.withValues(alpha: .12),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: AppColors.cyan.withValues(alpha: .4),
-                                  ),
-                                ),
-                                alignment: Alignment.centerRight,
-                                child: Row(
-                                  spacing: 2,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    IconButton(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      style: const ButtonStyle(
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                      ),
-                                      onPressed: () =>
-                                          context.read<CartBloc>().add(
-                                            UpdateProduct(
-                                              product.id ?? 0,
-                                              product,
-                                              cartItem!.quantity - 1,
-                                            ),
-                                          ),
-                                      icon: const Icon(
-                                        Icons.remove_circle_outline,
-                                        size: 20,
-                                        // color: AppColors.danger,
-                                        color: AppColors.muted,
-                                      ),
-                                    ),
-                                    Text(
-                                      cartItem.quantity <= 0
-                                          ? '1'
-                                          : '${cartItem.quantity}',
-                                    ),
-                                    IconButton(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      style: const ButtonStyle(
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                      ),
-                                      onPressed: () =>
-                                          context.read<CartBloc>().add(
-                                            UpdateProduct(
-                                              product.id ?? 0,
-                                              product,
-                                              cartItem!.quantity + 1,
-                                            ),
-                                          ),
-                                      icon: const Icon(
-                                        Icons.add_circle_outline,
-                                        size: 20,
-                                        // color: AppColors.success,
-                                        color: AppColors.muted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : InkWell(
-                                onTap: () {
-                                  context.read<CartBloc>().add(
-                                    UpdateProduct(product.id ?? 0, product, 1),
-                                  );
-                                },
-                                child: Container(
-                                  width: 38,
-                                  height: 38,
+                SizedBox(
+                  height: 30,
+                  child: Row(
+                    children: [
+                      Text(
+                        '\$${(product.price ?? 0).toStringAsFixed(0)}',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const Spacer(),
+                      BlocBuilder<CartBloc, CartState>(
+                        builder: (_, state) {
+                          ProductModel? cartItem;
+                          try {
+                            cartItem = state.cartProducts.firstWhere(
+                              (e) => e.id == product.id,
+                            );
+                          } catch (_) {
+                            cartItem = null;
+                          }
+                          return state.status == CartStatus.loading
+                              ? const Center(
+                                  child: CircularProgressIndicator.adaptive(),
+                                )
+                              : cartItem != null
+                              ? Container(
                                   decoration: BoxDecoration(
                                     color: AppColors.cyan.withValues(
                                       alpha: .12,
@@ -209,16 +136,100 @@ class ProductCard extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  child: const Icon(
-                                    Icons.add,
-                                    color: AppColors.cyan,
-                                    size: 20,
+                                  alignment: Alignment.centerRight,
+                                  child: Row(
+                                    spacing: 2,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: EdgeInsets.zero,
+                                        style: const ButtonStyle(
+                                          tapTargetSize:
+                                              MaterialTapTargetSize.shrinkWrap,
+                                        ),
+                                        onPressed: () =>
+                                            context.read<CartBloc>().add(
+                                              UpdateProduct(
+                                                product.id ?? 0,
+                                                product,
+                                                cartItem!.quantity - 1,
+                                              ),
+                                            ),
+                                        icon: const Icon(
+                                          Icons.remove_circle_outline,
+                                          size: 20,
+                                          // color: AppColors.danger,
+                                          color: AppColors.muted,
+                                        ),
+                                      ),
+                                      Text(
+                                        cartItem.quantity <= 0
+                                            ? '1'
+                                            : '${cartItem.quantity}',
+                                      ),
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: EdgeInsets.zero,
+                                        style: const ButtonStyle(
+                                          tapTargetSize:
+                                              MaterialTapTargetSize.shrinkWrap,
+                                        ),
+                                        onPressed: () =>
+                                            context.read<CartBloc>().add(
+                                              UpdateProduct(
+                                                product.id ?? 0,
+                                                product,
+                                                cartItem!.quantity + 1,
+                                              ),
+                                            ),
+                                        icon: const Icon(
+                                          Icons.add_circle_outline,
+                                          size: 20,
+                                          // color: AppColors.success,
+                                          color: AppColors.muted,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              );
-                      },
-                    ),
-                  ],
+                                )
+                              : InkWell(
+                                  onTap: () {
+                                    context.read<CartBloc>().add(
+                                      UpdateProduct(
+                                        product.id ?? 0,
+                                        product,
+                                        1,
+                                      ),
+                                    );
+                                  },
+                                  child: Container(
+                                    width: 38,
+                                    height: 38,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.cyan.withValues(
+                                        alpha: .12,
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: AppColors.cyan.withValues(
+                                          alpha: .4,
+                                        ),
+                                      ),
+                                    ),
+                                    child: const Icon(
+                                      Icons.add,
+                                      color: AppColors.cyan,
+                                      size: 20,
+                                    ),
+                                  ),
+                                );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

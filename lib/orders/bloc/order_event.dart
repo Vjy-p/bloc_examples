@@ -1,4 +1,3 @@
-import 'package:bloc_examples/products/models/product_model.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class OrderEvent extends Equatable {
@@ -7,12 +6,12 @@ abstract class OrderEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class PlaceOrder extends OrderEvent {
-  final List<ProductModel> products;
-  const PlaceOrder(this.products);
-  @override
-  List<Object?> get props => [products];
-}
+// class PlaceOrder extends OrderEvent {
+//   final List<ProductModel> products;
+//   const PlaceOrder(this.products);
+//   @override
+//   List<Object?> get props => [products];
+// }
 
 class LoadOrders extends OrderEvent {
   const LoadOrders();

@@ -103,16 +103,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           child: Column(
             spacing: 18,
             children: [
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Full Name",
                 icon: const Icon(Icons.person_2, color: AppColors.muted),
                 controller: nameController,
                 currentFocus: nameFocus,
                 nextFocus: mobileNumberFocus,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Mobile Number",
                 icon: const Icon(Icons.phone_android, color: AppColors.muted),
                 controller: mobileNumberController,
@@ -120,8 +118,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 nextFocus: emailFocus,
                 isMobileNumber: true,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Email",
                 icon: const Icon(Icons.email, color: AppColors.muted),
                 controller: emailController,

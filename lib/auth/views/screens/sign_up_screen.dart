@@ -32,6 +32,9 @@ class _AuthScreenState extends State<SignUpScreen> {
   final TextEditingController confirmPassword = TextEditingController();
   FocusNode confirmPasswordFocus = FocusNode();
 
+  final TextEditingController otp = TextEditingController();
+  FocusNode otpFocus = FocusNode();
+
   @override
   void dispose() {
     name.dispose();
@@ -39,12 +42,15 @@ class _AuthScreenState extends State<SignUpScreen> {
     email.dispose();
     password.dispose();
     confirmPassword.dispose();
+    otp.dispose();
 
     nameFocus.dispose();
     numberFocus.dispose();
     emailFocus.dispose();
     passwordFocus.dispose();
     confirmPasswordFocus.dispose();
+    otpFocus.dispose();
+
     super.dispose();
   }
 
@@ -54,12 +60,12 @@ class _AuthScreenState extends State<SignUpScreen> {
       bottomNavigationBar: BottomAppBar(
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
-            if (state.authenticated) {
+            if (state.error != null) {
+              customToast(text: state.error ?? "");
+            } else if (state.authenticated) {
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (context) => const HomeScreen()),
               );
-            } else if (state.error != null) {
-              customToast(text: state.error ?? "");
             }
           },
           builder: (context, state) {
@@ -69,10 +75,10 @@ class _AuthScreenState extends State<SignUpScreen> {
                 if (_signUpKey.currentState?.validate() == true) {
                   if (password.text.trim() == confirmPassword.text.trim()) {
                     context.read<AuthCubit>().signUp(
-                      name: name.text,
-                      number: number.text,
-                      email: email.text,
-                      password: password.text,
+                      name: name.text.trim(),
+                      number: number.text.trim(),
+                      email: email.text.trim(),
+                      password: password.text.trim(),
                     );
                   } else {
                     customToast(text: "Password miss-match");
@@ -92,16 +98,14 @@ class _AuthScreenState extends State<SignUpScreen> {
             spacing: 20,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Name",
                 icon: const Icon(Icons.person_4),
                 controller: name,
                 currentFocus: nameFocus,
                 nextFocus: numberFocus,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Mobile Number",
                 icon: const Icon(Icons.phone_android),
                 controller: number,
@@ -109,8 +113,7 @@ class _AuthScreenState extends State<SignUpScreen> {
                 nextFocus: emailFocus,
                 isMobileNumber: true,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Email",
                 icon: const Icon(Icons.email),
                 controller: email,
@@ -118,16 +121,14 @@ class _AuthScreenState extends State<SignUpScreen> {
                 nextFocus: passwordFocus,
                 isEmail: true,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Password",
                 icon: const Icon(Icons.password),
                 controller: password,
                 currentFocus: passwordFocus,
                 nextFocus: confirmPasswordFocus,
               ),
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Conform Password",
                 icon: const Icon(Icons.password_sharp),
                 controller: confirmPassword,

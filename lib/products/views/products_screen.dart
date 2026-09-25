@@ -5,8 +5,6 @@ import 'package:bloc_examples/wishlist/bloc/wishlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../cart/bloc/cart_bloc.dart';
-import '../../../cart/bloc/cart_event.dart';
 import '../../../products/models/product_model.dart';
 
 class ProductsScreen extends StatelessWidget {
@@ -68,9 +66,6 @@ class ProductsScreen extends StatelessWidget {
                 saved: state.savedIds.contains(p.id),
                 onTap: () => onProduct(p),
                 onSave: () => context.read<WishlistBloc>().add(ToggleSaved(p)),
-                onAdd: () => context.read<CartBloc>().add(
-                  UpdateProduct(p.id ?? 0, p, 1),
-                ),
               ),
             );
           }, childCount: products.length),

@@ -1,4 +1,4 @@
-import 'package:bloc_examples/orders/bloc/order_state.dart';
+import 'package:bloc_examples/orders/models/order_model.dart';
 import 'package:bloc_examples/orders/views/order_track.dart';
 import 'package:bloc_examples/products/models/product_model.dart';
 import 'package:bloc_examples/products/views/product_details_screen.dart';
@@ -12,7 +12,7 @@ import 'package:intl/intl.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   const OrderDetailsScreen({super.key, required this.order});
-  final OrderSummary order;
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +95,9 @@ class OrderDetailsScreen extends StatelessWidget {
       child: ListView.builder(
         shrinkWrap: true,
         itemCount: order.products.length,
-        physics: const NeverScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const NeverScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return productTile(context: context, product: order.products[index]);

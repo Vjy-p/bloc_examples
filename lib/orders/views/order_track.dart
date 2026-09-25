@@ -1,4 +1,4 @@
-import 'package:bloc_examples/orders/bloc/order_state.dart';
+import 'package:bloc_examples/orders/models/order_model.dart';
 import 'package:bloc_examples/orders/models/order_status.dart';
 import 'package:bloc_examples/utils/theme/colors.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 
 class AnimatedOrderTracker extends StatelessWidget {
-  final OrderSummary order;
+  final OrderModel order;
 
   const AnimatedOrderTracker({super.key, required this.order});
 

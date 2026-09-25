@@ -244,8 +244,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            customTextField(
-              context: context,
+            CustomTextField(
               label: 'Address',
               icon: const Icon(
                 Icons.location_on_outlined,
@@ -256,24 +255,21 @@ class _AddressScreenState extends State<AddAddressScreen> {
               currentFocus: addressFocusNode,
               nextFocus: flatNoFocusNode,
             ),
-            customTextField(
-              context: context,
+            CustomTextField(
               label: 'Flat No',
               icon: const Icon(Icons.bungalow_outlined, color: AppColors.muted),
               controller: flatNoController,
               currentFocus: flatNoFocusNode,
               nextFocus: areaFocusNode,
             ),
-            customTextField(
-              context: context,
+            CustomTextField(
               label: 'Area',
               icon: const Icon(Icons.location_on, color: AppColors.muted),
               controller: areaController,
               currentFocus: areaFocusNode,
               nextFocus: cityFocusNode,
             ),
-            customTextField(
-              context: context,
+            CustomTextField(
               label: 'City',
               icon: const Icon(
                 Icons.location_city_outlined,
@@ -283,8 +279,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
               currentFocus: cityFocusNode,
               nextFocus: pinCodeFocusNode,
             ),
-            customTextField(
-              context: context,
+            CustomTextField(
               label: 'Pin Code',
               icon: const Icon(Icons.pin_drop, color: AppColors.muted),
               controller: pinCodeController,

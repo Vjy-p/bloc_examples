@@ -9,6 +9,7 @@ class AuroraScaffold extends StatelessWidget {
   final bool showAppBar;
   final bool showLeading;
   final Widget? titleWidget;
+  final Widget? backButton;
   final String? title;
   final List<Widget> actions;
   final double? titleSpacing;
@@ -23,6 +24,7 @@ class AuroraScaffold extends StatelessWidget {
     this.title = "",
     this.titleWidget,
     this.actions = const <Widget>[],
+    this.backButton,
     this.titleSpacing,
   });
 
@@ -35,7 +37,7 @@ class AuroraScaffold extends StatelessWidget {
           ? AppBar(
               backgroundColor: Colors.transparent,
               automaticallyImplyLeading: false,
-              leading: showLeading ? const BackButton() : null,
+              leading: showLeading ? backButton ?? const BackButton() : null,
               titleSpacing: titleSpacing,
               title:
                   titleWidget ??

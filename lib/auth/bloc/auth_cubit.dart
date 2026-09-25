@@ -6,18 +6,24 @@ import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import '../data/auth_repository.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(const AuthState());
+  AuthCubit() : super(const AuthState()) {
+    authCheckRequested();
+  }
 
   final AuthRepository repository = AuthRepository();
 
   Future<void> authCheckRequested() async {
-    try {
-      final resp = await repository.loginCheck();
-      final respProfile = await repository.checkUser();
-      emit(AuthState(authenticated: resp, user: respProfile));
-    } catch (e) {
-      emit(AuthState(error: e.toString()));
-    }
+    emit(const AuthState(loading: true));
+    final session = await repository.checkUser();
+    log("auth check $session");
+    emit(
+      AuthState(
+        authenticated: session.$2,
+        user: session.$1?.user,
+        error: session.$1?.message,
+        loading: false,
+      ),
+    );
   }
 
   Future<void> signUp({
@@ -27,68 +33,81 @@ class AuthCubit extends Cubit<AuthState> {
     required String password,
   }) async {
     emit(state.copyWith(loading: true, clearError: true));
-    try {
-      final session = await repository.signUp(
-        name: name,
-        number: number,
-        email: email,
-        password: password,
+
+    final resp = await repository.signUp(
+      name: name,
+      number: number,
+      email: email,
+      password: password,
+    );
+    log("sign up response ${resp?.user} ${resp?.message}");
+
+    if (resp != null && resp.user != null) {
+      emit(AuthState(loading: false, authenticated: true, user: resp.user));
+    } else {
+      emit(
+        AuthState(
+          loading: false,
+          authenticated: false,
+          error: resp?.message ?? "Something went wrong!",
+        ),
       );
-      emit(AuthState(authenticated: true, user: session.user));
-    } catch (e) {
-      emit(AuthState(error: e.toString()));
     }
   }
 
   Future<void> login({required String email, required String password}) async {
     emit(state.copyWith(loading: true, clearError: true));
 
-    try {
-      final session = await repository.signIn(email: email, password: password);
-      if (session != null) {
-        emit(
-          AuthState(loading: false, authenticated: true, user: session.user),
-        );
-      } else {
-        log("Something went wrong!");
-        emit(const AuthState(loading: false, authenticated: false));
-      }
-    } catch (e, stackTree) {
-      log("log in error $e, $stackTree");
+    final session = await repository.loginIn(email: email, password: password);
 
+    if (session != null && session.user != null) {
+      emit(AuthState(loading: false, authenticated: true, user: session.user));
+    } else {
+      log("error login ${session?.message}");
       emit(
-        AuthState(loading: false, authenticated: false, error: e.toString()),
+        AuthState(
+          loading: false,
+          authenticated: false,
+          error: session?.message,
+        ),
       );
       authCheckRequested();
     }
   }
 
-  Future<bool> resetPassword({required String password}) async {
+  Future<void> sendPasswordResetOtp({
+    required String email,
+    required String password,
+  }) async {
+    final resp = await repository.sendPasswordResetOtp(email);
+    log("send otp error $resp");
+    if (resp != null) {
+      emit(state.copyWith(otpSent: false, error: resp.message));
+    } else {
+      emit(state.copyWith(otpSent: true));
+    }
+  }
+
+  Future<bool> resetPassword({
+    required String email,
+    required otp,
+    required String password,
+  }) async {
     emit(state.copyWith(loading: true, clearError: true));
 
     try {
       bool returnValue = false;
-
-      final respProfile = await repository.checkUser();
-
-      if (respProfile != null) {
-        respProfile.password = password;
-        returnValue = await repository.resetPassword(profile: respProfile);
-
-        if (returnValue) {
-          emit(
-            AuthState(loading: false, authenticated: false, user: respProfile),
-          );
+      final resp = await repository.verifyOtp(email: email, otp: otp);
+      if (resp.user != null) {
+        final updateResp = await repository.updatePassword(password);
+        if (updateResp.user != null) {
+          returnValue = true;
         }
-        return returnValue;
-      } else {
-        log("Something went wrong!");
-        emit(const AuthState(loading: false, authenticated: false));
       }
+      emit(state.copyWith(loading: false, clearError: true));
       return returnValue;
     } catch (e, stackTree) {
       log("reset error $e, $stackTree");
-
       emit(
         AuthState(loading: false, authenticated: false, error: e.toString()),
       );

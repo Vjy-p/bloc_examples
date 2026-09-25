@@ -19,9 +19,6 @@ import 'package:bloc_examples/wishlist/bloc/wishlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../cart/bloc/cart_bloc.dart';
-import '../../cart/bloc/cart_event.dart';
-
 class DiscoveryScreen extends StatelessWidget {
   final VoidCallback onViewAllCategories;
   const DiscoveryScreen({super.key, required this.onViewAllCategories});
@@ -32,7 +29,7 @@ class DiscoveryScreen extends StatelessWidget {
       listener: (context, state) {
         if (state.status == ProductStatus.categoryLoading) {
           customLoading();
-        } else {}
+        }
       },
       builder: (context, state) {
         return CustomScrollView(
@@ -65,9 +62,9 @@ class DiscoveryScreen extends StatelessWidget {
                         padding: WidgetStatePropertyAll(EdgeInsets.zero),
                       ),
                       onPressed: () {
-                        Navigator.of(
-                          context,
-                        ).push(MaterialPageRoute(builder: (_) => const CartScreen()));
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CartScreen()),
+                        );
                       },
                       icon: const Icon(
                         Icons.shopping_basket_rounded,
@@ -87,7 +84,10 @@ class DiscoveryScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.notifications, color: AppColors.muted),
+                      icon: const Icon(
+                        Icons.notifications,
+                        color: AppColors.muted,
+                      ),
                     ),
                   ],
                 ),
@@ -108,7 +108,9 @@ class DiscoveryScreen extends StatelessWidget {
                   ),
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => const SearchScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const SearchScreen(),
+                      ),
                     );
                   },
                 ),
@@ -254,9 +256,6 @@ class DiscoveryScreen extends StatelessWidget {
                         },
                         onSave: () =>
                             context.read<WishlistBloc>().add(ToggleSaved(p)),
-                        onAdd: () => context.read<CartBloc>().add(
-                          UpdateProduct(p.id ?? 0, p, 1),
-                        ),
                       ),
                     );
                   }, childCount: state.products.isEmpty ? 0 : 8),

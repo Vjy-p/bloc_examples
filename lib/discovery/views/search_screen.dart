@@ -33,8 +33,7 @@ class _SearchScreenState extends State<SearchScreen> {
       builder: (context, state) {
         return AuroraScaffold(
           isSecondary: true,
-          titleWidget: customTextField(
-            context: context,
+          titleWidget: CustomTextField(
             label: "Search products, brands and categories",
             icon: const Icon(Icons.search),
             controller: searchController,

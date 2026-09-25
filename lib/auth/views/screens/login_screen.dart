@@ -30,9 +30,8 @@ class _AuthScreenState extends State<LoginScreen> {
   void dispose() {
     email.dispose();
     password.dispose();
-
     emailFocus.dispose();
-    password.dispose();
+    passwordFocus.dispose();
     super.dispose();
   }
 
@@ -42,22 +41,24 @@ class _AuthScreenState extends State<LoginScreen> {
       bottomNavigationBar: BottomAppBar(
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
-            if (state.authenticated) {
+            if (state.error != null) {
+              customToast(text: state.error ?? "");
+            } else if (state.authenticated) {
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (context) => const HomeScreen()),
               );
-            } else if (state.error != null) {
-              customToast(text: state.error ?? "");
             }
           },
           builder: (context, state) {
             return CustomButton(
               label: "Submit",
               onPressed: () {
-                context.read<AuthCubit>().login(
-                  email: email.text,
-                  password: password.text,
-                );
+                if (_loginKey.currentState?.validate() == true) {
+                  context.read<AuthCubit>().login(
+                    email: email.text.trim(),
+                    password: password.text.trim(),
+                  );
+                }
               },
             );
           },
@@ -71,8 +72,7 @@ class _AuthScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              customTextField(
-                context: context,
+              CustomTextField(
                 label: "Email",
                 icon: const Icon(Icons.email),
                 controller: email,
@@ -81,21 +81,31 @@ class _AuthScreenState extends State<LoginScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 20, bottom: 0),
-                child: customTextField(
-                  context: context,
+                child: CustomTextField(
                   label: "Password",
                   icon: const Icon(Icons.password),
                   controller: password,
                   currentFocus: passwordFocus,
+                  isPassword: true,
                 ),
               ),
               Align(
                 alignment: AlignmentGeometry.centerEnd,
                 child: TextButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    // if (email.text.isNotEmpty &&
+                    //     RegExp(
+                    //       r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                    //     ).hasMatch(email.text.trim())) {
+                    //   final resp = await context
+                    //       .read<AuthCubit>()
+                    //       .sendPasswordResetOtp(email.text.trim());
+                    // }
+
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => const ForgotPasswordScreen(),
+                        builder: (context) =>
+                            ForgotPasswordScreen(email: email.text),
                       ),
                     );
                   },

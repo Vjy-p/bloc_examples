@@ -3,102 +3,182 @@ import 'dart:developer';
 import 'package:bloc_examples/profile/data/profile_services.dart';
 import 'package:bloc_examples/profile/models/profile_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase/supabase.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 class AuthSession {
   final String accessToken;
   final String? refreshToken;
   final ProfileModel? user;
+  final String? message;
 
-  const AuthSession({required this.accessToken, this.refreshToken, this.user});
+  const AuthSession({
+    required this.accessToken,
+    this.refreshToken,
+    this.user,
+    this.message,
+  });
 }
 
 class AuthRepository {
   ProfileServices profileServices = ProfileServices();
+  final sbClient = sb.Supabase.instance.client;
 
-  Future<bool> loginCheck() async {
-    final bool resp = await isLoggedIn();
-    return resp;
-  }
+  Future<(AuthSession?, bool)> checkUser() async {
+    try {
+      final currentUser = sbClient.auth.currentUser;
+      ProfileModel? user;
+      bool isLogged = await isLoggedIn();
 
-  Future<ProfileModel?> checkUser() async {
-    final ProfileModel? respProfile = await profileServices.getProfile();
+      log("current user $currentUser");
 
-    if (respProfile != null) {
-      return respProfile;
-    } else {
-      return null;
+      if (currentUser != null) {
+        final sbResp = await sbClient
+            .from('profiles')
+            .select()
+            .eq('id', currentUser.id)
+            .maybeSingle();
+        log("get user details $sbResp");
+
+        if (sbResp != null) {
+          user = ProfileModel.fromJson(sbResp);
+        } else {
+          user = await profileServices.getProfile();
+        }
+
+        return (AuthSession(accessToken: "", user: user), isLogged);
+      } else {
+        user = await profileServices.getProfile();
+        return (AuthSession(accessToken: "", user: user), isLogged);
+      }
+    } on PostgrestException catch (e, stackTree) {
+      log('error get profile $e $stackTree');
+      return (AuthSession(accessToken: "", message: e.message), false);
     }
   }
 
-  Future<AuthSession?> signIn({
+  Future<AuthSession?> loginIn({
     required String email,
     required String password,
   }) async {
-    final ProfileModel? resp = await profileServices.getProfile();
-
-    if (resp != null) {
-      log(
-        "${resp.password == password} ${email == resp.email} // ${resp.password} $password $email ${resp.email}",
+    try {
+      final sbResp = await sbClient.auth.signInWithPassword(
+        email: email,
+        password: password,
       );
-      if (resp.password == password && email == resp.email) {
-        await setLoggedIn(value: true);
-        return AuthSession(accessToken: "", user: resp);
+      if (sbResp.user != null) {
+        final ProfileModel? resp = await profileServices.getProfile();
+
+        if (resp != null) {
+          await setLoggedIn(value: true);
+          return AuthSession(accessToken: "", user: resp);
+        } else {
+          return const AuthSession(
+            accessToken: "",
+            message: "Something went wrong!",
+          );
+        }
       } else {
-        // return Exception("Credentials miss-match");
-        throw Exception("Credentials miss-match");
+        await setLoggedIn(value: false);
+        return const AuthSession(
+          accessToken: "",
+          message: "Something went wrong!",
+        );
       }
-    } else {
-      throw Exception("Something went wrong!");
+    } on AuthException catch (e, stackTree) {
+      log("login error $e $stackTree");
+      return AuthSession(accessToken: "", message: e.message);
     }
   }
 
-  Future<AuthSession> signUp({
+  Future<AuthSession?> signUp({
     required String name,
     required String number,
     required String email,
     required String password,
   }) async {
-    final resp = await profileServices.setProfile(
-      profile: ProfileModel(
-        name: name,
-        mobileNumber: number,
+    try {
+      final sbResp = await sbClient.auth.signUp(
         email: email,
         password: password,
-      ),
-    );
-
-    final bool respAuth = await setLoggedIn(value: true);
-
-    if (resp && respAuth) {
-      return AuthSession(
-        accessToken: "",
-        user: ProfileModel(
-          name: name,
-          mobileNumber: number,
-          email: email,
-          password: password,
-        ),
       );
-    } else {
-      throw Exception("Something went wrong!");
+
+      if (sbResp.user != null) {
+        final resp = await profileServices.setProfile(
+          profile: ProfileModel(
+            name: name,
+            mobileNumber: number,
+            email: email,
+            password: password,
+          ),
+        );
+        if (resp) {
+          await setLoggedIn(value: true);
+        }
+        // final bool respAuth = await setLoggedIn(value: true);
+        // if (resp && respAuth) {
+        //   return authSession;
+        // } else {
+        //   authSession.copyWith(message: "");
+        //   return authSession;
+        // }
+
+        return AuthSession(
+          accessToken: "",
+          user: ProfileModel(
+            name: name,
+            mobileNumber: number,
+            email: email,
+            password: password,
+          ),
+        );
+      } else {
+        await setLoggedIn(value: false);
+
+        return const AuthSession(
+          accessToken: "",
+          message: "Something went wrong!",
+        );
+      }
+    } on AuthException catch (e, stackTree) {
+      log("sign up error $e $stackTree");
+      return AuthSession(accessToken: "", message: e.message);
     }
   }
 
-  Future<bool> resetPassword({required ProfileModel profile}) async {
+  Future<AuthApiException?> sendPasswordResetOtp(String email) async {
     try {
-      final resp = await profileServices.setProfile(profile: profile);
-      return resp;
-    } catch (e, stackTree) {
-      log("Error reset password $e $stackTree");
-      return false;
+      await sbClient.auth.resetPasswordForEmail(email);
+      return null;
+    } on AuthApiException catch (e, stackTree) {
+      log("Error send to reset password repo $e $stackTree");
+      return AuthApiException(e.message);
     }
+  }
+
+  Future<AuthResponse> verifyOtp({
+    required String email,
+    required String otp,
+  }) async {
+    return await sbClient.auth.verifyOTP(
+      email: email,
+      token: otp,
+      type: OtpType.recovery,
+    );
+  }
+
+  Future<UserResponse> updatePassword(String newPassword) async {
+    return await sbClient.auth.updateUser(
+      UserAttributes(password: newPassword),
+    );
   }
 
   Future<bool> logout() async {
     try {
+      await sbClient.auth.signOut();
       final bool resp = await setLoggedIn(value: false);
       return resp;
-    } catch (e, stackTree) {
+    } on AuthApiException catch (e, stackTree) {
       log("Error Log out $e $stackTree");
       return false;
     }

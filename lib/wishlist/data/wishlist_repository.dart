@@ -1,39 +1,89 @@
-import 'dart:convert';
+import 'dart:developer';
 
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../../products/models/product_model.dart';
 
 class WishlistRepository {
-  static const _key = 'neon_wishlist_v1';
-  static const _keyIds = 'neon_wishlist_v1_ids';
+  static const String _dbName = 'wishlist.db';
+  static const int _dbVersion = 1;
+  static const String _table = 'wishlist';
 
-  Future<List<ProductModel>> getAll() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_key) ?? const [];
-    return raw
-        .map(
-          (e) => ProductModel.fromJson(jsonDecode(e) as Map<String, dynamic>),
-        )
-        .toList();
+  Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
   }
 
-  Future<void> save(List<ProductModel> products) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _key,
-      products.map((e) => jsonEncode(e.toJson())).toList(),
+  Future<Database> _initDatabase() async {
+    final dbPath = await getDatabasesPath();
+    final path = join(dbPath, _dbName);
+
+    return openDatabase(
+      path,
+      version: _dbVersion,
+      onCreate: (db, version) async {
+        await db.execute('''
+          CREATE TABLE $_table (
+            id TEXT PRIMARY KEY,
+            data TEXT NOT NULL
+          )
+        ''');
+      },
     );
   }
 
-  Future<List<String>> getAllSavedIds() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_keyIds) ?? const [];
-    return raw;
+  Map<String, dynamic> _toRow(ProductModel product) => {
+    'id': product.id,
+    'data': productModelToJson(product),
+  };
+
+  Future<void> insertCartProduct(ProductModel product) async {
+    final db = await database;
+    await db.insert(
+      _table,
+      _toRow(product),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
-  Future<void> saveIds(List<String> productIds) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_keyIds, productIds);
+  Future<List<ProductModel>> getAll() async {
+    final db = await database;
+    final rows = await db.query(_table);
+    // log("get cart ${rows.length}");
+    return rows
+        .map((row) => productModelFromJson(row['data'] as String))
+        .toList();
+  }
+
+  Future<void> saveProduct(ProductModel product) async {
+    final db = await database;
+    await db.insert(
+      _table,
+      _toRow(product),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> removeProduct(int id) async {
+    final db = await database;
+    await db.delete(_table, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<List<String>> getAllSavedIds() async {
+    final db = await database;
+    final rows = await db.query(_table, columns: ['id']);
+
+    log("ids $rows");
+    List<String> ids = [];
+
+    for (Map e in rows) {
+      ids.add(e['id']);
+    }
+
+    return ids;
   }
 }

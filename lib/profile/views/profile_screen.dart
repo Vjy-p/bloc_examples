@@ -1,8 +1,10 @@
 import 'package:bloc_examples/address/bloc/address_bloc.dart';
 import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
+import 'package:bloc_examples/auth/views/screens/login_screen.dart';
 import 'package:bloc_examples/home_screen.dart';
-import 'package:bloc_examples/main.dart';
 import 'package:bloc_examples/notifications/views/notifications_screen.dart';
+import 'package:bloc_examples/payments/presentation/screens/payments_screen.dart';
+import 'package:bloc_examples/privacy_policy/views/privacy_policy_screen.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/views/edit_profile_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
@@ -137,13 +139,20 @@ class ProfileScreen extends StatelessWidget {
             child: GlassCard(
               child: Column(
                 children: [
-                  const _Setting(
-                    icon: Icons.person_outline,
-                    title: 'Personal information',
-                  ),
-                  const _Setting(
+                  // const _Setting(
+                  //   icon: Icons.person_outline,
+                  //   title: 'Personal information',
+                  // ),
+                  _Setting(
                     icon: Icons.credit_card_outlined,
-                    title: 'Payment methods',
+                    title: 'Payments',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        (MaterialPageRoute(
+                          builder: (_) => const PaymentsScreen(),
+                        )),
+                      );
+                    },
                   ),
                   _Setting(
                     icon: Icons.notifications_none,
@@ -156,9 +165,16 @@ class ProfileScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  const _Setting(
+                  _Setting(
                     icon: Icons.shield_outlined,
                     title: 'Privacy & security',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        (MaterialPageRoute(
+                          builder: (_) => const PrivacyPolicyScreen(),
+                        )),
+                      );
+                    },
                   ),
                   _Setting(
                     onTap: () async {
@@ -216,10 +232,11 @@ class ProfileScreen extends StatelessWidget {
                       onPressed: () async {
                         bool resp = await context.read<AuthCubit>().logout();
                         if (resp) {
-                          Navigator.of(context).pushReplacement(
+                          Navigator.of(context).pushAndRemoveUntil(
                             MaterialPageRoute(
-                              builder: (context) => const SplashScreen(),
+                              builder: (context) => const LoginScreen(),
                             ),
+                            (route) => false,
                           );
                           // Navigator.of(context).pop();
                         }
