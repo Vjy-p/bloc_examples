@@ -188,7 +188,8 @@ class DiscoveryScreen extends StatelessWidget {
                 child: SectionTitle(
                   eyebrow: 'EXPLORE',
                   title: 'Neural categories',
-                  onSeeAll: () => onViewAllCategories,
+                  onSeeAll: onViewAllCategories,
+                  padding: const EdgeInsets.fromLTRB(20, 26, 10, 14),
                 ),
               ),
               SliverToBoxAdapter(

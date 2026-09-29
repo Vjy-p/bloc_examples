@@ -1,6 +1,11 @@
+import 'package:bloc_examples/core/network/dio_client.dart';
 import 'package:bloc_examples/feed/models/feed_model.dart';
+import 'package:dio/dio.dart';
 
 class FeedServices {
+  FeedServices({Dio? api}) : _api = api ?? DioClient.instance.dio;
+  final Dio _api;
+
   Future<List<FeedModel>?> fetchPosts({
     required int page,
     required int limit,

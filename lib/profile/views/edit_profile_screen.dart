@@ -1,3 +1,4 @@
+import 'package:bloc_examples/auth/views/screens/security_settings.dart';
 import 'package:bloc_examples/profile/bloc/profile_bloc.dart';
 import 'package:bloc_examples/profile/bloc/profile_event.dart';
 import 'package:bloc_examples/profile/bloc/profile_state.dart';
@@ -28,6 +29,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   TextEditingController emailController = TextEditingController();
   FocusNode emailFocus = FocusNode();
+
+  String? imagePath;
 
   @override
   void initState() {
@@ -103,6 +106,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           child: Column(
             spacing: 18,
             children: [
+              // Align(
+              //   alignment: AlignmentGeometry.center,
+              //   child: MaterialButton(
+              //     minWidth: 100,
+              //     height: 100,
+              //     shape: const CircleBorder(),
+              //     onPressed: () async {
+              //       imagePath = await Navigator.push<String>(
+              //         context,
+              //         MaterialPageRoute(
+              //           builder: (_) => BlocProvider(
+              //             create: (_) => FaceCaptureCubit()..initialize(),
+              //             child: const FaceCapturePage(),
+              //           ),
+              //         ),
+              //       );
+              //       if (imagePath != null) {
+              //         log("image path $imagePath");
+              //         setState(() {});
+              //       }
+              //     },
+              //     child: imagePath != null
+              //         ? Image.file(File(imagePath ?? ""), fit: BoxFit.cover)
+              //         : const Icon(Icons.people_alt),
+              //   ),
+              // ),
               CustomTextField(
                 label: "Full Name",
                 icon: const Icon(Icons.person_2, color: AppColors.muted),
@@ -125,6 +154,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 currentFocus: emailFocus,
                 isEmail: true,
               ),
+              const SecuritySettings(),
             ],
           ),
         ),

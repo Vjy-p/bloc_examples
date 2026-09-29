@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:bloc_examples/products/bloc/product_event.dart';
 import 'package:bloc_examples/products/bloc/product_state.dart';
 import 'package:bloc_examples/products/data/product_services.dart';
+import 'package:bloc_examples/products/models/category_model.dart';
+import 'package:bloc_examples/products/models/product_model.dart';
 import 'package:bloc_examples/utils/custom_loading.dart';
 import 'package:bloc_examples/utils/debounce.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,8 +30,14 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
     if (state.hasReachedMax) return;
 
     try {
+      List<ProductModel> products = [];
+
       if (state.status == ProductStatus.initial) {
-        final products = await api.fetchProducts(0, _limit);
+        final resp = await api.fetchProducts(0, _limit);
+        if (resp != null) {
+          final List data = resp['products'] ?? [];
+          products = data.map((e) => ProductModel.fromJson(e)).toList();
+        }
 
         return emit(
           state.copyWith(
@@ -41,7 +49,12 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
       } else {
         final start = state.products.length;
 
-        final products = await api.fetchProducts(start, _limit);
+        final resp = await api.fetchProducts(start, _limit);
+        if (resp != null) {
+          final List data = resp['products'] ?? [];
+          products = data.map((e) => ProductModel.fromJson(e)).toList();
+        }
+
         emit(
           products.isEmpty
               ? state.copyWith(hasReachedMax: true)
@@ -66,7 +79,13 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
   ) async {
     try {
       emit(state.copyWith(status: ProductStatus.categoryLoading));
-      final categories = await api.fetchCategories();
+      List<CategoryModel> categories = [];
+      final resp = await api.fetchCategories();
+      if (resp.isNotEmpty) {
+        final List data = resp;
+        categories = data.map((e) => CategoryModel.fromJson(e)).toList();
+      }
+
       emit(state.copyWith(status: ProductStatus.categoryLoaded));
       return emit(state.copyWith(categories: categories));
     } catch (e) {
@@ -95,12 +114,18 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
     }
 
     try {
+      List<ProductModel> products = [];
+
       if (state.categoryProducts.isEmpty) {
-        final products = await api.fetchProductsbyCategory(
+        final resp = await api.fetchProductsbyCategory(
           category: event.category.name ?? "",
           start: 0,
           limit: _limit,
         );
+        if (resp != null) {
+          final List data = resp['products'] ?? [];
+          products = data.map((e) => ProductModel.fromJson(e)).toList();
+        }
 
         return emit(
           state.copyWith(
@@ -112,11 +137,16 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
       } else {
         final start = state.categoryProducts.length;
 
-        final products = await api.fetchProductsbyCategory(
+        final resp = await api.fetchProductsbyCategory(
           category: event.category.name ?? "",
           start: start,
           limit: _limit,
         );
+
+        if (resp != null) {
+          final List data = resp['products'] ?? [];
+          products = data.map((e) => ProductModel.fromJson(e)).toList();
+        }
 
         return emit(
           products.isEmpty
@@ -166,13 +196,19 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
         ),
       );
 
+      List<ProductModel> products = [];
       final index = state.searchResults.length;
 
-      final products = await api.searchProducts(
+      final resp = await api.searchProducts(
         search: query,
         index: index,
         limit: _limit,
       );
+
+      if (resp != null) {
+        final List data = resp['products'] ?? [];
+        products = data.map((e) => ProductModel.fromJson(e)).toList();
+      }
 
       // log("get resp $products");
 

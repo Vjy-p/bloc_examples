@@ -1,25 +1,24 @@
-import '../../core/network/api_client.dart';
+import 'package:bloc_examples/core/network/dio_client.dart';
 
 class RemoteOrderRepository {
-  final ApiClient api;
-  RemoteOrderRepository(this.api);
+  final client = DioClient.instance.dio;
 
   Future<List<Map<String, dynamic>>> getOrders() async {
-    final data = await api.get('/orders', authenticated: true);
+    final data = await client.get('/orders');
     final list = data is List ? data : (data as Map)['orders'] ?? [];
     return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
 
   Future<Map<String, dynamic>> getOrder(String orderId) async {
-    final data = await api.get('/orders/$orderId', authenticated: true);
+    final data = await client.get('/orders/$orderId');
     return Map<String, dynamic>.from(data as Map);
   }
 
   Future<Map<String, dynamic>> createOrder(Map<String, dynamic> payload) async {
-    final data = await api.post('/orders', authenticated: true, body: payload);
+    final data = await client.post('/orders', data: payload);
     return Map<String, dynamic>.from(data as Map);
   }
 
   Future<void> cancelOrder(String orderId) =>
-      api.post('/orders/$orderId/cancel', authenticated: true);
+      client.post('/orders/$orderId/cancel');
 }

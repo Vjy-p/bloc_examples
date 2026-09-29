@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc_examples/address/bloc/address_bloc.dart';
 import 'package:bloc_examples/address/bloc/address_event.dart';
 import 'package:bloc_examples/address/views/address_screen.dart';
@@ -62,7 +64,13 @@ class _HomeScreenState extends State<HomeScreen> {
     child: IndexedStack(
       index: index,
       children: [
-        DiscoveryScreen(onViewAllCategories: () => setState(() => index = 1)),
+        DiscoveryScreen(
+          onViewAllCategories: () {
+            index = 1;
+            setState(() {});
+            log("index $index");
+          },
+        ),
         const CategoriesScreen(),
         const OrdersScreen(),
         ProfileScreen(

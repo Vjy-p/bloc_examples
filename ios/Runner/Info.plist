@@ -82,5 +82,11 @@
 	</array>
 	<key>io.flutter.embedded_views_preview</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+  <string>your usage description here</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>your usage description here</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>App needs to authenticate using faces.</string>
 </dict>
 </plist>

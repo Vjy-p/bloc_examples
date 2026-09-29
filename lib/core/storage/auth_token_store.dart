@@ -1,30 +1,28 @@
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthTokenStore {
+  static const storage = FlutterSecureStorage();
+
   static const _accessTokenKey = 'auth_access_token';
   static const _refreshTokenKey = 'auth_refresh_token';
 
-  Future<String?> get accessToken async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_accessTokenKey);
+  Future<String> get accessToken async {
+    return await storage.read(key: _accessTokenKey) ?? "";
   }
 
-  Future<String?> get refreshToken async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_refreshTokenKey);
+  Future<String> get refreshToken async {
+    return await storage.read(key: _refreshTokenKey) ?? "";
   }
 
   Future<void> save({required String accessToken, String? refreshToken}) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_accessTokenKey, accessToken);
+    await storage.write(key: _accessTokenKey, value: accessToken);
     if (refreshToken != null) {
-      await prefs.setString(_refreshTokenKey, refreshToken);
+      await storage.write(key: _refreshTokenKey, value: refreshToken);
     }
   }
 
   Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_accessTokenKey);
-    await prefs.remove(_refreshTokenKey);
+    await storage.delete(key: _accessTokenKey);
+    await storage.delete(key: _refreshTokenKey);
   }
 }

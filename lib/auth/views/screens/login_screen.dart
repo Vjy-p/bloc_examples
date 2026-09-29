@@ -1,6 +1,7 @@
 import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/auth/bloc/auth_state.dart';
 import 'package:bloc_examples/auth/views/screens/forgot_password.dart';
+import 'package:bloc_examples/auth/views/screens/security_settings.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
 import 'package:bloc_examples/utils/custom_text_field.dart';
@@ -119,6 +120,7 @@ class _AuthScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
+              const SecuritySettings(),
             ],
           ),
         ),

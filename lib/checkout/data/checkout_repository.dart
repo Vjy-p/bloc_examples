@@ -1,17 +1,18 @@
-import '../../core/network/api_client.dart';
+import 'package:bloc_examples/core/network/dio_client.dart';
+import 'package:dio/dio.dart';
 
 class CheckoutRepository {
-  final ApiClient api;
-  CheckoutRepository(this.api);
+  CheckoutRepository({Dio? api}) : _api = api ?? DioClient.instance.dio;
+
+  final Dio _api;
 
   Future<Map<String, dynamic>> validateCoupon(
     String code, {
     required double subtotal,
   }) async {
-    final data = await api.post(
+    final data = await _api.post(
       '/coupons/validate',
-      authenticated: true,
-      body: {'code': code, 'subtotal': subtotal},
+      data: {'code': code, 'subtotal': subtotal},
     );
     return Map<String, dynamic>.from(data as Map);
   }
@@ -23,10 +24,9 @@ class CheckoutRepository {
     required String currency,
     required String paymentMethod,
   }) async {
-    final data = await api.post(
+    final data = await _api.post(
       '/payments/create-intent',
-      authenticated: true,
-      body: {
+      data: {
         'amount': amount,
         'currency': currency,
         'paymentMethod': paymentMethod,

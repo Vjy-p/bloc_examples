@@ -1,105 +1,49 @@
-import 'dart:convert';
 import 'dart:developer';
 
-import 'package:bloc_examples/products/models/category_model.dart';
-import 'package:bloc_examples/products/models/product_model.dart';
-import 'package:http/http.dart' as http;
+import 'package:bloc_examples/core/network/dio_client.dart';
+import 'package:dio/dio.dart';
 
 class ProductServices {
-  Future<List<CategoryModel>?> fetchCategories() async {
-    const url = 'https://dummyjson.com/products/categories';
+  ProductServices({Dio? api}) : _api = api ?? DioClient.instance.dio;
+  final Dio _api;
 
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'},
-    );
-
-    log("API ${response.request}\n${response.statusCode}\n${response.body}");
-
-    if (response.statusCode == 200) {
-      final List data = jsonDecode(response.body);
-      return data.map((e) => CategoryModel.fromJson(e)).toList();
-    } else {
-      throw Exception('Failed to fetch categories');
-    }
+  Future<List> fetchCategories() async {
+    final response = await _api.get("/products/categories");
+    log("resp fetch categories $response");
+    return response.data;
   }
 
-  Future<List<ProductModel>> fetchProductsbyCategory({
+  Future<Map<String, dynamic>?> fetchProductsbyCategory({
     required String category,
     required int start,
     required int limit,
   }) async {
-    final url =
-        'https://dummyjson.com/products/category/$category?skip=$start&limit=$limit';
+    final url = '/products/category/$category?skip=$start&limit=$limit';
 
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'},
-    );
-
-    log("API ${response.request}\n${response.statusCode}\n${response.body}");
-
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> data = jsonDecode(response.body);
-
-      final List products = data['products'] ?? [];
-
-      return products.map((e) => ProductModel.fromJson(e)).toList();
-    } else {
-      throw Exception('Failed to fetch products');
-    }
+    final response = await _api.get(url);
+    log("resp fetch product by categery $response");
+    return Map<String, dynamic>.from(response.data as Map);
   }
 
-  Future<List<ProductModel>> fetchProducts(int start, int limit) async {
-    final url = 'https://dummyjson.com/products?skip=$start&limit=$limit';
+  Future<Map<String, dynamic>?> fetchProducts(int start, int limit) async {
+    final url = '/products?skip=$start&limit=$limit';
 
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'},
-    );
+    final response = await _api.get(url);
 
-    log("API ${response.request}\n${response.statusCode}\n${response.body}");
+    log("resp fetch products $response");
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> data = jsonDecode(response.body);
-
-      final List products = data['products'] ?? [];
-
-      return products.map((e) => ProductModel.fromJson(e)).toList();
-    } else {
-      throw Exception('Failed to fetch products');
-    }
+    return Map<String, dynamic>.from(response.data as Map);
   }
 
-  Future<List<ProductModel>> searchProducts({
+  Future<Map<String, dynamic>?> searchProducts({
     required String search,
     required int index,
     required int limit,
   }) async {
-    try {
-      final url =
-          'https://dummyjson.com/products/search?q=$search&skip=$index&limit=$limit';
+    final url = '/products/search?q=$search&skip=$index&limit=$limit';
 
-      final response = await http.get(
-        Uri.parse(url),
-        headers: {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'},
-      );
-
-      log("API ${response.request}\n${response.statusCode}\n${response.body}");
-
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> data = jsonDecode(response.body);
-
-        final List products = data['products'] ?? [];
-
-        return products.map((e) => ProductModel.fromJson(e)).toList();
-      } else {
-        log("Error search $response");
-        throw Exception('Failed to fetch products');
-      }
-    } catch (e, stackTree) {
-      log("Error search $e $stackTree");
-      return [];
-    }
+    final response = await _api.get(url);
+    log("resp fetch products $response");
+    return Map<String, dynamic>.from(response.data as Map);
   }
 }

@@ -26,6 +26,8 @@ class ProfileScreen extends StatelessWidget {
     required this.onOrders,
   });
 
+  // SecuritySettings
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<WishlistBloc>().state;
@@ -165,6 +167,7 @@ class ProfileScreen extends StatelessWidget {
                       );
                     },
                   ),
+
                   _Setting(
                     icon: Icons.shield_outlined,
                     title: 'Privacy & security',
