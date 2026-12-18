@@ -19,7 +19,7 @@ class FaceOverlay extends CustomPainter {
       height: ovalHeight,
     );
 
-    final background = Paint()..color = Colors.black.withOpacity(0.55);
+    final background = Paint()..color = Colors.black.withValues(alpha: 0.55);
 
     final outer = Path()..addRect(Offset.zero & size);
 

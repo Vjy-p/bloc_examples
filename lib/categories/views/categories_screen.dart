@@ -50,13 +50,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const CustomText(
-                        text: "Something went wrong!",
+                        text: 'Something went wrong!',
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
                         color: AppColors.text,
                       ),
                       CustomButton(
-                        label: "Retry",
+                        label: 'Retry',
                         onPressed: () {
                           context.read<ProductsBloc>().add(FetchCategories());
                         },
@@ -105,7 +105,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                         //   ),
                         // ),
                         child: customText(
-                          text: state.categories[index].name ?? "",
+                          text: state.categories[index].name ?? '',
                           textAlign: TextAlign.center,
                           fontSize: 15,
                           // maxLines: 1,

@@ -8,8 +8,8 @@ class ProductServices {
   final Dio _api;
 
   Future<List> fetchCategories() async {
-    final response = await _api.get("/products/categories");
-    log("resp fetch categories $response");
+    final response = await _api.get('/products/categories');
+    log('resp fetch categories $response');
     return response.data;
   }
 
@@ -21,7 +21,7 @@ class ProductServices {
     final url = '/products/category/$category?skip=$start&limit=$limit';
 
     final response = await _api.get(url);
-    log("resp fetch product by categery $response");
+    log('resp fetch product by categery $response');
     return Map<String, dynamic>.from(response.data as Map);
   }
 
@@ -30,7 +30,7 @@ class ProductServices {
 
     final response = await _api.get(url);
 
-    log("resp fetch products $response");
+    log('resp fetch products $response');
 
     return Map<String, dynamic>.from(response.data as Map);
   }
@@ -43,7 +43,7 @@ class ProductServices {
     final url = '/products/search?q=$search&skip=$index&limit=$limit';
 
     final response = await _api.get(url);
-    log("resp fetch products $response");
+    log('resp fetch products $response');
     return Map<String, dynamic>.from(response.data as Map);
   }
 }

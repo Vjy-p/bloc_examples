@@ -77,7 +77,7 @@ class WishlistRepository {
     final db = await database;
     final rows = await db.query(_table, columns: ['id']);
 
-    log("ids $rows");
+    log('ids $rows');
     List<String> ids = [];
 
     for (Map e in rows) {

@@ -17,7 +17,7 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuroraScaffold(
-      title: "Details",
+      title: 'Details',
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         physics: const BouncingScrollPhysics(),
@@ -45,7 +45,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  DateFormat("dd-MMM-yyyy").format(order.createdAt),
+                  DateFormat('dd-MMM-yyyy').format(order.createdAt),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -59,7 +59,7 @@ class OrderDetailsScreen extends StatelessWidget {
             GlassCard(
               padding: EdgeInsetsGeometry.zero,
               child: ExpansionTile(
-                title: const Text("Track"),
+                title: const Text('Track'),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -146,7 +146,7 @@ class OrderDetailsScreen extends StatelessWidget {
                 child: Container(
                   alignment: Alignment.center,
                   child: CachedNetworkImage(
-                    imageUrl: product.thumbnail ?? "",
+                    imageUrl: product.thumbnail ?? '',
                     progressIndicatorBuilder: (context, url, progress) {
                       // debugPrint("image url $url");
                       return const SizedBox(
@@ -170,7 +170,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     customText(
-                      text: product.title ?? "",
+                      text: product.title ?? '',
                       maxLines: 2,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -183,7 +183,7 @@ class OrderDetailsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         customText(
-                          text: product.price?.toString() ?? "",
+                          text: product.price?.toString() ?? '',
                           maxLines: 1,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -191,7 +191,7 @@ class OrderDetailsScreen extends StatelessWidget {
                           color: AppColors.text,
                         ),
                         customText(
-                          text: "${product.quantity}",
+                          text: '${product.quantity}',
                           maxLines: 1,
                           fontSize: 12,
                           fontWeight: FontWeight.w900,

@@ -85,7 +85,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
     emit(state.copyWith(isLoading: true, errorMessage: ''));
 
     totalPrice = (event.totalPrice * 100).toInt();
-    log("total price $totalPrice");
+    log('total price $totalPrice');
     products = List.from(event.products);
 
     const String razorpayKey = ApiConfig.razorpayTestKey;
@@ -98,7 +98,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
           amount: totalPrice,
           clientRequestId: clientRequestId,
         );
-        log("create payment $response");
+        log('create payment $response');
 
         final paymentJson = Map<String, dynamic>.from(
           response['payment'] as Map,
@@ -132,12 +132,12 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
           key: razorpayKey,
           orderId: payment.razorpayOrderId!,
           amount: totalPrice,
-          name: event.profile?.name ?? "",
-          email: event.profile?.email ?? "",
-          phone: event.profile?.mobileNumber ?? "",
+          name: event.profile?.name ?? '',
+          email: event.profile?.email ?? '',
+          phone: event.profile?.mobileNumber ?? '',
         );
       } else {
-        emit(state.copyWith(errorMessage: "Complete profile"));
+        emit(state.copyWith(errorMessage: 'Complete profile'));
       }
     } catch (e, stackTrace) {
       log('razorpay error', error: e, stackTrace: stackTrace);
@@ -179,7 +179,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
     }
 
     if (event is RazorpayExternalWalletEvent) {
-      add(RazorpayExternalWalletSelected(walletName: event.walletName ?? ""));
+      add(RazorpayExternalWalletSelected(walletName: event.walletName ?? ''));
     }
   }
 
@@ -229,7 +229,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
       final result = await _repository.verifyPayment(
         paymentId: paymentId,
         orderId: event.orderId!,
-        razorpayPaymentId: event.paymentId ?? "",
+        razorpayPaymentId: event.paymentId ?? '',
         signature: event.signature!,
       );
       final serverStatus = result['status'];
@@ -323,14 +323,14 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
           errorMessage: event.message ?? 'Payment status is being checked.',
         ),
       );
-      log("error razor pay ${event.message}");
+      log('error razor pay ${event.message}');
     } catch (e, stackTree) {
       emit(
         state.copyWith(
           errorMessage: event.message ?? 'Payment status is being checked.',
         ),
       );
-      log("error razor pay $e -- $stackTree. -- ${event.message}");
+      log('error razor pay $e -- $stackTree. -- ${event.message}');
     }
   }
 
@@ -382,7 +382,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
         state.copyWith(
           payment: result,
           status: result?.status,
-          errorMessage: result?.errorDescription ?? "",
+          errorMessage: result?.errorDescription ?? '',
         ),
       );
     } catch (e, stackTrace) {

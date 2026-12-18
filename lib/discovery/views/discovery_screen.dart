@@ -167,13 +167,13 @@ class DiscoveryScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const CustomText(
-                          text: "Something went wrong!",
+                          text: 'Something went wrong!',
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
                           color: AppColors.text,
                         ),
                         CustomButton(
-                          label: "Retry",
+                          label: 'Retry',
                           onPressed: () {
                             context.read<ProductsBloc>().add(FetchCategories());
                           },
@@ -223,7 +223,7 @@ class DiscoveryScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: Colors.white12),
                               ),
-                              child: Text(state.categories[i].name ?? ""),
+                              child: Text(state.categories[i].name ?? ''),
                             ),
                           );
                         },

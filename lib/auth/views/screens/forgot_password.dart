@@ -56,14 +56,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state.error != null) {
-          customToast(text: state.error ?? "");
+          customToast(text: state.error ?? '');
         }
       },
       builder: (context, state) {
         return AuroraScaffold(
           bottomNavigationBar: BottomAppBar(
             child: CustomButton(
-              label: "Submit",
+              label: 'Submit',
               onPressed: () async {
                 if (_forgotPasswordKey.currentState?.validate() == true &&
                     state.otpSent) {
@@ -81,7 +81,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       );
                     }
                   } else {
-                    customToast(text: "Password miss-match");
+                    customToast(text: 'Password miss-match');
                   }
                 }
               },
@@ -97,14 +97,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomTextField(
-                    label: "Email",
+                    label: 'Email',
                     icon: const Icon(Icons.email),
                     controller: email,
                     currentFocus: emailFocus,
                     nextFocus: passwordFocus,
                   ),
                   CustomTextField(
-                    label: "Password",
+                    label: 'Password',
                     icon: const Icon(Icons.password),
                     controller: password,
                     currentFocus: passwordFocus,
@@ -112,7 +112,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     isPassword: true,
                   ),
                   CustomTextField(
-                    label: "Conform Password",
+                    label: 'Conform Password',
                     icon: const Icon(Icons.password_sharp),
                     controller: confirmPassword,
                     currentFocus: confirmPasswordFocus,
@@ -123,7 +123,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     Align(
                       alignment: AlignmentGeometry.centerEnd,
                       child: MaterialButton(
-                        child: const Text("Send OTP"),
+                        child: const Text('Send OTP'),
                         onPressed: () async {
                           await context.read<AuthCubit>().sendPasswordResetOtp(
                             email: email.text,
@@ -135,7 +135,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   const SizedBox(height: 1),
                   if (state.otpSent)
                     CustomTextField(
-                      label: "OTP",
+                      label: 'OTP',
                       enable:
                           password.text.isNotEmpty &&
                           confirmPassword.text.isNotEmpty,

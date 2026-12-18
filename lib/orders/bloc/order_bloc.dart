@@ -82,7 +82,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
       }
 
       emit(state.copyWith(orders: orders));
-      log("load orders $orders");
+      log('load orders $orders');
     });
     // on<PlaceOrder>((event, emit) async {
     //   final total = event.products.fold<double>(

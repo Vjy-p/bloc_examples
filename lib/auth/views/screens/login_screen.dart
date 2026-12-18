@@ -43,7 +43,7 @@ class _AuthScreenState extends State<LoginScreen> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.error != null) {
-              customToast(text: state.error ?? "");
+              customToast(text: state.error ?? '');
             } else if (state.authenticated) {
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -52,7 +52,7 @@ class _AuthScreenState extends State<LoginScreen> {
           },
           builder: (context, state) {
             return CustomButton(
-              label: "Submit",
+              label: 'Submit',
               onPressed: () {
                 if (_loginKey.currentState?.validate() == true) {
                   context.read<AuthCubit>().login(
@@ -74,7 +74,7 @@ class _AuthScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomTextField(
-                label: "Email",
+                label: 'Email',
                 icon: const Icon(Icons.email),
                 controller: email,
                 currentFocus: emailFocus,
@@ -83,7 +83,7 @@ class _AuthScreenState extends State<LoginScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 20, bottom: 0),
                 child: CustomTextField(
-                  label: "Password",
+                  label: 'Password',
                   icon: const Icon(Icons.password),
                   controller: password,
                   currentFocus: passwordFocus,
@@ -111,7 +111,7 @@ class _AuthScreenState extends State<LoginScreen> {
                     );
                   },
                   child: const Text(
-                    "Forgot password",
+                    'Forgot password',
                     style: TextStyle(
                       fontSize: 10,
                       color: AppColors.muted,

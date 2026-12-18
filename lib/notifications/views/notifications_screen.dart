@@ -17,7 +17,7 @@ class NotificationsScreen extends StatelessWidget {
     return BlocBuilder<NotificationsBloc, NotificationsState>(
       builder: (context, state) {
         return AuroraScaffold(
-          title: "Notifications",
+          title: 'Notifications',
           isSecondary: true,
           child: state.isLoading
               ? const Center(child: CircularProgressIndicator.adaptive())
@@ -29,7 +29,7 @@ class NotificationsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text(
-                        "Something went wrong!",
+                        'Something went wrong!',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -37,7 +37,7 @@ class NotificationsScreen extends StatelessWidget {
                         ),
                       ),
                       CustomButton(
-                        label: "Retry",
+                        label: 'Retry',
                         onPressed: () {
                           context.read<NotificationsBloc>().add(
                             LoadNotifications(),

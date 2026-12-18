@@ -31,7 +31,7 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
     final picker = ImagePicker();
     final image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
-      log("picked image ${image.name}");
+      log('picked image ${image.name}');
       emit(state.copyWith(selectedImage: File(image.path)));
     }
   }
@@ -41,7 +41,7 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
     Emitter<ChatBotState> emit,
   ) async {
     emit(state.copyWith(selectedImage: null, clearImage: true));
-    log("removed image ${state.selectedImage?.path}");
+    log('removed image ${state.selectedImage?.path}');
   }
 
   Future<void> _onSendMessage(
@@ -110,12 +110,12 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
       //   ),
       // );
 
-      String fullText = "";
+      String fullText = '';
       await for (final chunk in responseStream) {
-        final chunkText = chunk.text ?? "";
+        final chunkText = chunk.text ?? '';
         fullText += chunkText;
         final currentMessages = List<ChatMessage>.from(state.messages);
-        log("count11 ${currentMessages.length}");
+        log('count11 ${currentMessages.length}');
         if (currentMessages.isNotEmpty) {
           if (currentMessages.last.role == ChatRole.model) {
             currentMessages.last = ChatMessage(
@@ -133,7 +133,7 @@ class ChatBotBloc extends Bloc<ChatBotEvent, ChatBotState> {
       }
       emit(state.copyWith(isLoading: false));
     } catch (e) {
-      log("Error sending the message $e");
+      log('Error sending the message $e');
       emit(state.copyWith(isLoading: false));
     }
   }

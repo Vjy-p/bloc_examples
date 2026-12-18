@@ -14,9 +14,9 @@ class ProfileModel {
   );
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "mobile_number": mobileNumber,
-    "email": email,
-    "password": password,
+    'name': name,
+    'mobile_number': mobileNumber,
+    'email': email,
+    'password': password,
   };
 }

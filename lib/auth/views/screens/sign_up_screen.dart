@@ -1,5 +1,6 @@
 import 'package:bloc_examples/auth/bloc/auth_cubit.dart';
 import 'package:bloc_examples/auth/bloc/auth_state.dart';
+import 'package:bloc_examples/auth/views/screens/login_screen.dart';
 import 'package:bloc_examples/auth/views/screens/security_settings.dart';
 import 'package:bloc_examples/home_screen.dart';
 import 'package:bloc_examples/utils/cuatom_button.dart';
@@ -62,7 +63,7 @@ class _AuthScreenState extends State<SignUpScreen> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.error != null) {
-              customToast(text: state.error ?? "");
+              customToast(text: state.error ?? '');
             } else if (state.authenticated) {
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -71,7 +72,7 @@ class _AuthScreenState extends State<SignUpScreen> {
           },
           builder: (context, state) {
             return CustomButton(
-              label: "Submit",
+              label: 'Submit',
               onPressed: () {
                 if (_signUpKey.currentState?.validate() == true) {
                   if (password.text.trim() == confirmPassword.text.trim()) {
@@ -82,7 +83,7 @@ class _AuthScreenState extends State<SignUpScreen> {
                       password: password.text.trim(),
                     );
                   } else {
-                    customToast(text: "Password miss-match");
+                    customToast(text: 'Password miss-match');
                   }
                 }
               },
@@ -100,14 +101,14 @@ class _AuthScreenState extends State<SignUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomTextField(
-                label: "Name",
+                label: 'Name',
                 icon: const Icon(Icons.person_4),
                 controller: name,
                 currentFocus: nameFocus,
                 nextFocus: numberFocus,
               ),
               CustomTextField(
-                label: "Mobile Number",
+                label: 'Mobile Number',
                 icon: const Icon(Icons.phone_android),
                 controller: number,
                 currentFocus: numberFocus,
@@ -115,7 +116,7 @@ class _AuthScreenState extends State<SignUpScreen> {
                 isMobileNumber: true,
               ),
               CustomTextField(
-                label: "Email",
+                label: 'Email',
                 icon: const Icon(Icons.email),
                 controller: email,
                 currentFocus: emailFocus,
@@ -123,19 +124,32 @@ class _AuthScreenState extends State<SignUpScreen> {
                 isEmail: true,
               ),
               CustomTextField(
-                label: "Password",
+                label: 'Password',
                 icon: const Icon(Icons.password),
                 controller: password,
                 currentFocus: passwordFocus,
                 nextFocus: confirmPasswordFocus,
               ),
               CustomTextField(
-                label: "Conform Password",
+                label: 'Conform Password',
                 icon: const Icon(Icons.password_sharp),
                 controller: confirmPassword,
                 currentFocus: confirmPasswordFocus,
               ),
               const SecuritySettings(),
+              Align(
+                alignment: AlignmentGeometry.centerEnd,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => const LoginScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Login'),
+                ),
+              ),
             ],
           ),
         ),

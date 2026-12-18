@@ -27,7 +27,7 @@ class _AddressScreenState extends State<AddressScreen> {
   @override
   Widget build(BuildContext context) {
     return AuroraScaffold(
-      title: "Address",
+      title: 'Address',
       bottomNavigationBar: BottomAppBar(
         height: 50,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),

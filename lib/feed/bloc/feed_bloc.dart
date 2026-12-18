@@ -18,7 +18,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   }
 
   Future<void> _onFetchPosts(FetchPosts event, Emitter<FeedState> emit) async {
-    log("get feed started ${state.status} ${state.hasMore}");
+    log('get feed started ${state.status} ${state.hasMore}');
     if (state.status == FeedStatus.loading ||
         state.status == FeedStatus.paginationLoading ||
         !state.hasMore) {
@@ -50,7 +50,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
               page: page,
             ),
           );
-          log("get feed ended ${state.status} ${state.hasMore}");
+          log('get feed ended ${state.status} ${state.hasMore}');
         } else {
           emit(
             state.copyWith(
@@ -59,7 +59,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
           );
         }
       } catch (e) {
-        log("Error geeting feed $e");
+        log('Error geeting feed $e');
         emit(
           state.copyWith(
             status: state.page > 1

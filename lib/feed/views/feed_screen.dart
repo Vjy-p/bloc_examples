@@ -48,7 +48,7 @@ class _FeedScreenState extends State<FeedScreen> {
           backgroundColor: AppColors.background,
           appBar: AppBar(
             title: customText(
-              text: "Feed Screen",
+              text: 'Feed Screen',
               fontSize: 20,
               color: AppColors.text,
               fontWeight: FontWeight.w700,
@@ -67,13 +67,13 @@ class _FeedScreenState extends State<FeedScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         customText(
-                          text: "Something went wrong!",
+                          text: 'Something went wrong!',
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
                           color: AppColors.muted,
                         ),
                         CustomButton(
-                          label: "Retry",
+                          label: 'Retry',
                           onPressed: () {
                             context.read<FeedBloc>().add(FetchPosts());
                           },

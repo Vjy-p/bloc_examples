@@ -16,7 +16,7 @@ class ChatBotScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AuroraScaffold(
       isSecondary: true,
-      title: "NEURAL SUPPORT",
+      title: 'NEURAL SUPPORT',
       child: Column(
         children: [
           Expanded(
@@ -138,7 +138,7 @@ class ChatBotScreen extends StatelessWidget {
                       minLines: 1,
                       maxLines: 5,
                       decoration: InputDecoration(
-                        hintText: "Type a message...",
+                        hintText: 'Type a message...',
                         enabled: true,
                         isDense: true,
                         filled: true,

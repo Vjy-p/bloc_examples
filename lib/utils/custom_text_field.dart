@@ -98,7 +98,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       decoration: InputDecoration(
         enabled: widget.enable,
         isDense: true,
-        counterText: "",
+        counterText: '',
         visualDensity: VisualDensity.comfortable,
         labelText: widget.label,
         prefixIcon: widget.icon,
@@ -168,9 +168,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
               if (widget.isPassword) {
                 return _validatePassword(value);
               } else if (value == null || value.isEmpty) {
-                return widget.label.toLowerCase().contains("Enter")
-                    ? "Enter ${widget.label.substring(5).toLowerCase()}"
-                    : "Enter ${widget.label.toLowerCase()}";
+                return widget.label.toLowerCase().contains('Enter')
+                    ? 'Enter ${widget.label.substring(5).toLowerCase()}'
+                    : 'Enter ${widget.label.toLowerCase()}';
                 // } else if (isEmail) {
                 //   return GetUtils.isEmail(value.toString())
                 //       ? null
@@ -181,9 +181,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   ).hasMatch(value)) {
                 return 'Enter a valid email address';
               } else if (widget.isPinCode && value.length < 6) {
-                return "Enter correct pin code";
+                return 'Enter correct pin code';
               } else if (widget.isMobileNumber && value.length < 10) {
-                return "Enter correct mobile number";
+                return 'Enter correct mobile number';
               } else {
                 return null;
               }

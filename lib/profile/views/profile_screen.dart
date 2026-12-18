@@ -54,7 +54,7 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          profile?.name ?? "",
+                          profile?.name ?? '',
                           overflow: TextOverflow.ellipsis,
                           maxLines: 2,
                           style: Theme.of(context).textTheme.titleMedium,
@@ -214,7 +214,7 @@ class ProfileScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const Text(
-                  "Are you sure to Logout!",
+                  'Are you sure to Logout!',
                   style: TextStyle(fontSize: 20),
                 ),
                 Row(
@@ -223,7 +223,7 @@ class ProfileScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CustomButton(
-                      label: "No",
+                      label: 'No',
                       outlined: true,
                       buttonColor: AppColors.muted,
                       onPressed: () {
@@ -231,7 +231,7 @@ class ProfileScreen extends StatelessWidget {
                       },
                     ),
                     CustomButton(
-                      label: "Yes",
+                      label: 'Yes',
                       onPressed: () async {
                         bool resp = await context.read<AuthCubit>().logout();
                         if (resp) {
@@ -294,14 +294,18 @@ class _Setting extends StatelessWidget {
     this.onTap,
   });
   @override
-  Widget build(BuildContext context) => ListTile(
-    onTap: onTap,
-    contentPadding: EdgeInsets.zero,
-    leading: Icon(icon, color: danger ? AppColors.danger : AppColors.muted),
-    title: Text(
-      title,
-      style: TextStyle(color: danger ? AppColors.danger : AppColors.text),
+  Widget build(BuildContext context) => Material(
+    elevation: 0,
+    color: Colors.transparent,
+    child: ListTile(
+      onTap: onTap,
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon, color: danger ? AppColors.danger : AppColors.muted),
+      title: Text(
+        title,
+        style: TextStyle(color: danger ? AppColors.danger : AppColors.text),
+      ),
+      trailing: const Icon(Icons.chevron_right, size: 18),
     ),
-    trailing: const Icon(Icons.chevron_right, size: 18),
   );
 }

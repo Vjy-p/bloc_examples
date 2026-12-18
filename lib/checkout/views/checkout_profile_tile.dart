@@ -20,7 +20,7 @@ class CheckoutProfileTile extends StatelessWidget {
                 (MaterialPageRoute(builder: (_) => const EditProfileScreen())),
               );
             },
-            label: "Add Profile",
+            label: 'Add Profile',
           )
         : const SectionTile(
             title: 'DELIVERY METHOD',

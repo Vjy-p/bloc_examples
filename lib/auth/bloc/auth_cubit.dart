@@ -15,7 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> authCheckRequested() async {
     emit(const AuthState(loading: true));
     final session = await repository.checkUser();
-    log("auth check $session");
+    log('auth check $session');
     emit(
       AuthState(
         authenticated: session.$2,
@@ -40,7 +40,7 @@ class AuthCubit extends Cubit<AuthState> {
       email: email,
       password: password,
     );
-    log("sign up response ${resp?.user} ${resp?.message}");
+    log('sign up response ${resp?.user} ${resp?.message}');
 
     if (resp != null && resp.user != null) {
       emit(AuthState(loading: false, authenticated: true, user: resp.user));
@@ -49,7 +49,7 @@ class AuthCubit extends Cubit<AuthState> {
         AuthState(
           loading: false,
           authenticated: false,
-          error: resp?.message ?? "Something went wrong!",
+          error: resp?.message ?? 'Something went wrong!',
         ),
       );
     }
@@ -63,7 +63,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (session != null && session.user != null) {
       emit(AuthState(loading: false, authenticated: true, user: session.user));
     } else {
-      log("error login ${session?.message}");
+      log('error login ${session?.message}');
       emit(
         AuthState(
           loading: false,
@@ -80,7 +80,7 @@ class AuthCubit extends Cubit<AuthState> {
     required String password,
   }) async {
     final resp = await repository.sendPasswordResetOtp(email);
-    log("send otp error $resp");
+    log('send otp error $resp');
     if (resp != null) {
       emit(state.copyWith(otpSent: false, error: resp.message));
     } else {
@@ -107,7 +107,7 @@ class AuthCubit extends Cubit<AuthState> {
       emit(state.copyWith(loading: false, clearError: true));
       return returnValue;
     } catch (e, stackTree) {
-      log("reset error $e, $stackTree");
+      log('reset error $e, $stackTree');
       emit(
         AuthState(loading: false, authenticated: false, error: e.toString()),
       );
@@ -121,7 +121,7 @@ class AuthCubit extends Cubit<AuthState> {
       return true;
     } catch (e, stackTree) {
       emit(AuthState(loading: false, error: e.toString()));
-      log("send otp error $e, $stackTree");
+      log('send otp error $e, $stackTree');
       await authCheckRequested();
       return false;
     }
@@ -136,7 +136,7 @@ class AuthCubit extends Cubit<AuthState> {
       return resp;
     } catch (e, stackTree) {
       emit(AuthState(loading: false, error: e.toString()));
-      log("log out error $e, $stackTree");
+      log('log out error $e, $stackTree');
       await authCheckRequested();
       return false;
     }

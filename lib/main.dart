@@ -69,6 +69,7 @@ class MyApp extends StatelessWidget {
       BlocProvider(create: (_) => NotificationsBloc()),
       BlocProvider(create: (_) => AuthCubit()),
       BlocProvider(create: (_) => PaymentBloc()),
+      // BlocProvider(create: (_) => FeedBloc()),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -110,6 +111,10 @@ class SplashScreen extends StatelessWidget {
             } else if (!state.authenticated && state.user == null) {
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (context) => const SignUpScreen()),
+              );
+            } else {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
               );
             }
           },

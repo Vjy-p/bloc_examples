@@ -21,7 +21,7 @@ class AuroraScaffold extends StatelessWidget {
     this.isSecondary = false,
     this.showAppBar = true,
     this.showLeading = true,
-    this.title = "",
+    this.title = '',
     this.titleWidget,
     this.actions = const <Widget>[],
     this.backButton,
@@ -42,7 +42,7 @@ class AuroraScaffold extends StatelessWidget {
               title:
                   titleWidget ??
                   Text(
-                    title ?? "",
+                    title ?? '',
                     style: const TextStyle(
                       color: AppColors.text,
                       fontSize: 20,

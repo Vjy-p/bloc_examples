@@ -8,5 +8,5 @@ class Message {
   factory Message.fromJson(Map<String, dynamic> json) =>
       Message(id: json['id'], text: json['text'], isMe: json['isMe']);
 
-  Map<String, dynamic> toJson() => {"id": id, "text": text, "isMe": isMe};
+  Map<String, dynamic> toJson() => {'id': id, 'text': text, 'isMe': isMe};
 }

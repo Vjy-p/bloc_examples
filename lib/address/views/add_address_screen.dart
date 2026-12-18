@@ -59,7 +59,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       if (widget.index != null && widget.address != null) {
-        addressController.text = widget.address ?? "";
+        addressController.text = widget.address ?? '';
       }
     });
   }
@@ -70,7 +70,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
 
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      log("Error: Location services are disabled.");
+      log('Error: Location services are disabled.');
       return;
     }
 
@@ -78,14 +78,14 @@ class _AddressScreenState extends State<AddAddressScreen> {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        log("Error: Location permissions are denied");
+        log('Error: Location permissions are denied');
         return;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
       log(
-        "Error: Permissions are permanently denied. We cannot request permissions.",
+        'Error: Permissions are permanently denied. We cannot request permissions.',
       );
       return;
     }
@@ -117,7 +117,7 @@ class _AddressScreenState extends State<AddAddressScreen> {
         backgroundColor: AppColors.background,
         surfaceTintColor: AppColors.background,
         title: customText(
-          text: "Address",
+          text: 'Address',
           fontSize: 20,
           color: AppColors.text,
           fontWeight: FontWeight.w700,
@@ -136,10 +136,10 @@ class _AddressScreenState extends State<AddAddressScreen> {
                   myLocationButtonEnabled: false,
                   onMapCreated: (GoogleMapController controller) {
                     _controller.complete(controller);
-                    log("map created");
+                    log('map created');
                   },
                   onTap: (argument) async {
-                    log("on Tap ${argument.latitude} ${argument.longitude}");
+                    log('on Tap ${argument.latitude} ${argument.longitude}');
                     await getAddressFromLatLng(
                       latitude: argument.latitude,
                       longitude: argument.longitude,
@@ -175,15 +175,15 @@ class _AddressScreenState extends State<AddAddressScreen> {
       // final GoogleMapController controller = await _controller.future;
       // await controller.animateCamera(CameraUpdate.newCameraPosition(_kLake));
       Position position = await Geolocator.getCurrentPosition();
-      log("Live Location $position");
+      log('Live Location $position');
       await getAddressFromLatLng(
         latitude: position.latitude,
         longitude: position.longitude,
       );
-      log("address ${addressController.text}");
+      log('address ${addressController.text}');
     } catch (e) {
-      log("Error Live Location: $e");
-      customToast(text: "Could not get live location: $e");
+      log('Error Live Location: $e');
+      customToast(text: 'Could not get live location: $e');
     }
   }
 
@@ -191,43 +191,43 @@ class _AddressScreenState extends State<AddAddressScreen> {
     required double latitude,
     required double longitude,
   }) async {
-    List<Placemark> placemarks = await placemarkFromCoordinates(
+    List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(
       latitude,
       longitude,
     );
     if (placemarks.isNotEmpty) {
-      String address = "";
-      address += placemarks.first.name ?? "";
+      String address = '';
+      address += placemarks.first.name ?? '';
       address += address.isNotEmpty
           ? (placemarks.first.street?.isNotEmpty == true
-                ? ", ${placemarks.first.street}"
-                : "")
-          : (placemarks.first.street ?? "");
+                ? ', ${placemarks.first.street}'
+                : '')
+          : (placemarks.first.street ?? '');
       address += address.isNotEmpty
           ? (placemarks.first.subLocality?.isNotEmpty == true
-                ? ", ${placemarks.first.subLocality}"
-                : "")
-          : (placemarks.first.subLocality ?? "");
+                ? ', ${placemarks.first.subLocality}'
+                : '')
+          : (placemarks.first.subLocality ?? '');
       address += address.isNotEmpty
           ? (placemarks.first.locality?.isNotEmpty == true
-                ? ", ${placemarks.first.locality}"
-                : "")
-          : (placemarks.first.locality ?? "");
+                ? ', ${placemarks.first.locality}'
+                : '')
+          : (placemarks.first.locality ?? '');
       address += address.isNotEmpty
           ? (placemarks.first.subAdministrativeArea?.isNotEmpty == true
-                ? ", ${placemarks.first.subAdministrativeArea}"
-                : "")
-          : (placemarks.first.subAdministrativeArea ?? "");
+                ? ', ${placemarks.first.subAdministrativeArea}'
+                : '')
+          : (placemarks.first.subAdministrativeArea ?? '');
       address += address.isNotEmpty
           ? (placemarks.first.administrativeArea?.isNotEmpty == true
-                ? ", ${placemarks.first.administrativeArea}"
-                : "")
-          : (placemarks.first.administrativeArea ?? "");
+                ? ', ${placemarks.first.administrativeArea}'
+                : '')
+          : (placemarks.first.administrativeArea ?? '');
       address += address.isNotEmpty
           ? (placemarks.first.postalCode?.isNotEmpty == true
-                ? ", ${placemarks.first.postalCode}"
-                : "")
-          : (placemarks.first.postalCode ?? "");
+                ? ', ${placemarks.first.postalCode}'
+                : '')
+          : (placemarks.first.postalCode ?? '');
 
       addressController.text = address;
       setState(() {});
@@ -294,11 +294,11 @@ class _AddressScreenState extends State<AddAddressScreen> {
                 if (state.status == AddressStatus.addressAddSuccess) {
                   Navigator.pop(context);
                 } else if (state.status == AddressStatus.failure) {
-                  customToast(text: "Something went wrong!");
+                  customToast(text: 'Something went wrong!');
                 }
               },
               child: CustomButton(
-                label: "Save",
+                label: 'Save',
                 onPressed: () async {
                   if (formKey.currentState?.validate() == true) {
                     if (widget.index != null && widget.address != null) {

@@ -40,11 +40,11 @@ class PaymentRepository {
         },
       );
 
-      log("created database table ${resp.isOpen}");
+      log('created database table ${resp.isOpen}');
 
       return resp;
     } catch (e, stackTree) {
-      log("error create database $e $stackTree");
+      log('error create database $e $stackTree');
     }
     return null;
   }
@@ -68,7 +68,7 @@ class PaymentRepository {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
     } catch (e, stackTree) {
-      log("Error save payments $e $stackTree");
+      log('Error save payments $e $stackTree');
     }
   }
 
@@ -80,7 +80,7 @@ class PaymentRepository {
     final List<Map<String, dynamic>> columnData = await db.rawQuery(
       'PRAGMA table_info($tableName)',
     );
-    log("column names $columnData");
+    log('column names $columnData');
     // Map the rows to extract just the string under the 'name' key
     return columnData.map((column) => column['name'].toString()).toList();
   }
@@ -158,7 +158,7 @@ class PaymentRepository {
   Future<int> deleteAllPayments() async {
     final db = await database;
     final resp = await db.delete(_table);
-    log("payments table deleted");
+    log('payments table deleted');
     return resp;
   }
 

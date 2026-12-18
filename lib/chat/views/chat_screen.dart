@@ -52,7 +52,7 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: customText(
-          text: "Chat",
+          text: 'Chat',
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: AppColors.text,
@@ -82,7 +82,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     customText(
-                      text: "Something went wrong!",
+                      text: 'Something went wrong!',
                       fontSize: 18,
                       color: AppColors.text,
                     ),
@@ -91,7 +91,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         context.read<ChatBloc>().add(ChatInitialized());
                         context.read<ChatBloc>().add(ChatHistoryRequested());
                       },
-                      label: "Retry",
+                      label: 'Retry',
                     ),
                   ],
                 ),
@@ -150,7 +150,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 controller: messageController,
                 decoration: InputDecoration(
                   hint: Text(
-                    "enter message",
+                    'enter message',
                     style: GoogleFonts.ubuntu(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
@@ -243,7 +243,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 color: AppColors.success,
               ),
               padding: const EdgeInsets.all(14),
-              child: customText(text: "U", fontWeight: FontWeight.w900),
+              child: customText(text: 'U', fontWeight: FontWeight.w900),
             ),
           ),
         ],
@@ -266,7 +266,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 color: AppColors.success,
               ),
               padding: const EdgeInsets.all(14),
-              child: customText(text: "O", fontWeight: FontWeight.w900),
+              child: customText(text: 'O', fontWeight: FontWeight.w900),
             ),
           ),
           Expanded(

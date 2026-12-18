@@ -40,9 +40,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Future<void> initialise() async {
     final userDetails = await ProfileServices().getProfile();
-    nameController.text = userDetails?.name ?? "";
-    mobileNumberController.text = userDetails?.mobileNumber ?? "";
-    emailController.text = userDetails?.email ?? "";
+    nameController.text = userDetails?.name ?? '';
+    mobileNumberController.text = userDetails?.mobileNumber ?? '';
+    emailController.text = userDetails?.email ?? '';
   }
 
   @override
@@ -62,7 +62,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Form(
       key: _profileKey,
       child: AuroraScaffold(
-        title: "Profile",
+        title: 'Profile',
         bottomNavigationBar: BottomAppBar(
           color: Colors.transparent,
           surfaceTintColor: Colors.transparent,
@@ -76,7 +76,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             },
             builder: (context, state) {
               return CustomButton(
-                label: "Save",
+                label: 'Save',
                 onPressed: state.status == ProfileStatus.loading
                     ? null
                     : () {
@@ -133,14 +133,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               //   ),
               // ),
               CustomTextField(
-                label: "Full Name",
+                label: 'Full Name',
                 icon: const Icon(Icons.person_2, color: AppColors.muted),
                 controller: nameController,
                 currentFocus: nameFocus,
                 nextFocus: mobileNumberFocus,
               ),
               CustomTextField(
-                label: "Mobile Number",
+                label: 'Mobile Number',
                 icon: const Icon(Icons.phone_android, color: AppColors.muted),
                 controller: mobileNumberController,
                 currentFocus: mobileNumberFocus,
@@ -148,7 +148,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 isMobileNumber: true,
               ),
               CustomTextField(
-                label: "Email",
+                label: 'Email',
                 icon: const Icon(Icons.email, color: AppColors.muted),
                 controller: emailController,
                 currentFocus: emailFocus,

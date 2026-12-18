@@ -30,7 +30,7 @@ class AuthRepository {
       ProfileModel? user;
       bool isLogged = await isLoggedIn();
 
-      log("current user $currentUser");
+      log('current user $currentUser');
 
       if (currentUser != null) {
         final sbResp = await sbClient
@@ -38,7 +38,7 @@ class AuthRepository {
             .select()
             .eq('id', currentUser.id)
             .maybeSingle();
-        log("get user details $sbResp");
+        log('get user details $sbResp');
 
         if (sbResp != null) {
           user = ProfileModel.fromJson(sbResp);
@@ -46,14 +46,14 @@ class AuthRepository {
           user = await profileServices.getProfile();
         }
 
-        return (AuthSession(accessToken: "", user: user), isLogged);
+        return (AuthSession(accessToken: '', user: user), isLogged);
       } else {
         user = await profileServices.getProfile();
-        return (AuthSession(accessToken: "", user: user), isLogged);
+        return (AuthSession(accessToken: '', user: user), isLogged);
       }
     } on PostgrestException catch (e, stackTree) {
       log('error get profile $e $stackTree');
-      return (AuthSession(accessToken: "", message: e.message), false);
+      return (AuthSession(accessToken: '', message: e.message), false);
     }
   }
 
@@ -66,28 +66,77 @@ class AuthRepository {
         email: email,
         password: password,
       );
-      if (sbResp.user != null) {
-        final ProfileModel? resp = await profileServices.getProfile();
 
-        if (resp != null) {
-          await setLoggedIn(value: true);
-          return AuthSession(accessToken: "", user: resp);
+      log('login sb : ${sbResp.user?.toJson()}');
+
+      final currentUser = sbClient.auth.currentUser;
+      ProfileModel? user;
+      log('current user $currentUser');
+
+      if (sbResp.user != null) {
+        final sbRespProfile = await sbClient
+            .from('profiles')
+            .select()
+            .eq('id', sbResp.user?.id ?? '')
+            .maybeSingle();
+        log('get user details $sbRespProfile');
+        await profileServices.setProfile(
+          profile: ProfileModel(
+            name: '',
+            mobileNumber: sbResp.user?.phone ?? '',
+            email: sbResp.user?.email ?? '',
+          ),
+        );
+        if (sbRespProfile != null) {
+          user = ProfileModel.fromJson(sbRespProfile);
         } else {
+          user = await profileServices.getProfile();
+        }
+
+        if (user != null) {
+          await setLoggedIn(value: true);
+          return AuthSession(accessToken: '', user: user);
+        } else {
+          await setLoggedIn(value: false);
           return const AuthSession(
-            accessToken: "",
-            message: "Something went wrong!",
+            accessToken: '',
+            message: 'Something went wrong!',
           );
         }
+
+        // if (sbRespProfile != null) {
+        //   final signResp = await profileServices.setProfile(
+        //     profile: ProfileModel(
+        //       name: sbResp.user?.n,
+        //       mobileNumber: number,
+        //       email: email,
+        //       password: password,
+        //     ),
+        //   );
+        // }
+
+        // final ProfileModel? resp = await profileServices.getProfile();
+        // log("login  resp :$sbResp");
+
+        // if (resp != null) {
+        //   await setLoggedIn(value: true);
+        //   return AuthSession(accessToken: "", user: resp);
+        // } else {
+        //   return const AuthSession(
+        //     accessToken: "",
+        //     message: "Something went wrong!",
+        //   );
+        // }
       } else {
         await setLoggedIn(value: false);
         return const AuthSession(
-          accessToken: "",
-          message: "Something went wrong!",
+          accessToken: '',
+          message: 'Something went wrong!',
         );
       }
     } on AuthException catch (e, stackTree) {
-      log("login error $e $stackTree");
-      return AuthSession(accessToken: "", message: e.message);
+      log('login error $e $stackTree');
+      return AuthSession(accessToken: '', message: e.message);
     }
   }
 
@@ -124,7 +173,7 @@ class AuthRepository {
         // }
 
         return AuthSession(
-          accessToken: "",
+          accessToken: '',
           user: ProfileModel(
             name: name,
             mobileNumber: number,
@@ -136,13 +185,13 @@ class AuthRepository {
         await setLoggedIn(value: false);
 
         return const AuthSession(
-          accessToken: "",
-          message: "Something went wrong!",
+          accessToken: '',
+          message: 'Something went wrong!',
         );
       }
     } on AuthException catch (e, stackTree) {
-      log("sign up error $e $stackTree");
-      return AuthSession(accessToken: "", message: e.message);
+      log('sign up error $e $stackTree');
+      return AuthSession(accessToken: '', message: e.message);
     }
   }
 
@@ -151,7 +200,7 @@ class AuthRepository {
       await sbClient.auth.resetPasswordForEmail(email);
       return null;
     } on AuthApiException catch (e, stackTree) {
-      log("Error send to reset password repo $e $stackTree");
+      log('Error send to reset password repo $e $stackTree');
       return AuthApiException(e.message);
     }
   }
@@ -179,7 +228,7 @@ class AuthRepository {
       final bool resp = await setLoggedIn(value: false);
       return resp;
     } on AuthApiException catch (e, stackTree) {
-      log("Error Log out $e $stackTree");
+      log('Error Log out $e $stackTree');
       return false;
     }
   }
@@ -191,11 +240,11 @@ class AuthRepository {
   Future<bool> isLoggedIn() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final resp = prefs.getBool("isLogged") ?? false;
-      log("get is logged $resp");
+      final resp = prefs.getBool('isLogged') ?? false;
+      log('get is logged $resp');
       return resp;
     } catch (e, stackTree) {
-      log("error get isLogged $e $stackTree");
+      log('error get isLogged $e $stackTree');
       return false;
     }
   }
@@ -203,12 +252,12 @@ class AuthRepository {
   Future<bool> setLoggedIn({required bool value}) async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final resp = await prefs.setBool("isLogged", value);
-      log("set Logged in $value");
+      final resp = await prefs.setBool('isLogged', value);
+      log('set Logged in $value');
       isLoggedIn();
       return resp;
     } catch (e, stackTree) {
-      log("error set isLogged $e $stackTree");
+      log('error set isLogged $e $stackTree');
       return false;
     }
   }

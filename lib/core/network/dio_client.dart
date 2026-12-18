@@ -175,7 +175,7 @@ class DioClient {
         );
       }
     } catch (e, stackTree) {
-      log("log out error $e, $stackTree");
+      log('log out error $e, $stackTree');
     }
   }
 

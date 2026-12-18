@@ -34,7 +34,7 @@ class _SearchScreenState extends State<SearchScreen> {
         return AuroraScaffold(
           isSecondary: true,
           titleWidget: CustomTextField(
-            label: "Search products, brands and categories",
+            label: 'Search products, brands and categories',
             icon: const Icon(Icons.search),
             controller: searchController,
             currentFocus: searchFocus,
@@ -60,7 +60,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     state.searchResults.isEmpty
               ? const Center(
                   child: Text(
-                    "Not Found!",
+                    'Not Found!',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

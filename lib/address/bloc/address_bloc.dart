@@ -23,9 +23,9 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
       List<String> addresses = await services.getAddress();
 
       emit(state.copyWith(status: AddressStatus.success, address: addresses));
-      log("address ${addresses.length}");
+      log('address ${addresses.length}');
     } catch (e) {
-      log("getting error in address $e");
+      log('getting error in address $e');
     }
   }
 
@@ -46,7 +46,7 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
       );
       return true;
     } catch (e) {
-      log("getting error in add address $e");
+      log('getting error in add address $e');
       return false;
     }
   }
@@ -71,7 +71,7 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
       );
       return true;
     } catch (e) {
-      log("getting error in edit address $e");
+      log('getting error in edit address $e');
       return false;
     }
   }
@@ -96,7 +96,7 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
       );
       return true;
     } catch (e) {
-      log("getting error in delete address $e");
+      log('getting error in delete address $e');
       return false;
     }
   }

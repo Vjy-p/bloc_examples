@@ -19,7 +19,7 @@ class WishlistBloc extends Bloc<WishlistEvent, WishlistState> {
   Future loadWhishList(LoadWhishlist event, Emitter<WishlistState> emit) async {
     final products = await wishlistRepository.getAll();
     emit(state.copyWith(products: products));
-    log("load products $products");
+    log('load products $products');
     loadWhishListIds;
   }
 
@@ -31,7 +31,7 @@ class WishlistBloc extends Bloc<WishlistEvent, WishlistState> {
     emit(
       state.copyWith(savedIds: productIds.map((id) => int.parse(id)).toSet()),
     );
-    log("load products ids $productIds");
+    log('load products ids $productIds');
   }
 
   Future toggleSaved(ToggleSaved event, Emitter<WishlistState> emit) async {

@@ -150,7 +150,7 @@ class _OrderStepState extends State<_OrderStep>
                                     ),
                                     child: Text(
                                       DateFormat(
-                                        "dd MMM yyyy  hh:mm:ss a",
+                                        'dd MMM yyyy  hh:mm:ss a',
                                       ).format(widget.date!),
                                       style: const TextStyle(
                                         color: AppColors.muted,

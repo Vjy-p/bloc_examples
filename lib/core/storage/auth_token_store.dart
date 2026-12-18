@@ -7,11 +7,11 @@ class AuthTokenStore {
   static const _refreshTokenKey = 'auth_refresh_token';
 
   Future<String> get accessToken async {
-    return await storage.read(key: _accessTokenKey) ?? "";
+    return await storage.read(key: _accessTokenKey) ?? '';
   }
 
   Future<String> get refreshToken async {
-    return await storage.read(key: _refreshTokenKey) ?? "";
+    return await storage.read(key: _refreshTokenKey) ?? '';
   }
 
   Future<void> save({required String accessToken, String? refreshToken}) async {

@@ -16,7 +16,7 @@ class CategoryModel {
   CategoryModel({this.slug, this.name, this.url});
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
-      CategoryModel(slug: json["slug"], name: json["name"], url: json["url"]);
+      CategoryModel(slug: json['slug'], name: json['name'], url: json['url']);
 
-  Map<String, dynamic> toJson() => {"slug": slug, "name": name, "url": url};
+  Map<String, dynamic> toJson() => {'slug': slug, 'name': name, 'url': url};
 }

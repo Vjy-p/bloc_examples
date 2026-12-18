@@ -17,18 +17,18 @@ class NotificationModel {
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       NotificationModel(
-        id: json["id"],
-        type: json["type"],
-        title: json["title"],
-        text: json["text"],
-        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        id: json['id'],
+        type: json['type'],
+        title: json['title'],
+        text: json['text'],
+        date: json['date'] == null ? null : DateTime.parse(json['date']),
       );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "type": type,
-    "title": title,
-    "text": text,
-    "date": date?.toIso8601String(),
+    'id': id,
+    'type': type,
+    'title': title,
+    'text': text,
+    'date': date?.toIso8601String(),
   };
 }

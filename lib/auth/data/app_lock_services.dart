@@ -16,7 +16,7 @@ class AppLockService {
 
   Future<bool> isEnabled() async {
     final resp = await storage.read(key: _enabledKey);
-    return jsonDecode(resp ?? "false");
+    return jsonDecode(resp ?? 'false');
   }
 
   Future<void> setEnabled(bool enabled) async {

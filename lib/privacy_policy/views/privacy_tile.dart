@@ -14,7 +14,7 @@ class PrivacyTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "${rule.id}. ${rule.title}",
+            '${rule.id}. ${rule.title}',
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),

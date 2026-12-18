@@ -152,7 +152,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   step++;
                                   setState(() {});
                                 } else {
-                                  customToast(text: "Add Address");
+                                  customToast(text: 'Add Address');
                                 }
                                 break;
 
@@ -164,7 +164,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   step++;
                                   setState(() {});
                                 } else {
-                                  customToast(text: "Update Profile");
+                                  customToast(text: 'Update Profile');
                                 }
                                 break;
 

@@ -64,7 +64,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
               ),
       );
     } catch (e, stackTree) {
-      log("error load notifications $e $stackTree");
+      log('error load notifications $e $stackTree');
       emit(
         state.copyWith(isLoading: false, error: true, isLastNotification: true),
       );
@@ -91,7 +91,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         state.copyWith(isLoading: false, error: false, selectedIds: notifys),
       );
     } catch (e, stackTree) {
-      log("error select notifications $e $stackTree");
+      log('error select notifications $e $stackTree');
     }
   }
 
@@ -108,7 +108,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         ),
       );
     } catch (e, stackTree) {
-      log("error all select notifications $e $stackTree");
+      log('error all select notifications $e $stackTree');
     }
   }
 
@@ -121,9 +121,9 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       final id = state.selectedId;
 
-      final resp = await api.deleteNotificationByID(id ?? "");
+      final resp = await api.deleteNotificationByID(id ?? '');
 
-      log("get delete resp $resp");
+      log('get delete resp $resp');
 
       if (resp['success']) {
         List<NotificationModel> notifys = List.from(state.notifications);
@@ -150,7 +150,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       return resp['sucess'];
     } catch (e, stackTree) {
-      log("error delete notifications $e $stackTree");
+      log('error delete notifications $e $stackTree');
       emit(
         state.copyWith(isDeleteLoading: false, isLoading: false, error: false),
       );
@@ -169,7 +169,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       final resp = await api.deleteNotifications(ids: ids);
 
-      log("get delete selected resp $resp");
+      log('get delete selected resp $resp');
 
       if (resp['sucess']) {
         List<NotificationModel> notifys = List.from(state.notifications);
@@ -199,7 +199,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       return resp['sucess'];
     } catch (e, stackTree) {
-      log("error delete selected notifications $e $stackTree");
+      log('error delete selected notifications $e $stackTree');
       emit(
         state.copyWith(isDeleteLoading: false, isLoading: false, error: false),
       );
@@ -219,7 +219,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       final resp = await api.deleteAllNotifications();
 
-      log("get delete all resp $resp");
+      log('get delete all resp $resp');
 
       if (resp['sucess']) {
         emit(
@@ -243,7 +243,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
       return resp['sucess'];
     } catch (e, stackTree) {
-      log("error delete all notifications $e $stackTree");
+      log('error delete all notifications $e $stackTree');
       emit(
         state.copyWith(isDeleteLoading: false, isLoading: false, error: false),
       );

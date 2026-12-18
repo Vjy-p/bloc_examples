@@ -22,9 +22,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       ProfileModel? profile = await services.getProfile();
 
       emit(state.copyWith(status: ProfileStatus.success, profile: profile));
-      log("address $profile");
+      log('address $profile');
     } catch (e) {
-      log("getting error in profile $e");
+      log('getting error in profile $e');
     }
   }
 
@@ -46,7 +46,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
       return true;
     } catch (e) {
-      log("getting error in add address $e");
+      log('getting error in add address $e');
       return false;
     }
   }

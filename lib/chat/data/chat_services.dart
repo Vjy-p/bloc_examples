@@ -9,10 +9,10 @@ class ChatServices {
   final int userId = 123456;
 
   Future<Map<String, dynamic>?> getChatHistory() async {
-    const url = "/chat";
+    const url = '/chat';
 
     final response = await _api.get(url);
-    log("chat $response");
+    log('chat $response');
 
     return response.data;
   }

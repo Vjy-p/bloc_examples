@@ -51,15 +51,19 @@ class _SecuritySettingsState extends State<SecuritySettings> {
       padding: const EdgeInsetsGeometry.fromLTRB(10, 10, 10, 10),
       child: _loading
           ? const Center(child: CircularProgressIndicator())
-          : SwitchListTile(
-              visualDensity: VisualDensity.compact,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Biometric App Lock'),
-              subtitle: const Text('Require authentication to open the app'),
-              secondary: const Icon(Icons.fingerprint),
-              value: _enabled,
-              onChanged: _toggle,
+          : Material(
+              elevation: 0,
+              color: Colors.transparent,
+              child: SwitchListTile(
+                visualDensity: VisualDensity.compact,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Biometric App Lock'),
+                subtitle: const Text('Require authentication to open the app'),
+                secondary: const Icon(Icons.fingerprint),
+                value: _enabled,
+                onChanged: _toggle,
+              ),
             ),
     );
   }

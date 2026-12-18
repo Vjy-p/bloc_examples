@@ -12,7 +12,7 @@ class CartServices {
   final int userId = 123456;
 
   Future getCart() async {
-    final url = "https://fakestoreapi.com/carts/$cartId";
+    final url = 'https://fakestoreapi.com/carts/$cartId';
 
     final response = await _api.get(url);
 
@@ -28,24 +28,24 @@ class CartServices {
   }
 
   Future createCart() async {
-    const url = "https://fakestoreapi.com/carts";
+    const url = 'https://fakestoreapi.com/carts';
 
     final response = await _api.post(
       url,
-      data: jsonEncode({"id": cartId, "userId": userId, "products": []}),
+      data: jsonEncode({'id': cartId, 'userId': userId, 'products': []}),
     );
-    log("create cart $response");
+    log('create cart $response');
     return response.data;
   }
 
   Future updateCart({required List<ProductModel> products}) async {
-    final url = "https://fakestoreapi.com/carts/$cartId";
+    final url = 'https://fakestoreapi.com/carts/$cartId';
 
     final response = await _api.patch(
       url,
-      data: jsonEncode({"id": cartId, "userId": userId, "products": products}),
+      data: jsonEncode({'id': cartId, 'userId': userId, 'products': products}),
     );
-    log("update cart $response");
+    log('update cart $response');
 
     return response.data;
   }

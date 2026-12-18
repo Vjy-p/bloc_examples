@@ -65,7 +65,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
     try {
       log(
-        "update cart starts ${event.quantity} ${event.id} ${event.product} ${state.cartProducts.length}",
+        'update cart starts ${event.quantity} ${event.id} ${event.product} ${state.cartProducts.length}',
       );
       emit(state.copyWith(status: CartStatus.loading));
 
@@ -75,7 +75,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           : products.indexWhere((e) => e.id == event.id);
       double totalPrice = 0;
 
-      log("update cart index $index ${event.quantity}");
+      log('update cart index $index ${event.quantity}');
       if (index != -1) {
         if (event.quantity <= 0) {
           await cartRepository.deleteProductById(products[index].id ?? -1);
@@ -104,9 +104,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           totalPrice: totalPrice,
         ),
       );
-      log("cart updated ${state.cartProducts.length} ${products.length}");
+      log('cart updated ${state.cartProducts.length} ${products.length}');
     } catch (e) {
-      log("Error update cart $e");
+      log('Error update cart $e');
       emit(state.copyWith(status: CartStatus.failure));
     }
   }
@@ -116,7 +116,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       await cartRepository.deleteCart();
 
       emit(state.copyWith(status: CartStatus.success, cartProducts: []));
-      log("cart cleared");
+      log('cart cleared');
     } catch (e) {
       emit(state.copyWith(status: CartStatus.failure));
     }

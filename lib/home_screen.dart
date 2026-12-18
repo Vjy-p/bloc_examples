@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onViewAllCategories: () {
             index = 1;
             setState(() {});
-            log("index $index");
+            log('index $index');
           },
         ),
         const CategoriesScreen(),

@@ -16,7 +16,7 @@ class CheckoutAddressTile extends StatelessWidget {
                 (MaterialPageRoute(builder: (_) => const AddressScreen())),
               );
             },
-            label: "Add Address",
+            label: 'Add Address',
           )
         : SectionTile(
             title: 'DELIVERY ADDRESS',
@@ -30,7 +30,7 @@ class CheckoutAddressTile extends StatelessWidget {
                     (MaterialPageRoute(builder: (_) => const AddressScreen())),
                   );
                 },
-                label: const Text("Change", style: TextStyle(fontSize: 11)),
+                label: const Text('Change', style: TextStyle(fontSize: 11)),
                 icon: const Icon(Icons.add_location_alt_outlined, size: 14),
               ),
             ),

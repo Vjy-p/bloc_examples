@@ -59,7 +59,7 @@ class HorizontalProductTile extends StatelessWidget {
                     Container(
                       alignment: Alignment.center,
                       child: CachedNetworkImage(
-                        imageUrl: product.thumbnail ?? "",
+                        imageUrl: product.thumbnail ?? '',
                         progressIndicatorBuilder: (context, url, progress) {
                           // debugPrint("image url $url");
                           return const SizedBox(
@@ -117,13 +117,13 @@ class HorizontalProductTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     customText(
-                      text: product.title ?? "",
+                      text: product.title ?? '',
                       maxLines: 2,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                     customText(
-                      text: product.brand ?? "",
+                      text: product.brand ?? '',
                       maxLines: 1,
                       color: AppColors.text.withValues(alpha: 0.9),
                     ),
@@ -140,7 +140,7 @@ class HorizontalProductTile extends StatelessWidget {
                           color: AppColors.text,
                         ),
                         customText(
-                          text: product.price?.toString() ?? "",
+                          text: product.price?.toString() ?? '',
                           maxLines: 1,
                           fontWeight: FontWeight.w600,
                           fontStyle: FontStyle.italic,

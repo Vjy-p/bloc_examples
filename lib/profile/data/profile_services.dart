@@ -8,8 +8,8 @@ class ProfileServices {
   Future<ProfileModel?> getProfile() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final resp = prefs.getString("profile");
-      log("get profile $resp");
+      final resp = prefs.getString('profile');
+      log('get profile $resp');
       if (resp != null) {
         ProfileModel profile = ProfileModel.fromJson(
           jsonDecode(resp) as Map<String, dynamic>,
@@ -19,7 +19,7 @@ class ProfileServices {
         return null;
       }
     } catch (e, stackTree) {
-      log("error get profile $e $stackTree");
+      log('error get profile $e $stackTree');
       return null;
     }
   }
@@ -28,13 +28,13 @@ class ProfileServices {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final resp = await prefs.setString(
-        "profile",
+        'profile',
         (jsonEncode(profile)).toString(),
       );
-      log("save profile ${profile.toString()}");
+      log('save profile ${profile.toString()}');
       return resp;
     } catch (e, stackTree) {
-      log("error save profile $e $stackTree");
+      log('error save profile $e $stackTree');
       return false;
     }
   }

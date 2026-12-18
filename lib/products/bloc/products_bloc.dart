@@ -10,10 +10,9 @@ import 'package:bloc_examples/utils/debounce.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductsBloc extends Bloc<ProductEvent, ProductState> {
-  final ProductServices api = ProductServices();
-  static const int _limit = 10;
-
-  ProductsBloc() : super(ProductState()) {
+  ProductsBloc({ProductServices? api})
+    : api = api ?? ProductServices(),
+      super(ProductState()) {
     on<FetchProduct>(_onFetchProduct);
     on<FetchCategories>(_onFetchCategories);
     on<FetchProductsByCategory>(_onFetchProductsByCategory);
@@ -22,6 +21,8 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
       transformer: debounce(const Duration(milliseconds: 400)),
     );
   }
+  final ProductServices api;
+  static const int _limit = 10;
 
   Future<void> _onFetchProduct(
     FetchProduct event,
@@ -66,7 +67,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
         );
       }
     } catch (e) {
-      log("product error $e");
+      log('product error $e');
       emit(state.copyWith(status: ProductStatus.failure));
     } finally {
       stopLoading();
@@ -89,7 +90,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
       emit(state.copyWith(status: ProductStatus.categoryLoaded));
       return emit(state.copyWith(categories: categories));
     } catch (e) {
-      log("getting categories error $e");
+      log('getting categories error $e');
       emit(state.copyWith(status: ProductStatus.failure));
     }
   }
@@ -118,7 +119,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
 
       if (state.categoryProducts.isEmpty) {
         final resp = await api.fetchProductsbyCategory(
-          category: event.category.name ?? "",
+          category: event.category.name ?? '',
           start: 0,
           limit: _limit,
         );
@@ -138,7 +139,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
         final start = state.categoryProducts.length;
 
         final resp = await api.fetchProductsbyCategory(
-          category: event.category.name ?? "",
+          category: event.category.name ?? '',
           start: start,
           limit: _limit,
         );
@@ -163,7 +164,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
         );
       }
     } catch (e) {
-      log("getting products by category error $e");
+      log('getting products by category error $e');
       emit(state.copyWith(status: ProductStatus.failure));
     } finally {
       stopLoading();
@@ -230,7 +231,7 @@ class ProductsBloc extends Bloc<ProductEvent, ProductState> {
               ),
       );
     } catch (e) {
-      log("search products error $e");
+      log('search products error $e');
       emit(state.copyWith(status: ProductStatus.failure));
     } finally {
       stopLoading();

@@ -142,6 +142,7 @@ class ProductDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   ListTile(
+                    tileColor: Colors.transparent,
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(
                       Icons.autorenew,

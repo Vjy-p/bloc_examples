@@ -32,7 +32,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   Widget build(BuildContext context) {
     return AuroraScaffold(
       isSecondary: true,
-      title: widget.category.name ?? "",
+      title: widget.category.name ?? '',
       actions: [
         IconButton(
           onPressed: () {
@@ -60,13 +60,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   customText(
-                    text: "Something went wrong!",
+                    text: 'Something went wrong!',
                     fontSize: 18,
                     fontWeight: FontWeight.w400,
                     color: AppColors.muted,
                   ),
                   CustomButton(
-                    label: "Retry",
+                    label: 'Retry',
                     onPressed: () {
                       context.read<ProductsBloc>().add(
                         FetchProductsByCategory(widget.category),
@@ -86,13 +86,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   customText(
-                    text: "Coming Soon!",
+                    text: 'Coming Soon!',
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
                     color: AppColors.cyan,
                   ),
                   customText(
-                    text: "Untill explore other categories!",
+                    text: 'Untill explore other categories!',
                     fontSize: 18,
                     fontWeight: FontWeight.w400,
                     color: AppColors.warning,

@@ -24,7 +24,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     _socket = io.io('http://localhost:5555', <String, dynamic>{
       'transports': ['websocket'],
       'autoConnect': false,
-      'auth': {'token': ""},
+      'auth': {'token': ''},
     });
 
     _socket?.connect();
@@ -40,7 +40,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     });
 
     _socket?.on('message', (data) {
-      log("\nsocket data $data");
+      log('\nsocket data $data');
       if (data != null && data.toString().isNotEmpty) {
         add(ChatMessageReceived(Message.fromJson(data)));
       }
@@ -58,14 +58,14 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
   void _onChatMessageSent(ChatMessageSent event, Emitter<ChatState> emit) {
     try {
       Message message = Message(text: event.text, id: '', isMe: true);
-      _socket?.emit("message", message.toJson());
+      _socket?.emit('message', message.toJson());
 
-      log("\nmessage sent");
+      log('\nmessage sent');
 
       final updatedList = List<Message>.from(state.chatList)..add(message);
       emit(state.copyWith(chatList: updatedList));
     } catch (e) {
-      log("error sending the message $e");
+      log('error sending the message $e');
     }
   }
 
@@ -86,7 +86,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
         emit(state.copyWith(status: ChatStatus.success));
       }
     } catch (e) {
-      log("Error getting chat history $e");
+      log('Error getting chat history $e');
       emit(state.copyWith(status: ChatStatus.failure));
     }
   }
